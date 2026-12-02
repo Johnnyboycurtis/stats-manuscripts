@@ -35,6 +35,18 @@
 #show link: set text(fill: accent)
 #show math.equation.where(block: true): set block(spacing: 1.1em)
 
+// Typst never breaks a display equation, so one wider than the text block would
+// run into the margin. Shrink such an equation just enough to fit; narrower
+// equations are left exactly as they are. (Needs Typst 0.12 or later for `reflow`.)
+#show math.equation.where(block: true): it => block(width: 100%, spacing: 1.1em, layout(size => {
+  let natural = measure(it)
+  if natural.width > size.width {
+    scale(size.width / natural.width * 100%, it, reflow: true)
+  } else {
+    it
+  }
+}))
+
 // --- the page's furniture ---------------------------------------------------
 #let page-has-opener() = {
   let here-page = here().page()

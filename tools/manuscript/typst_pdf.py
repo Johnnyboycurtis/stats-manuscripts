@@ -67,12 +67,44 @@ def fix_typst_compatibility(
 
     # 3. Math expression normalization:
     # Convert escaped parens \( \) to normal parens ( ) to prevent Typst treating them as arrays
-    # Escape unescaped semicolons so they are not parsed as function/array row delimiters
+    # Escape stray semicolons so they are not parsed as function/array row delimiters.
+    # A semicolon that separates the rows of a mat(...) call must stay as it is,
+    # and so must one inside a string literal.
+    def escape_stray_semicolons(math_text: str) -> str:
+        out: List[str] = []
+        stack: List[bool] = []  # True for an open mat( call, False for any other (
+        in_string = False
+        i = 0
+        while i < len(math_text):
+            ch = math_text[i]
+            if in_string:
+                if ch == "\\" and i + 1 < len(math_text):
+                    out.append(ch + math_text[i + 1])
+                    i += 2
+                    continue
+                if ch == '"':
+                    in_string = False
+            elif ch == '"':
+                in_string = True
+            elif ch == "(":
+                before = "".join(out)
+                is_mat = bool(re.search(r"(?<![A-Za-z0-9_.])mat$", before))
+                stack.append(is_mat)
+            elif ch == ")":
+                if stack:
+                    stack.pop()
+            elif ch == ";":
+                prev = math_text[i - 1] if i > 0 else ""
+                if not (stack and stack[-1]) and prev != "\\":
+                    out.append("\\")
+            out.append(ch)
+            i += 1
+        return "".join(out)
+
     def fix_math_block(match: re.Match) -> str:
         math_text = match.group(0)
         math_text = math_text.replace(r"\(", "(").replace(r"\)", ")")
-        math_text = re.sub(r"(?<!\\);", r"\;", math_text)
-        return math_text
+        return escape_stray_semicolons(math_text)
 
     # Match genuine unescaped math expressions ($ ... $)
     content = re.sub(
