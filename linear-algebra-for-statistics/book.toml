@@ -1,0 +1,72 @@
+# Book-level metadata and structure, read by `python -m tools.manuscript`.
+# The chapter files hold the text; this file holds what sits around it:
+# the title page, the grouping into parts, and the one-line descriptions
+# shown on the contents pages. Plain prose only in descriptions (no LaTeX).
+
+title = "Linear Algebra for Statistics"
+subtitle = "A Gentle Introduction with Python"
+author = "Jonathan Navarrete"
+status = "Planning draft"
+tagline = "Everything you half-remember from linear algebra, rebuilt so it works."
+
+[[parts]]
+label = "Getting Started"
+title = ""
+description = ""
+chapters = [0]
+
+[[parts]]
+label = "Part I"
+title = "Vectors, Matrices, and Linear Systems"
+description = "Vectors as arrows and as data, matrices as machines, and how elimination solves a linear system."
+chapters = [1, 2, 3, 4]
+
+[[parts]]
+label = "Part II"
+title = "Vector Spaces and Rank"
+description = "Subspaces, bases, dimension, and the four fundamental subspaces of a matrix."
+chapters = [5, 6, 7, 8]
+
+[[parts]]
+label = "Part III"
+title = "Orthogonality and Least Squares"
+description = "Right angles, projections, and least squares, and the factorizations built on them."
+chapters = [9, 10, 11, 12, 13]
+
+[[parts]]
+label = "Part IV"
+title = "Determinants and Spectral Theory"
+description = "Determinants, eigenvalues, symmetric matrices, quadratic forms, and the singular value decomposition."
+chapters = [14, 15, 16, 17, 18, 19]
+
+[[parts]]
+label = "Part V"
+title = "Further Tools"
+description = "Kronecker products, norms and iterative methods, abstract vector spaces, and matrices in statistics."
+chapters = [20, 21, 22, 23]
+
+[chapters]
+0 = "What the book assumes, three statistics threads in miniature, how to use the book, setting up Python, and a short diagnostic."
+1 = "Data columns as vectors, length and angle, correlation as a cosine, and projection onto a line."
+2 = "Matrices as tables and as functions, the four views of matrix multiplication, block matrices, trace, and special matrices."
+3 = "The row and column pictures of a linear system, Gaussian elimination, elementary matrices, and the inverse."
+4 = "LU, LDU, and Cholesky factorizations, block elimination and the Schur complement, and the Woodbury formula."
+5 = "Subspaces, span, and the column space and null space of a matrix."
+6 = "Linear independence, basis, dimension, coordinates, and change of basis."
+7 = "Rank, nullity, the four fundamental subspaces, rank factorization, and rank in practice."
+8 = "Sums and direct sums of subspaces, complements, and projectors."
+9 = "Inner products, orthogonal complements, orthogonal projection, and the Fundamental Theorem of Linear Algebra."
+10 = "Least squares as projection, the normal equations, the hat matrix, centering, and sums of squares."
+11 = "Orthogonal matrices, Gram-Schmidt, the QR decomposition, and least squares by QR."
+12 = "Householder reflectors, Givens rotations, and orthogonal reduction to Hessenberg and bidiagonal form."
+13 = "The general solution of a linear system, generalized inverses, and the Moore-Penrose inverse."
+14 = "Determinants from area and volume, their properties, expansions, and partitioned determinants."
+15 = "Eigenvalues and eigenvectors, the characteristic polynomial, diagonalization, and Cayley-Hamilton."
+16 = "The spectral theorem, functions of symmetric matrices, computing eigenvalues, and the principal axes of a covariance matrix."
+17 = "Quadratic forms, definiteness and four tests for it, Sylvester's law of inertia, and the generalized eigenvalue problem."
+18 = "The singular value decomposition, low-rank approximation, compression, and principal components."
+19 = "Matrices that cannot be diagonalized: generalized eigenvectors and the Jordan canonical form."
+20 = "Kronecker and Hadamard products, the vec operator, and linear systems on grids."
+21 = "Vector and matrix norms, spectral radius, condition numbers, Markov chains, and iterative solvers."
+22 = "Vector spaces of polynomials and functions, linear transformations, and Hilbert spaces."
+23 = "Mean vectors and covariance matrices, linear transformations of random vectors, quadratic forms, and the least squares estimator."
