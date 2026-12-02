@@ -91,7 +91,10 @@ def title_page(book: Dict) -> str:
         out.append(
             f"#text(size: 17pt, fill: muted)[#{typ_str(book['subtitle'])}]"
         )
-    out += ["#v(0.9in)", variogram_motif(), "#v(1fr)"]
+    if book.get("cover"):
+        out.append("#v(1fr)")
+    else:
+        out += ["#v(0.9in)", variogram_motif(), "#v(1fr)"]
     if book.get("tagline"):
         out.append(
             f"#text(size: 11.5pt, style: \"italic\")[#{typ_str(book['tagline'])}]"
@@ -174,11 +177,22 @@ def detailed_contents_page() -> str:
     )
 
 
-def front_matter(book: Dict) -> str:
-    return "\n".join(
-        [
-            title_page(book),
-            contents_page(book),
-            detailed_contents_page(),
-        ]
+def cover_page(book: Dict) -> str:
+    cover = book.get("cover", "")
+    if not cover:
+        return ""
+    return (
+        "#page(margin: 0pt, header: none, footer: none)[\n"
+        f"  #image({typ_str(cover)}, width: 100%, height: 100%, fit: \"cover\")\n"
+        "]\n"
     )
+
+
+def front_matter(book: Dict) -> str:
+    sections = [
+        cover_page(book),
+        title_page(book),
+        contents_page(book),
+        detailed_contents_page(),
+    ]
+    return "\n".join(s for s in sections if s)

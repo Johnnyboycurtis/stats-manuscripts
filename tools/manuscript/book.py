@@ -33,6 +33,7 @@ class Book:
     tagline: str
     parts: List[Part]
     stamp: str
+    cover: str = ""
 
     @property
     def chapters(self) -> List[Chapter]:
@@ -112,4 +113,5 @@ def load_book(
         tagline=meta.get("tagline", ""),
         parts=parts,
         stamp=today.strftime("%B %Y"),
+        cover=meta.get("cover", ""),
     )

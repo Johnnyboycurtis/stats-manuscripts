@@ -152,6 +152,7 @@ def book_comment(book: Book) -> str:
         "status": book.status,
         "tagline": book.tagline,
         "stamp": book.stamp,
+        "cover": book.cover,
         "parts": [
             {
                 "label": p.label,

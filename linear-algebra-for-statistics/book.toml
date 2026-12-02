@@ -8,6 +8,7 @@ subtitle = "A Gentle Introduction with Python"
 author = "Jonathan Navarrete"
 status = "First draft"
 tagline = "Everything you half-remember from linear algebra, rebuilt so it works."
+cover = "figures/cover.jpeg"
 
 [[parts]]
 label = "Getting Started"
