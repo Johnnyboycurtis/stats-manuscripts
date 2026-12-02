@@ -1,6 +1,4 @@
 # Generated build output
-MANUSCRIPT.md
-MANUSCRIPT.pdf
 build/
 __pycache__/
 *.pyc
