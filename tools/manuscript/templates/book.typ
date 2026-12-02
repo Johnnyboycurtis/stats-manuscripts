@@ -82,6 +82,13 @@
   eval(title, mode: "markup"),
 )
 
+#let appendix(letter, title) = heading(
+  level: 1,
+  supplement: [Appendix],
+  numbering: (..) => [Appendix #letter],
+  eval(title, mode: "markup"),
+)
+
 #show heading.where(level: 1): it => {
   pagebreak(weak: true)
   let label-text = numbering(it.numbering, 1)

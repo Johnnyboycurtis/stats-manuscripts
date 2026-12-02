@@ -304,7 +304,7 @@ Every number reported in prose or tables that comes from computation must come f
 
 ### 6.4 Figures
 
-- Figures are produced by code the reader can run, either in a plotting block in the chapter or in the closing lab. The code saves to `figures/chNN/fig_N_k.png` from the repository's `linear-algebra-for-statistics` folder.
+- Figures are produced by code the reader can run, either in a plotting block in the chapter or in the closing lab. The code saves to `figures/chNN/fig_N_k.png` from the repository's `linear-algebra-for-statistics` folder (or `figures/chNN/fig_sol_N_Ck.png` when produced by a coding solution).
 - Use `matplotlib.use("Agg")` before importing `pyplot`, so the code runs without a display. Use `fig.tight_layout()` or `bbox_inches="tight"`.
 - Link figures with a path relative to the chapter file:
 
@@ -343,7 +343,7 @@ Every chapter ends with an `## Exercises` section, then `## What Comes Next`.
 
 - Every exercise, math and coding, has a full worked solution in `solutions/chNN_solutions.md`.
 - A solution shows its work: every algebraic step for a computation, a complete argument for a proof. A solution that only states the answer is incomplete.
-- Format: a `## Solutions to Chapter N` heading, then each solution opening with the exercise number in bold, in the same order as the exercises.
+- Format: a `# Solutions to Chapter N` heading, then each solution opening with the exercise number in bold, in the same order as the exercises.
 - Coding solutions contain a complete python block that runs, with the output the reader should expect.
 - Check numeric answers in code. Run the code in each solution block and compare with the answer written in the text.
 

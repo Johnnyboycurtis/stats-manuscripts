@@ -9,7 +9,7 @@ Worked solutions to the exercises of Chapter 7, in the same order as the exercis
 **7.1.** Eliminate. Subtract $2\times$ row 1 from row 2 and $3\times$ row 1 from row 3, which gives rows $(1, 2, 1)$, $(0, 0, 1)$, $(0, 0, 1)$. Subtract the new row 2 from the new row 3 to get a zero row. Subtract row 2 from row 1 to clear above the second pivot:
 
 $$
-\mathbf{R} = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}
+\operatorname{rref}(\mathbf{B}) = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}
 $$
 
 The pivots are in columns 1 and 3, so $\operatorname{rank}(\mathbf{B}) = 2$ and $\operatorname{nullity}(\mathbf{B}) = 3 - 2 = 1$. Tracking the row operations, row 3 of the result is $\text{row }3 - \text{row }1 - \text{row }2$, and rows 1 and 2 of $\mathbf{E}$ are $3\,\text{row }1 - \text{row }2$ and $\text{row }2 - 2\,\text{row }1$:
@@ -17,14 +17,14 @@ The pivots are in columns 1 and 3, so $\operatorname{rank}(\mathbf{B}) = 2$ and 
 $$
 \mathbf{E} = \begin{bmatrix} 3 & -1 & 0 \\ -2 & 1 & 0 \\ -1 & -1 & 1 \end{bmatrix},
 \qquad
-\mathbf{E}\mathbf{B} = \mathbf{R}
+\mathbf{E}\mathbf{B} = \operatorname{rref}(\mathbf{B})
 $$
 
 By Theorem 7.5:
 
 - $\mathcal{C}(\mathbf{B})$: the pivot columns of $\mathbf{B}$, $(1, 2, 3)'$ and $(1, 3, 4)'$.
-- $\mathcal{C}(\mathbf{B}')$: the nonzero rows of $\mathbf{R}$, $(1, 2, 0)'$ and $(0, 0, 1)'$.
-- $\mathcal{N}(\mathbf{B})$: column 2 is free, and column 2 of $\mathbf{R}$ is $(2, 0, 0)'$, so $\mathbf{s}_2 = (-2, 1, 0)'$. Check: $\mathbf{B}\mathbf{s}_2 = (-2 + 2, -4 + 4, -6 + 6)' = \mathbf{0}$.
+- $\mathcal{C}(\mathbf{B}')$: the nonzero rows of $\operatorname{rref}(\mathbf{B})$, $(1, 2, 0)'$ and $(0, 0, 1)'$.
+- $\mathcal{N}(\mathbf{B})$: column 2 is free, and column 2 of $\operatorname{rref}(\mathbf{B})$ is $(2, 0, 0)'$, so $\mathbf{s}_2 = (-2, 1, 0)'$. Check: $\mathbf{B}\mathbf{s}_2 = (-2 + 2, -4 + 4, -6 + 6)' = \mathbf{0}$.
 - $\mathcal{N}(\mathbf{B}')$: the last row of $\mathbf{E}$, $(-1, -1, 1)'$. Check: $-(1, 2, 1) - (2, 4, 3) + (3, 6, 4) = (0, 0, 0)$.
 
 The dimensions $2, 2, 1, 1$ match $r$, $r$, $n - r$, $m - r$.
@@ -71,10 +71,10 @@ Then $\mathbf{A}^2 = \begin{bmatrix} \mathbf{O} & \mathbf{O} \\ \mathbf{O} & \ma
 **7.13.** Eliminate on $\mathbf{A}$: subtract $2\times$ row 1 and $3\times$ row 1 from rows 2 and 3, giving rows $(1, 0, 2)$, $(0, 1, 1)$, $(0, 1, 1)$; subtract row 2 from row 3 to get $(0, 0, 0)$. So
 
 $$
-\mathbf{R} = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix}
+\operatorname{rref}(\mathbf{A}) = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix}
 $$
 
-with pivots in columns 1 and 2 and rank 2. Then $\mathbf{F}$ is columns 1 and 2 of $\mathbf{A}$ and $\mathbf{G}$ is the nonzero rows of $\mathbf{R}$:
+with pivots in columns 1 and 2 and rank 2. Then $\mathbf{F}$ is columns 1 and 2 of $\mathbf{A}$ and $\mathbf{G}$ is the nonzero rows of $\operatorname{rref}(\mathbf{A})$:
 
 $$
 \mathbf{A} = \begin{bmatrix} 1 & 0 \\ 2 & 1 \\ 3 & 1 \end{bmatrix}

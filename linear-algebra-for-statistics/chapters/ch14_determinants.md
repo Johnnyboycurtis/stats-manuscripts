@@ -468,7 +468,7 @@ for n in range(4, 9):
     print(n, np.isclose(d1, d2), f"{t1 - t0:.4f}", f"{t2 - t1:.5f}")
 ```
 
-In one run each step in $n$ multiplied the cofactor time by roughly 4 to 8, while the elimination time stayed near $10^{-4}$ seconds (times vary by machine).
+In one run each step in $n$ multiplied the cofactor time roughly by $n$ (about 4 to 8 for $n \le 9$, matching $(n+1)!/n! = n + 1$), while the elimination time stayed near $10^{-4}$ seconds (times vary by machine).
 
 Finally, near singularity. The matrix with rows $(1, 1)$ and $(1, 1 + \varepsilon)$ has determinant $\varepsilon$. The matrix $0.1\,\mathbf{I}_{20}$ has determinant $10^{-20}$ yet is as well behaved as a matrix can be, so the determinant depends on the scale. A better signal is the condition number (Chapter 21), the ratio of the largest to the smallest stretching the matrix performs.
 

@@ -1,6 +1,6 @@
 # Chapter 19: The Jordan Canonical Form (Optional)
 
-*This chapter handles matrices that cannot be diagonalized. Later chapters use only the statements of its results (marked in Chapter 21), so it can be skipped.*
+*This chapter handles matrices that cannot be diagonalized. Later chapters avoid depending on it, so it can be skipped.*
 
 Chapter 15 diagonalized every matrix that has enough eigenvectors. Some matrices do not. The simplest example is a shear of the plane, which slides every horizontal line to the right and leaves only one direction alone. For such a matrix no basis produces a diagonal matrix.
 
@@ -204,7 +204,7 @@ so the entry $j$ places above the diagonal is $\binom{p}{j}\lambda^{p-j}$ (0 whe
 
 $\square$
 
-A defective eigenvalue with $\lvert\lambda\rvert < 1$ still sends the powers to zero, but only after the entry $p\lambda^{p-1}$ has risen to a peak: for $\lambda = 0.9$ and $k = 2$ the peak is $3.87$, at $p = 9$ and $p = 10$ (Section 19.5). If $\lvert\lambda\rvert = 1$ and a block has size at least 2, the entry $p\lambda^{p-1}$ has modulus $p$ and the powers are unbounded, whereas a diagonalizable matrix has bounded powers whenever all $\lvert\lambda_i\rvert \le 1$. Chapter 21 uses this for the spectral radius.
+A defective eigenvalue with $\lvert\lambda\rvert < 1$ still sends the powers to zero, but only after the entry $p\lambda^{p-1}$ has risen to a peak: for $\lambda = 0.9$ and $k = 2$ the peak is $3.87$, at $p = 9$ and $p = 10$ (Section 19.5). If $\lvert\lambda\rvert = 1$ and a block has size at least 2, the entry $p\lambda^{p-1}$ has modulus $p$ and the powers are unbounded, whereas a diagonalizable matrix has bounded powers whenever all $\lvert\lambda_i\rvert \le 1$. (Chapter 21 proves the spectral-radius convergence result via the Schur form so this chapter remains optional, though the Jordan form gives the exact $p^{k-1}$ transient factor.)
 
 **Example 19.10 (A repeated root in a recursion).** The recursion $x_t = 1.8\,x_{t-1} - 0.81\,x_{t-2}$ is the deterministic part of a second-order autoregression (noise left out). Write $(x_t, x_{t-1})' = \mathbf{C}(x_{t-1}, x_{t-2})'$ with $\mathbf{C} = \begin{bmatrix} 1.8 & -0.81 \\ 1 & 0 \end{bmatrix}$. Its characteristic polynomial is $\lambda^2 - 1.8\lambda + 0.81 = (\lambda - 0.9)^2$, and $\mathbf{C} - 0.9\mathbf{I} = \begin{bmatrix} 0.9 & -0.81 \\ 1 & -0.9 \end{bmatrix}$ has rank 1, so $\mathbf{C}$ is defective. By Cayley-Hamilton $(\mathbf{C} - 0.9\mathbf{I})^2 = \mathbf{O}$, so $\mathbf{C}^p = 0.9^p\mathbf{I} + p\,0.9^{p-1}(\mathbf{C} - 0.9\mathbf{I})$, as in Theorem 19.9, and $x_t = (a + bt)\,0.9^t$ for constants $a$, $b$. With $x_0 = 1$ and $x_1 = 2$ we get $a = 1$ and $0.9(1 + b) = 2$, so $b = 11/9$. Check: $x_2 = 1.8 \cdot 2 - 0.81 = 2.79$, and $(1 + \tfrac{22}{9})\,0.81 = 2.79$. The response grows for several steps before the decay takes over: the largest value is $x_9 \approx 4.649$, more than four times $x_0$. The code confirms this.
 
@@ -460,4 +460,4 @@ plt.close(fig)
 
 ## What Comes Next
 
-Chapter 20 studies the Kronecker product and the eigenvalues of the matrices it builds. Chapter 21 uses two statements from this chapter without their proofs: $\mathbf{A}^p \to \mathbf{O}$ exactly when every eigenvalue has modulus below 1, and a defective eigenvalue brings a polynomial factor $p^{k-1}$ into the powers (Theorem 19.9).
+Chapter 20 studies the Kronecker product and the eigenvalues of the matrices it builds. Chapter 21 proves that $\mathbf{A}^p \to \mathbf{O}$ exactly when every eigenvalue has modulus below 1 via the Schur form so this chapter stays optional, while Theorem 19.9 explains the polynomial factor $p^{k-1}$ that appears in the transient.

@@ -243,7 +243,7 @@ For an $m \times n$ matrix, $\mathcal{C}(\mathbf{A})$ is in $\mathbb{R}^m$ and $
 
 ### 5.3.3 Computing the Null Space by Elimination
 
-> **Recall.** Row reduction brings a matrix to its reduced row echelon form $\mathbf{R}$. A column of $\mathbf{R}$ that contains the leading 1 of a row is a pivot column, and the other columns are free columns. Setting the free variables to chosen values and solving for the pivot variables gives the solutions of $\mathbf{R}\mathbf{x} = \mathbf{0}$.
+> **Recall.** Row reduction brings a matrix $\mathbf{A}$ to its reduced row echelon form $\operatorname{rref}(\mathbf{A})$. A column of $\operatorname{rref}(\mathbf{A})$ that contains the leading 1 of a row is a pivot column, and the other columns are free columns. Setting the free variables to chosen values and solving for the pivot variables gives the solutions of $\operatorname{rref}(\mathbf{A})\mathbf{x} = \mathbf{0}$.
 
 Take the $3 \times 4$ matrix
 
@@ -263,7 +263,7 @@ $$
 \begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix}
 $$
 
-The pivots are in columns 1 and 3, so $x_1$ and $x_3$ are pivot variables and $x_2$ and $x_4$ are free. The two nonzero rows of $\mathbf{R}$ say
+The pivots are in columns 1 and 3, so $x_1$ and $x_3$ are pivot variables and $x_2$ and $x_4$ are free. The two nonzero rows of $\operatorname{rref}(\mathbf{A})$ say
 
 $$
 \begin{aligned}
@@ -289,17 +289,17 @@ with $x_2$ and $x_4$ free. The two vectors on the right are the *special solutio
 
 The steps above work for every matrix, and we record them as a theorem.
 
-**Theorem 5.18 (Null space by elimination).** Let $\mathbf{R}$ be the reduced row echelon form of $\mathbf{A}$, with pivot columns $p_1, \dots, p_r$ and free columns $f_1, \dots, f_s$ (so $r + s = n$). For each free column $f$, the *special solution* $\mathbf{s}_f$ is the vector with $1$ in position $f$, $0$ in every other free position, and, in pivot position $p_i$, the entry $-R_{if}$ (minus the entry of $\mathbf{R}$ in row $i$ and column $f$). Then $\mathcal{N}(\mathbf{A}) = \operatorname{span}\{\mathbf{s}_{f_1}, \dots, \mathbf{s}_{f_s}\}$. If there are no free columns, $\mathcal{N}(\mathbf{A}) = \{\mathbf{0}\}$.
+**Theorem 5.18 (Null space by elimination).** Let $\operatorname{rref}(\mathbf{A})$ be the reduced row echelon form of $\mathbf{A}$, with pivot columns $p_1, \dots, p_r$ and free columns $f_1, \dots, f_s$ (so $r + s = n$). For each free column $f$, the *special solution* $\mathbf{s}_f$ is the vector with $1$ in position $f$, $0$ in every other free position, and, in pivot position $p_i$, the entry $-[\operatorname{rref}(\mathbf{A})]_{if}$ (minus the entry of $\operatorname{rref}(\mathbf{A})$ in row $i$ and column $f$). Then $\mathcal{N}(\mathbf{A}) = \operatorname{span}\{\mathbf{s}_{f_1}, \dots, \mathbf{s}_{f_s}\}$. If there are no free columns, $\mathcal{N}(\mathbf{A}) = \{\mathbf{0}\}$.
 
-*Proof.* By Chapter 3, $\mathbf{R} = \mathbf{E}\mathbf{A}$ with $\mathbf{E}$ a product of elementary matrices, so $\mathbf{E}$ is invertible. If $\mathbf{A}\mathbf{x} = \mathbf{0}$ then $\mathbf{R}\mathbf{x} = \mathbf{E}\mathbf{A}\mathbf{x} = \mathbf{0}$, and if $\mathbf{R}\mathbf{x} = \mathbf{0}$ then $\mathbf{A}\mathbf{x} = \mathbf{E}^{-1}\mathbf{R}\mathbf{x} = \mathbf{0}$. So we may solve $\mathbf{R}\mathbf{x} = \mathbf{0}$ instead. Row $i \le r$ of $\mathbf{R}$ has a $1$ in column $p_i$, zeros in the other pivot columns, and arbitrary entries in the free columns, so it reads $x_{p_i} = -\sum_f R_{if}\,x_f$ with the sum over free columns. The other rows are zero rows. The free variables take any values and each pivot variable follows, so every solution is $\mathbf{x} = \sum_f x_f\,\mathbf{s}_f$. Conversely each $\mathbf{s}_f$ is a solution, and by Theorem 5.17 so is every combination. If there is no free column, the only solution is $\mathbf{0}$.
+*Proof.* By Chapter 3, $\operatorname{rref}(\mathbf{A}) = \mathbf{E}\mathbf{A}$ with $\mathbf{E}$ a product of elementary matrices, so $\mathbf{E}$ is invertible. If $\mathbf{A}\mathbf{x} = \mathbf{0}$ then $\operatorname{rref}(\mathbf{A})\mathbf{x} = \mathbf{E}\mathbf{A}\mathbf{x} = \mathbf{0}$, and if $\operatorname{rref}(\mathbf{A})\mathbf{x} = \mathbf{0}$ then $\mathbf{A}\mathbf{x} = \mathbf{E}^{-1}\operatorname{rref}(\mathbf{A})\mathbf{x} = \mathbf{0}$. So we may solve $\operatorname{rref}(\mathbf{A})\mathbf{x} = \mathbf{0}$ instead. Row $i \le r$ of $\operatorname{rref}(\mathbf{A})$ has a $1$ in column $p_i$, zeros in the other pivot columns, and arbitrary entries in the free columns, so it reads $x_{p_i} = -\sum_f [\operatorname{rref}(\mathbf{A})]_{if}\,x_f$ with the sum over free columns. The other rows are zero rows. The free variables take any values and each pivot variable follows, so every solution is $\mathbf{x} = \sum_f x_f\,\mathbf{s}_f$. Conversely each $\mathbf{s}_f$ is a solution, and by Theorem 5.17 so is every combination. If there is no free column, the only solution is $\mathbf{0}$.
 
 $\square$
 
-Elimination leaves the null space alone but can change the column space. For $\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ the column space is the line through $(1, 1)'$, while $\mathbf{R} = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ has the line through $(1, 0)'$. Elimination still finds a spanning set for $\mathcal{C}(\mathbf{A})$: the pivot columns of $\mathbf{A}$ itself (not of $\mathbf{R}$).
+Elimination leaves the null space alone but can change the column space. For $\mathbf{A} = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ the column space is the line through $(1, 1)'$, while $\operatorname{rref}(\mathbf{A}) = \begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ has the line through $(1, 0)'$. Elimination still finds a spanning set for $\mathcal{C}(\mathbf{A})$: the pivot columns of $\mathbf{A}$ itself (not of $\operatorname{rref}(\mathbf{A})$).
 
-**Theorem 5.19 (Pivot columns span the column space).** The columns of $\mathbf{A}$ in the pivot positions of $\mathbf{R}$ span $\mathcal{C}(\mathbf{A})$.
+**Theorem 5.19 (Pivot columns span the column space).** The columns of $\mathbf{A}$ in the pivot positions of $\operatorname{rref}(\mathbf{A})$ span $\mathcal{C}(\mathbf{A})$.
 
-*Proof.* For a free column $f$, the special solution has $\mathbf{A}\mathbf{s}_f = \mathbf{0}$ with nonzero entries only $1$ in position $f$ and $-R_{if}$ in pivot position $p_i$. Reading $\mathbf{A}\mathbf{s}_f$ as a combination of columns gives $\mathbf{a}_{\ast f} - \sum_i R_{if}\,\mathbf{a}_{\ast p_i} = \mathbf{0}$, so every free column is a combination of the pivot columns. Any combination of all the columns can then be rewritten using the pivot columns alone.
+*Proof.* For a free column $f$, the special solution has $\mathbf{A}\mathbf{s}_f = \mathbf{0}$ with nonzero entries only $1$ in position $f$ and $-[\operatorname{rref}(\mathbf{A})]_{if}$ in pivot position $p_i$. Reading $\mathbf{A}\mathbf{s}_f$ as a combination of columns gives $\mathbf{a}_{\ast f} - \sum_i [\operatorname{rref}(\mathbf{A})]_{if}\,\mathbf{a}_{\ast p_i} = \mathbf{0}$, so every free column is a combination of the pivot columns. Any combination of all the columns can then be rewritten using the pivot columns alone.
 
 $\square$
 
@@ -723,7 +723,7 @@ Open the four PNG files in `figures/ch05/` and compare them with the text: the s
 
 **5.11.** Let $\mathbf{A} = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \end{bmatrix}$ and $\mathbf{b} = (6, 14)'$. Find all solutions of $\mathbf{A}\mathbf{x} = \mathbf{b}$ in the form $\mathbf{x}_p + \mathbf{z}$ with $\mathbf{z} \in \mathcal{N}(\mathbf{A})$.
 
-**5.12.** For $\mathbf{A} = \begin{bmatrix} 1 & 3 & 0 & 2 \\ 2 & 6 & 1 & 7 \\ 1 & 3 & 1 & 5 \end{bmatrix}$, reduce to $\mathbf{R}$, find the special solutions, and find a spanning set for $\mathcal{C}(\mathbf{A})$ made of columns of $\mathbf{A}$. Express each free column as a combination of the pivot columns.
+**5.12.** For $\mathbf{A} = \begin{bmatrix} 1 & 3 & 0 & 2 \\ 2 & 6 & 1 & 7 \\ 1 & 3 & 1 & 5 \end{bmatrix}$, reduce to $\operatorname{rref}(\mathbf{A})$, find the special solutions, and find a spanning set for $\mathcal{C}(\mathbf{A})$ made of columns of $\mathbf{A}$. Express each free column as a combination of the pivot columns.
 
 **5.13.** Let $\mathcal{S}$ be the plane $x_1 - x_2 + x_3 = 0$ and $\mathcal{T}$ the plane $x_1 + x_2 - x_3 = 0$ in $\mathbb{R}^3$. Find $\mathcal{S} \cap \mathcal{T}$, and show that $\mathcal{S} + \mathcal{T} = \mathbb{R}^3$ by writing $\mathbf{e}_1$, $\mathbf{e}_2$, and $\mathbf{e}_3$ each as a sum of a vector from $\mathcal{S}$ and a vector from $\mathcal{T}$.
 

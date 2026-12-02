@@ -103,6 +103,19 @@ def find_chapter_files(manuscript_dir: Path, chapters_dir: Optional[Path] = None
     return files
 
 
+def find_appendix_files(manuscript_dir: Path, chapters_dir: Optional[Path] = None) -> List[Path]:
+    """Find appendix markdown files (app*.md) in natural sorted order."""
+    if chapters_dir is not None:
+        search_dir = chapters_dir
+    elif (manuscript_dir / "current" / "chapters").is_dir():
+        search_dir = manuscript_dir / "current" / "chapters"
+    elif (manuscript_dir / "chapters").is_dir():
+        search_dir = manuscript_dir / "chapters"
+    else:
+        search_dir = manuscript_dir
+    return sorted(search_dir.glob("app*.md"))
+
+
 def extract_book_title(manuscript_dir: Path, default: str = "Manuscript") -> str:
     """Extract book title from README.md or OUTLINE.md if available."""
     for candidate in [
@@ -296,6 +309,21 @@ def combine_manuscript(
                 else:
                     out_lines.append(line)
             blocks.append("\n".join(out_lines))
+
+    # Optionally append appendices when enabled in book.toml ([appendices] include = true).
+    from .book import find_book_toml
+    import tomllib
+    toml_path = find_book_toml(manuscript_dir)
+    include_apps = False
+    if toml_path is not None:
+        meta = tomllib.loads(toml_path.read_text(encoding="utf-8"))
+        include_apps = bool(meta.get("appendices", {}).get("include", False))
+    if include_apps:
+        for app_path in find_appendix_files(manuscript_dir, chapters_dir):
+            raw = app_path.read_text(encoding="utf-8")
+            text = rewrite_image_paths(raw, app_path, target_dir)
+            app_id = app_path.stem.split("_")[0]
+            blocks.append(f'<a id="{app_id}"></a>\n\n{text}')
 
     full_manuscript = "\n\n---\n\n".join(blocks) + "\n"
     output_md.write_text(full_manuscript, encoding="utf-8")

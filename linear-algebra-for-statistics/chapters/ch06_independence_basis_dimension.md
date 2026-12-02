@@ -280,17 +280,17 @@ Coordinates therefore turn any $k$-dimensional subspace into $\mathbb{R}^k$ with
 
 How do we find a basis for the column space of a matrix? Eliminate, and keep the columns that carry pivots.
 
-**Theorem 6.14 (Pivot columns are a basis of the column space).** Let $\mathbf{A}$ be an $m \times n$ matrix, and let $\mathbf{U}$ be its reduced row echelon form, with pivots in columns $j_1 < \cdots < j_r$. Then the columns $j_1, \dots, j_r$ of $\mathbf{A}$ itself form a basis of $\mathcal{C}(\mathbf{A})$. Each other column $j$ is the combination $\mathbf{a}_{\ast j} = \sum_{i=1}^r u_{ij}\,\mathbf{a}_{\ast j_i}$, whose weights are the entries of column $j$ of $\mathbf{U}$.
+**Theorem 6.14 (Pivot columns are a basis of the column space).** Let $\mathbf{A}$ be an $m \times n$ matrix, and let $\operatorname{rref}(\mathbf{A})$ be its reduced row echelon form, with pivots in columns $j_1 < \cdots < j_r$ and entry $[\operatorname{rref}(\mathbf{A})]_{ij}$ in row $i$ and column $j$. Then the columns $j_1, \dots, j_r$ of $\mathbf{A}$ itself form a basis of $\mathcal{C}(\mathbf{A})$. Each other column $j$ is the combination $\mathbf{a}_{\ast j} = \sum_{i=1}^r [\operatorname{rref}(\mathbf{A})]_{ij}\,\mathbf{a}_{\ast j_i}$, whose weights are the entries of column $j$ of $\operatorname{rref}(\mathbf{A})$.
 
-*Proof.* Row operations do not change the solutions of $\mathbf{A}\mathbf{w} = \mathbf{0}$, so $\mathbf{A}\mathbf{w} = \mathbf{0}$ if and only if $\mathbf{U}\mathbf{w} = \mathbf{0}$. Every relation among the columns of $\mathbf{A}$ is therefore a relation among the columns of $\mathbf{U}$, and the reverse holds too. In $\mathbf{U}$, the pivot columns are $\mathbf{e}_1, \dots, \mathbf{e}_r$, since each pivot is a $1$ with zeros above and below it. Any other column $j$ has zeros below row $r$, so it equals $\sum_{i=1}^r u_{ij}\mathbf{e}_i$.
+*Proof.* Row operations do not change the solutions of $\mathbf{A}\mathbf{w} = \mathbf{0}$, so $\mathbf{A}\mathbf{w} = \mathbf{0}$ if and only if $\operatorname{rref}(\mathbf{A})\mathbf{w} = \mathbf{0}$. Every relation among the columns of $\mathbf{A}$ is therefore a relation among the columns of $\operatorname{rref}(\mathbf{A})$, and the reverse holds too. In $\operatorname{rref}(\mathbf{A})$, the pivot columns are $\mathbf{e}_1, \dots, \mathbf{e}_r$, since each pivot is a $1$ with zeros above and below it. Any other column $j$ has zeros below row $r$, so it equals $\sum_{i=1}^r [\operatorname{rref}(\mathbf{A})]_{ij}\mathbf{e}_i$.
 
-*Independent.* If $\sum_i c_i\,\mathbf{a}_{\ast j_i} = \mathbf{0}$, let $\mathbf{w}$ have $c_i$ in position $j_i$ and zeros elsewhere. Then $\mathbf{A}\mathbf{w} = \mathbf{0}$, so $\mathbf{U}\mathbf{w} = \sum_i c_i\mathbf{e}_i = \mathbf{0}$, and every $c_i = 0$.
+*Independent.* If $\sum_i c_i\,\mathbf{a}_{\ast j_i} = \mathbf{0}$, let $\mathbf{w}$ have $c_i$ in position $j_i$ and zeros elsewhere. Then $\mathbf{A}\mathbf{w} = \mathbf{0}$, so $\operatorname{rref}(\mathbf{A})\mathbf{w} = \sum_i c_i\mathbf{e}_i = \mathbf{0}$, and every $c_i = 0$.
 
-*Spanning.* Fix a non-pivot column $j$, and let $\mathbf{w}$ have $-1$ in position $j$, $u_{ij}$ in position $j_i$, and zeros elsewhere. Then $\mathbf{U}\mathbf{w} = -\mathbf{u}_{\ast j} + \sum_i u_{ij}\mathbf{e}_i = \mathbf{0}$, so $\mathbf{A}\mathbf{w} = \mathbf{0}$, which says $\mathbf{a}_{\ast j} = \sum_i u_{ij}\mathbf{a}_{\ast j_i}$. Every column of $\mathbf{A}$ is a combination of the pivot columns, so the pivot columns span $\mathcal{C}(\mathbf{A})$.
+*Spanning.* Fix a non-pivot column $j$, and let $\mathbf{w}$ have $-1$ in position $j$, $[\operatorname{rref}(\mathbf{A})]_{ij}$ in position $j_i$, and zeros elsewhere. Then $\operatorname{rref}(\mathbf{A})\mathbf{w} = -[\operatorname{rref}(\mathbf{A})]_{\ast j} + \sum_i [\operatorname{rref}(\mathbf{A})]_{ij}\mathbf{e}_i = \mathbf{0}$, so $\mathbf{A}\mathbf{w} = \mathbf{0}$, which says $\mathbf{a}_{\ast j} = \sum_i [\operatorname{rref}(\mathbf{A})]_{ij}\mathbf{a}_{\ast j_i}$. Every column of $\mathbf{A}$ is a combination of the pivot columns, so the pivot columns span $\mathcal{C}(\mathbf{A})$.
 
 $\square$
 
-The theorem uses the columns of $\mathbf{A}$, not the columns of $\mathbf{U}$. Elimination preserves the relations among columns but not the columns themselves, so the columns of $\mathbf{U}$ generally span a different space.
+The theorem uses the columns of $\mathbf{A}$, not the columns of $\operatorname{rref}(\mathbf{A})$. Elimination preserves the relations among columns but not the columns themselves, so the columns of $\operatorname{rref}(\mathbf{A})$ generally span a different space.
 
 **Example 6.15 (The gradebook again).** For $\mathbf{G}$ the pivot columns are the first two, so $\mathbf{g}_1$ and $\mathbf{g}_2$ are a basis of $\mathcal{C}(\mathbf{G})$, a plane in $\mathbb{R}^4$. The redundant column has coordinates
 $$
@@ -568,7 +568,7 @@ This lab has three parts: the four tests for independence as one function, a loo
 
 ### 6.5.1 Four Tests in Code
 
-The function `null_basis` collects one solution of $\mathbf{A}\mathbf{c} = \mathbf{0}$ for each free column of the reduced echelon form. Each free column $j$ gives the vector with $1$ in position $j$, the negatives of the entries of column $j$ of $\mathbf{U}$ in the pivot positions, and zeros elsewhere. This is the construction in the proof of Theorem 6.14. The function `four_tests` then answers the question of Theorem 6.2 in four independent ways. It uses `np.linalg.lstsq` for the redundancy test: if a column is a combination of the others, the least squares fit of the column on the others has residual zero.
+The function `null_basis` collects one solution of $\mathbf{A}\mathbf{c} = \mathbf{0}$ for each free column of the reduced echelon form. Each free column $j$ gives the vector with $1$ in position $j$, the negatives of the entries of column $j$ of $\operatorname{rref}(\mathbf{A})$ in the pivot positions, and zeros elsewhere. This is the construction in the proof of Theorem 6.14. The function `four_tests` then answers the question of Theorem 6.2 in four independent ways. It uses `np.linalg.lstsq` for the redundancy test: if a column is a combination of the others, the least squares fit of the column on the others has residual zero.
 
 ```python
 def null_basis(A, tol=1e-10):

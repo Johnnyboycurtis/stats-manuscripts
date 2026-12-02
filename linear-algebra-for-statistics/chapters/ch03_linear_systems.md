@@ -614,7 +614,7 @@ $$
 = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}
 $$
 
-Call this matrix $\mathbf{K}$ for now (the letter is local to this section). It is tridiagonal: nonzero entries only on the diagonal and the two neighbors. Forward elimination has one entry to clear per column. The first pivot is 2 and the multiplier is $-1/2$, so we add $\tfrac12$ times row 1 to row 2. The new row 2 is $(0,\ \tfrac32,\ -1 \mid \tfrac32)$. The second pivot is $\tfrac32$, the multiplier is $-1/(3/2) = -\tfrac23$, and adding $\tfrac23$ times row 2 to row 3 gives the row $(0,\ 0,\ \tfrac43 \mid 2)$:
+Call this matrix $\mathbf{T}$ for now (the letter is local to this section, and returns in Chapters 20 and 21). It is tridiagonal: nonzero entries only on the diagonal and the two neighbors. Forward elimination has one entry to clear per column. The first pivot is 2 and the multiplier is $-1/2$, so we add $\tfrac12$ times row 1 to row 2. The new row 2 is $(0,\ \tfrac32,\ -1 \mid \tfrac32)$. The second pivot is $\tfrac32$, the multiplier is $-1/(3/2) = -\tfrac23$, and adding $\tfrac23$ times row 2 to row 3 gives the row $(0,\ 0,\ \tfrac43 \mid 2)$:
 
 $$
 \left[\begin{array}{ccc|c} 2 & -1 & 0 & 1 \\ 0 & \tfrac32 & -1 & \tfrac32 \\ 0 & 0 & \tfrac43 & 2 \end{array}\right]
@@ -624,7 +624,7 @@ The pivots are $2$, $\tfrac32$, $\tfrac43$. Back substitution: $u_3 = 2/(4/3) = 
 
 The pivots $2, \tfrac32, \tfrac43$ follow a pattern, $\tfrac21, \tfrac32, \tfrac43$, and the pattern holds for a rod with any number of points.
 
-**Theorem 3.23 (Pivots of the heat matrix).** Let $\mathbf{K}_n$ be the $n \times n$ tridiagonal matrix with $2$ on the diagonal and $-1$ on the two neighboring diagonals. Forward elimination without row swaps never meets a zero pivot, and the $k$th pivot is $(k + 1)/k$.
+**Theorem 3.23 (Pivots of the heat matrix).** Let $\mathbf{T}_n$ be the $n \times n$ tridiagonal matrix with $2$ on the diagonal and $-1$ on the two neighboring diagonals. Forward elimination without row swaps never meets a zero pivot, and the $k$th pivot is $(k + 1)/k$.
 
 *Proof.* We use induction on $k$. The first pivot is $2 = 2/1$. Suppose the $k$th pivot is $p_k = (k + 1)/k$, so that row $k$ of the reduced matrix has $p_k$ in column $k$, $-1$ in column $k + 1$, and zeros elsewhere to the right. Row $k + 1$ of the matrix has $-1$ in column $k$, $2$ in column $k + 1$, and $-1$ in column $k + 2$, and earlier steps have not touched it. The only entry to clear below the pivot is the $-1$ in column $k$, so the multiplier is $-1/p_k$, and we add $1/p_k$ times row $k$ to row $k + 1$. Column $k$ of row $k + 1$ becomes $-1 + (1/p_k)\,p_k = 0$. Column $k + 1$ becomes $2 + (1/p_k)(-1) = 2 - 1/p_k$, and column $k + 2$ keeps its $-1$. So the next pivot is $p_{k+1} = 2 - 1/p_k = 2 - k/(k+1) = (k + 2)/(k + 1)$. Every pivot is positive, so none is zero, and no swap is needed.
 
@@ -648,12 +648,12 @@ multiply-subtract operations on the entries of the matrix, which is about $n^3/3
 
 $\square$
 
-Doubling $n$ multiplies the cost by about 8. A system with $n = 1000$ needs $999\cdot1000\cdot1999/6 = 332{,}833{,}500$ multiply-subtracts, which a computer does in a moment, and a system with $n = 10^5$ needs about $3.3\times 10^{14}$, which it does not. The counter in `forward_eliminate` confirms the formula, and the same counter run on the tridiagonal matrix $\mathbf{K}_n$ shows the code ignoring its structure. A tridiagonal elimination in which the zeros are not touched needs only about $3n$ operations (Exercise 3.17), and Chapter 4 and Chapter 21 return to structure.
+Doubling $n$ multiplies the cost by about 8. A system with $n = 1000$ needs $999\cdot1000\cdot1999/6 = 332{,}833{,}500$ multiply-subtracts, which a computer does in a moment, and a system with $n = 10^5$ needs about $3.3\times 10^{14}$, which it does not. The counter in `forward_eliminate` confirms the formula, and the same counter run on the tridiagonal matrix $\mathbf{T}_n$ shows the code ignoring its structure. A tridiagonal elimination in which the zeros are not touched needs only about $3n$ operations (Exercise 3.17), and Chapter 4 and Chapter 21 return to structure.
 
-**Why we rarely compute the inverse.** To find $\mathbf{A}^{-1}$ by Gauss-Jordan on $[\mathbf{A} \mid \mathbf{I}]$ costs on the order of $n^3$ operations, several times the $n^3/3$ of one solve by elimination. And the inverse destroys structure. The inverse of the tridiagonal $\mathbf{K}_3$ is
+**Why we rarely compute the inverse.** To find $\mathbf{A}^{-1}$ by Gauss-Jordan on $[\mathbf{A} \mid \mathbf{I}]$ costs on the order of $n^3$ operations, several times the $n^3/3$ of one solve by elimination. And the inverse destroys structure. The inverse of the tridiagonal $\mathbf{T}_3$ is
 
 $$
-\mathbf{K}_3^{-1} = \frac14\begin{bmatrix} 3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3 \end{bmatrix}
+\mathbf{T}_3^{-1} = \frac14\begin{bmatrix} 3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3 \end{bmatrix}
 $$
 
 which has no zeros, so storing it for a large grid is far more expensive than storing the matrix. Finally, the inverse is no more accurate than elimination, and often less. So $\mathbf{x} = \mathbf{A}^{-1}\mathbf{b}$ is a way of writing the answer and `np.linalg.solve(A, b)` is the way of computing it.
@@ -721,7 +721,7 @@ The largest difference between the two solutions is about $4\times 10^{-13}$, an
 
 ### 3.8.2 The Heat Problem With Fifty Points
 
-For $n$ interior points, $h = 1/(n + 1)$, the matrix is $\mathbf{K}_n$ and the right-hand side is $h^2 f$ with $f = 16$. The exact temperature is $8x(1 - x)$, and since the difference formula is exact for quadratics, the computed values should match it to round-off.
+For $n$ interior points, $h = 1/(n + 1)$, the matrix is $\mathbf{T}_n$ and the right-hand side is $h^2 f$ with $f = 16$. The exact temperature is $8x(1 - x)$, and since the difference formula is exact for quadratics, the computed values should match it to round-off.
 
 ```python
 n = 50

@@ -67,7 +67,7 @@ The first table gives the basic operations. Two differences affect every line of
 | Pseudoinverse | $\mathbf{A}^{+}$ | `np.linalg.pinv(A)` | `pinv(A)` | `MASS::ginv(A)` |
 | Row $i$, column $j$ | $\mathbf{a}_{i\ast}'$, $\mathbf{a}_{\ast j}$ | `A[i, :]`, `A[:, j]` | `A(i, :)`, `A(:, j)` | `A[i, ]`, `A[, j]` |
 
-In MATLAB, `A'` with a plain apostrophe is the conjugate transpose, which equals the transpose for real matrices, and `A.'` is the transpose without conjugation. In R, the function `MASS::ginv` comes from the `MASS` package, which ships with R. The second table gives the factorizations.
+In MATLAB, `A'` with a plain apostrophe is the conjugate transpose, which equals the transpose for real matrices, and `A.'` is the transpose without conjugation. In R, the function `MASS::ginv` comes from the `MASS` package, which ships with R, and `qr(A)` uses a default rank tolerance of `1e-7`, which is looser than `np.linalg.matrix_rank` (near machine precision). The second table gives the factorizations.
 
 | Factorization | NumPy | MATLAB | R |
 | :--- | :--- | :--- | :--- |

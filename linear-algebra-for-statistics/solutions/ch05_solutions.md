@@ -101,10 +101,10 @@ $$
 \xrightarrow{\substack{R_2 - 2R_1 \\ R_3 - R_1}}
 \begin{bmatrix} 1 & 3 & 0 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 1 & 3 \end{bmatrix}
 \xrightarrow{R_3 - R_2}
-\begin{bmatrix} 1 & 3 & 0 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix} = \mathbf{R}
+\begin{bmatrix} 1 & 3 & 0 & 2 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix} = \operatorname{rref}(\mathbf{A})
 $$
 
-The matrix is in reduced form already, since the entry above the second pivot is $0$. Pivot columns are $1$ and $3$, and free columns are $2$ and $4$. The rows of $\mathbf{R}$ say $x_1 = -3x_2 - 2x_4$ and $x_3 = -3x_4$. The special solutions are $\mathbf{s}_2 = (-3, 1, 0, 0)'$ (for $x_2 = 1$, $x_4 = 0$) and $\mathbf{s}_4 = (-2, 0, -3, 1)'$ (for $x_2 = 0$, $x_4 = 1$), so $\mathcal{N}(\mathbf{A}) = \operatorname{span}\{\mathbf{s}_2, \mathbf{s}_4\}$. By Theorem 5.19, the pivot columns of $\mathbf{A}$ itself span the column space: $\mathcal{C}(\mathbf{A}) = \operatorname{span}\{(1, 2, 1)', (0, 1, 1)'\}$. The free columns are combinations of them with the entries of $\mathbf{R}$ as weights: column 2 is $3\cdot(1, 2, 1)' = (3, 6, 3)'$, and column 4 is $2\cdot(1, 2, 1)' + 3\cdot(0, 1, 1)' = (2, 7, 5)'$. Both agree with the columns of $\mathbf{A}$.
+The matrix is in reduced form already, since the entry above the second pivot is $0$. Pivot columns are $1$ and $3$, and free columns are $2$ and $4$. The rows of $\operatorname{rref}(\mathbf{A})$ say $x_1 = -3x_2 - 2x_4$ and $x_3 = -3x_4$. The special solutions are $\mathbf{s}_2 = (-3, 1, 0, 0)'$ (for $x_2 = 1$, $x_4 = 0$) and $\mathbf{s}_4 = (-2, 0, -3, 1)'$ (for $x_2 = 0$, $x_4 = 1$), so $\mathcal{N}(\mathbf{A}) = \operatorname{span}\{\mathbf{s}_2, \mathbf{s}_4\}$. By Theorem 5.19, the pivot columns of $\mathbf{A}$ itself span the column space: $\mathcal{C}(\mathbf{A}) = \operatorname{span}\{(1, 2, 1)', (0, 1, 1)'\}$. The free columns are combinations of them with the entries of $\operatorname{rref}(\mathbf{A})$ as weights: column 2 is $3\cdot(1, 2, 1)' = (3, 6, 3)'$, and column 4 is $2\cdot(1, 2, 1)' + 3\cdot(0, 1, 1)' = (2, 7, 5)'$. Both agree with the columns of $\mathbf{A}$.
 
 **5.13.** For the intersection, the vector must satisfy both equations, so we reduce the stacked matrix:
 

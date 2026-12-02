@@ -53,6 +53,7 @@ This section collects the notation used in the book. Every symbol is defined in 
 | $\boldsymbol{\Pi}$ | A permutation matrix | §2.7 |
 | $[\mathbf{A} \mid \mathbf{b}]$ | The augmented matrix of the system $\mathbf{A}\mathbf{x} = \mathbf{b}$ | §3.2 |
 | $\mathbf{E}$ | An elementary matrix (one row operation) | §3.4 |
+| $\operatorname{rref}(\mathbf{A})$ | The reduced row echelon form of $\mathbf{A}$ | §3.5 |
 | $\mathbf{A}^{-1}$ | The inverse of $\mathbf{A}$ | §3.6 |
 | $\mathbf{L}\mathbf{U}$, $\boldsymbol{\Pi}\mathbf{A} = \mathbf{L}\mathbf{U}$ | LU factorization, without and with row interchanges (here $\mathbf{L}$ has ones on the diagonal) | §4.1, §4.2 |
 | $\mathbf{L}\mathbf{D}\mathbf{U}$ | LDU factorization ($\mathbf{L}$ and $\mathbf{U}$ both with ones on the diagonal) | §4.4 |
@@ -160,12 +161,9 @@ These symbols were introduced by individual chapters while drafting. Each is def
 | Symbol | Meaning | Chapter |
 | :--- | :--- | :--- |
 | $\tau$, $\mathbf{A}_{ij}$ | A permutation as a map; the blocks of a partitioned matrix (also in $\mathbf{A}/\mathbf{A}_{11}$) | 2 |
-| $\operatorname{rref}(\mathbf{A})$ | The reduced row echelon form | 3 (also used in 5 to 7, 13) |
 | $\mathbf{E}_{ij}(c)$, $\mathbf{E}_i(c)$, $\boldsymbol{\Pi}_{ij}$ | The three kinds of elementary matrix | 3 |
-| $\mathbf{K}_n$ | The one-dimensional heat matrix (2 on the diagonal, $-1$ beside it); written $\mathbf{T}_n$ in Chapters 20 and 21 | 3 |
+| $\mathbf{T}_n$ | The one-dimensional heat matrix (2 on the diagonal, $-1$ beside it) | 3, 20, 21 |
 | $\mathbf{L}_1$, $\mathbf{S}_Z$ | Unit lower factor in $\mathbf{L}_1\mathbf{D}\mathbf{L}_1'$; sample covariance of simulated draws | 4 |
-| $\mathbf{R}$ | The reduced row echelon form, $\mathbf{R} = \mathbf{E}\mathbf{A}$ (clashes with the QR factor of Chapter 11) | 5, 7 |
-| $\mathbf{U}$ | The reduced row echelon form, with entries $u_{ij}$ (clashes with the triangular and singular-vector uses) | 6 |
 | $\mathcal{B}_1$, $\mathcal{B}_2$, $\mathbf{S}_{1 \to 2}$, $\mathcal{Z}$ | Two bases; the change-of-basis matrix; the subspace of zero-sum vectors | 6 |
 | $r$, $\mathbf{F}$, $\mathbf{G}$ | Rank as a scalar; the factors in a rank factorization $\mathbf{A} = \mathbf{F}\mathbf{G}$ | 7 (also 13) |
 | $\mathbf{N}$, $\mathbf{B}$, $\boldsymbol{\theta}$ | Nilpotent block and invertible core block (§8.5); parameter vector in the group-effects example (clashes with the angle $\theta$) | 8 |
@@ -184,3 +182,4 @@ These symbols were introduced by individual chapters while drafting. Each is def
 | $\mathbf{D}$, $\mathbf{L}$, $\mathbf{U}$ | Diagonal, strictly lower, and strictly upper parts of $\mathbf{A}$ in a splitting (not the LU factors) | 21 |
 | $\mathcal{P}_n$, $C[a,b]$, $T^{\ast}$, $\partial$, $[T]_{\mathcal{F},\mathcal{B}}$, $\mathbf{G}_{\mathcal{B}}$ | Polynomials of degree at most $n$; continuous functions; the adjoint; the derivative as a transformation; the matrix of $T$; the Gram matrix of a basis | 22 |
 | $\tau^2$, $\boldsymbol{\varepsilon}$, $s^2$, $\mathbf{X}_e$, $\hat{\boldsymbol{\Sigma}}_e$, $\mathbf{W}$ | Noise variance; noise vector; $\mathbf{e}'\mathbf{e}/(n-p)$; residual matrix; residual covariance; whitening matrix | 23 |
+| $\bar{z}$, $\forall$, $\exists$ | Complex conjugate; universal and existential quantifiers (introduced in words) | App B |

@@ -348,7 +348,7 @@ plt.close(fig)
 
 Without pivoting the error grows by about two orders of magnitude for each step of $k$ in the table, from $3\times 10^{-15}$ at $k = 2$ to $8\times 10^{-8}$ at $k = 10$ and $9\times 10^{-5}$ at $k = 12$, and reaches $1.0$ at $k = 16$, where the computed $x_1$ is $0$ and the true value is $1$ (the failure of Section 3.7.2). Partial pivoting stays at or below about $2\times 10^{-16}$ for every $k$. Figure `fig_sol_3_C2.png` shows the two curves: the unpivoted error climbs steadily and saturates at 1, and the pivoted error sits at the floor of rounding. The growth is the multiplier $10^{k}$ at work: the rounding error of about $10^{-16}$ in the second row is multiplied by it when $x_1$ is computed by dividing by the tiny pivot. The unpivoted method becomes useless once $\varepsilon$ is near $10^{-16}$, the size of the rounding error of the machine, and loses digits well before that.
 
-**3.C3.** Build $\mathbf{K}_n$ for each $n$ and compare with the exact solution $\sin(\pi x)/\pi^2$ at the grid points.
+**3.C3.** Build $\mathbf{T}_n$ for each $n$ and compare with the exact solution $\sin(\pi x)/\pi^2$ at the grid points.
 
 ```python
 errs = []

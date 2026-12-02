@@ -60,6 +60,8 @@ def fix_typst_compatibility(
     # 2. Modern Typst symbol updates
     content = content.replace("times.circle", "times.o")
     content = content.replace("minus.circle", "minus.o")
+    content = content.replace("dot.circle", "dot.o")
+    content = content.replace("plus.circle", "plus.o")
     content = content.replace("angle.l", "chevron.l").replace("angle.r", "chevron.r")
     content = re.sub(r"(\bsect\b)", "inter", content)
 
@@ -97,6 +99,7 @@ PART_RE = re.compile(
 )
 ANCHOR_RE = re.compile(r'^<a id="[^"]*"></a>\s*$', re.MULTILINE)
 CHAPTER_RE = re.compile(r"^# Chapter (\d+): (.*)$", re.MULTILINE)
+APPENDIX_RE = re.compile(r"^# Appendix ([A-Z]): (.*)$", re.MULTILINE)
 
 
 def read_book_meta(markdown: str) -> Optional[Dict]:
@@ -152,6 +155,12 @@ def prepare_body(markdown: str, book: Optional[Dict]) -> str:
         return _raw_typst(code)
 
     text = CHAPTER_RE.sub(chapter_block, text)
+
+    def appendix_block(m: re.Match) -> str:
+        letter, title = m.group(1), m.group(2).strip()
+        return _raw_typst(f"#appendix({typ_str(letter)}, {typ_str(title)}) <app{letter}>")
+
+    text = APPENDIX_RE.sub(appendix_block, text)
     # Drop the rules that only separated blocks in the Markdown file.
     text = re.sub(r"^---\s*\n+(?=```\{=typst\})", "", text, flags=re.MULTILINE)
     return text

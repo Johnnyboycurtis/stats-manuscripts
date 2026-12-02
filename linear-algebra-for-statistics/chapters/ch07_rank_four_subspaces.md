@@ -105,24 +105,24 @@ The name "left" refers to the second form: $\mathbf{y}$ multiplies $\mathbf{A}$ 
 
 Figure 7.1 is a schematic, not a plot of a particular matrix. We now prove the dimensions it shows and compute a basis for each subspace. The tool is elimination.
 
-> **Recall.** Gauss-Jordan elimination (Chapter 3) applies row operations to $\mathbf{A}$ until it reaches the reduced row echelon form $\mathbf{R}$. Each row operation is multiplication by an invertible elementary matrix, so $\mathbf{R} = \mathbf{E}\mathbf{A}$ for an invertible $m \times m$ matrix $\mathbf{E}$. In $\mathbf{R}$ the nonzero rows come first, each begins with a leading 1 (a pivot), the pivot is the only nonzero entry in its column, and the pivots move to the right as we go down. The columns without a pivot are the free columns.
+> **Recall.** Gauss-Jordan elimination (Chapter 3) applies row operations to $\mathbf{A}$ until it reaches the reduced row echelon form $\operatorname{rref}(\mathbf{A})$. Each row operation is multiplication by an invertible elementary matrix, so $\operatorname{rref}(\mathbf{A}) = \mathbf{E}\mathbf{A}$ for an invertible $m \times m$ matrix $\mathbf{E}$. In $\operatorname{rref}(\mathbf{A})$ the nonzero rows come first, each begins with a leading 1 (a pivot), the pivot is the only nonzero entry in its column, and the pivots move to the right as we go down. The columns without a pivot are the free columns.
 
-Let $r$ be the number of pivots, in columns $p_1 < \dots < p_r$, and let $f_1 < \dots < f_{n-r}$ be the free columns. Write $[\mathbf{R}]_{ij}$ for the entry of $\mathbf{R}$ in row $i$ and column $j$. For each free column $f$, the *special solution* $\mathbf{s}_f$ is the vector in $\mathbb{R}^n$ with a 1 in position $f$, zeros in the other free positions, and $-[\mathbf{R}]_{if}$ in position $p_i$ for $i = 1, \dots, r$.
+Let $r$ be the number of pivots, in columns $p_1 < \dots < p_r$, and let $f_1 < \dots < f_{n-r}$ be the free columns. Write $[\operatorname{rref}(\mathbf{A})]_{ij}$ for the entry of $\operatorname{rref}(\mathbf{A})$ in row $i$ and column $j$. For each free column $f$, the *special solution* $\mathbf{s}_f$ is the vector in $\mathbb{R}^n$ with a 1 in position $f$, zeros in the other free positions, and $-[\operatorname{rref}(\mathbf{A})]_{if}$ in position $p_i$ for $i = 1, \dots, r$.
 
-**Theorem 7.5 (Bases from the echelon form).** With $\mathbf{R} = \mathbf{E}\mathbf{A}$ as above:
+**Theorem 7.5 (Bases from the echelon form).** With $\operatorname{rref}(\mathbf{A}) = \mathbf{E}\mathbf{A}$ as above:
 
 1. The pivot columns of $\mathbf{A}$, namely $\mathbf{a}_{\ast p_1}, \dots, \mathbf{a}_{\ast p_r}$, form a basis of $\mathcal{C}(\mathbf{A})$.
-2. The $r$ nonzero rows of $\mathbf{R}$, written as columns, form a basis of $\mathcal{C}(\mathbf{A}')$.
+2. The $r$ nonzero rows of $\operatorname{rref}(\mathbf{A})$, written as columns, form a basis of $\mathcal{C}(\mathbf{A}')$.
 3. The $n - r$ special solutions $\mathbf{s}_{f_1}, \dots, \mathbf{s}_{f_{n-r}}$ form a basis of $\mathcal{N}(\mathbf{A})$.
 4. The last $m - r$ rows of $\mathbf{E}$, written as columns, form a basis of $\mathcal{N}(\mathbf{A}')$.
 
-*Proof.* *Part 1.* Because $\mathbf{E}$ is invertible, $\mathbf{A}\mathbf{c} = \mathbf{0}$ holds exactly when $\mathbf{R}\mathbf{c} = \mathbf{0}$. A combination of columns of $\mathbf{A}$ with weights $\mathbf{c}$ is $\mathbf{A}\mathbf{c}$, and the same combination of the columns of $\mathbf{R}$ is $\mathbf{R}\mathbf{c}$. So a set of weights gives a zero combination of the columns of $\mathbf{A}$ exactly when it does so for the columns of $\mathbf{R}$: the columns of $\mathbf{A}$ and of $\mathbf{R}$ satisfy the same linear relations. In $\mathbf{R}$ the pivot columns are $\mathbf{e}_1, \dots, \mathbf{e}_r$, which are independent, so the pivot columns of $\mathbf{A}$ are independent. Every other column $\mathbf{R}\mathbf{e}_j$ has zeros below row $r$, so it is a combination $c_1\mathbf{e}_1 + \cdots + c_r\mathbf{e}_r$ of the pivot columns of $\mathbf{R}$, and the same weights give $\mathbf{a}_{\ast j} = c_1\mathbf{a}_{\ast p_1} + \cdots + c_r\mathbf{a}_{\ast p_r}$. Hence the pivot columns of $\mathbf{A}$ span $\mathcal{C}(\mathbf{A})$.
+*Proof.* *Part 1.* Because $\mathbf{E}$ is invertible, $\mathbf{A}\mathbf{c} = \mathbf{0}$ holds exactly when $\operatorname{rref}(\mathbf{A})\mathbf{c} = \mathbf{0}$. A combination of columns of $\mathbf{A}$ with weights $\mathbf{c}$ is $\mathbf{A}\mathbf{c}$, and the same combination of the columns of $\operatorname{rref}(\mathbf{A})$ is $\operatorname{rref}(\mathbf{A})\mathbf{c}$. So a set of weights gives a zero combination of the columns of $\mathbf{A}$ exactly when it does so for the columns of $\operatorname{rref}(\mathbf{A})$: the columns of $\mathbf{A}$ and of $\operatorname{rref}(\mathbf{A})$ satisfy the same linear relations. In $\operatorname{rref}(\mathbf{A})$ the pivot columns are $\mathbf{e}_1, \dots, \mathbf{e}_r$, which are independent, so the pivot columns of $\mathbf{A}$ are independent. Every other column $\operatorname{rref}(\mathbf{A})\mathbf{e}_j$ has zeros below row $r$, so it is a combination $c_1\mathbf{e}_1 + \cdots + c_r\mathbf{e}_r$ of the pivot columns of $\operatorname{rref}(\mathbf{A})$, and the same weights give $\mathbf{a}_{\ast j} = c_1\mathbf{a}_{\ast p_1} + \cdots + c_r\mathbf{a}_{\ast p_r}$. Hence the pivot columns of $\mathbf{A}$ span $\mathcal{C}(\mathbf{A})$.
 
-*Part 2.* The equation $\mathbf{R} = \mathbf{E}\mathbf{A}$ says every row of $\mathbf{R}$ is a combination of rows of $\mathbf{A}$, and $\mathbf{A} = \mathbf{E}^{-1}\mathbf{R}$ says every row of $\mathbf{A}$ is a combination of rows of $\mathbf{R}$. So the two matrices have the same row space. The zero rows of $\mathbf{R}$ add nothing, so the nonzero rows span. They are independent: row $i$ has a 1 in column $p_i$, where every other row has a 0, so a zero combination $w_1(\text{row }1) + \cdots + w_r(\text{row }r)$ has $w_i = 0$ when we look at entry $p_i$.
+*Part 2.* The equation $\operatorname{rref}(\mathbf{A}) = \mathbf{E}\mathbf{A}$ says every row of $\operatorname{rref}(\mathbf{A})$ is a combination of rows of $\mathbf{A}$, and $\mathbf{A} = \mathbf{E}^{-1}\operatorname{rref}(\mathbf{A})$ says every row of $\mathbf{A}$ is a combination of rows of $\operatorname{rref}(\mathbf{A})$. So the two matrices have the same row space. The zero rows of $\operatorname{rref}(\mathbf{A})$ add nothing, so the nonzero rows span. They are independent: row $i$ has a 1 in column $p_i$, where every other row has a 0, so a zero combination $w_1(\text{row }1) + \cdots + w_r(\text{row }r)$ has $w_i = 0$ when we look at entry $p_i$.
 
-*Part 3.* A vector $\mathbf{x}$ lies in $\mathcal{N}(\mathbf{A})$ exactly when $\mathbf{R}\mathbf{x} = \mathbf{0}$. Row $i$ of $\mathbf{R}$ has a 1 in column $p_i$, a 0 in the other pivot columns, and arbitrary entries in the free columns, so row $i$ of the system reads $x_{p_i} + \sum_{f} [\mathbf{R}]_{if}\,x_f = 0$. The free entries $x_f$ can be chosen freely, and then $x_{p_i} = -\sum_f [\mathbf{R}]_{if}\,x_f$ is forced. This says exactly that $\mathbf{x} = \sum_f x_f\,\mathbf{s}_f$, so the special solutions span $\mathcal{N}(\mathbf{A})$. They are independent because $\mathbf{s}_f$ is the only one with a nonzero entry in position $f$.
+*Part 3.* A vector $\mathbf{x}$ lies in $\mathcal{N}(\mathbf{A})$ exactly when $\operatorname{rref}(\mathbf{A})\mathbf{x} = \mathbf{0}$. Row $i$ of $\operatorname{rref}(\mathbf{A})$ has a 1 in column $p_i$, a 0 in the other pivot columns, and arbitrary entries in the free columns, so row $i$ of the system reads $x_{p_i} + \sum_{f} [\operatorname{rref}(\mathbf{A})]_{if}\,x_f = 0$. The free entries $x_f$ can be chosen freely, and then $x_{p_i} = -\sum_f [\operatorname{rref}(\mathbf{A})]_{if}\,x_f$ is forced. This says exactly that $\mathbf{x} = \sum_f x_f\,\mathbf{s}_f$, so the special solutions span $\mathcal{N}(\mathbf{A})$. They are independent because $\mathbf{s}_f$ is the only one with a nonzero entry in position $f$.
 
-*Part 4.* A vector $\mathbf{y}$ lies in $\mathcal{N}(\mathbf{A}')$ exactly when $\mathbf{y}'\mathbf{A} = \mathbf{0}'$. Write $\mathbf{y}' = \mathbf{w}'\mathbf{E}$, which is possible with $\mathbf{w}' = \mathbf{y}'\mathbf{E}^{-1}$. Then $\mathbf{y}'\mathbf{A} = \mathbf{w}'\mathbf{E}\mathbf{A} = \mathbf{w}'\mathbf{R}$, the combination of the rows of $\mathbf{R}$ with weights $\mathbf{w}$. The nonzero rows of $\mathbf{R}$ are independent (Part 2) and the others are zero, so $\mathbf{w}'\mathbf{R} = \mathbf{0}'$ exactly when $w_1 = \cdots = w_r = 0$, with $w_{r+1}, \dots, w_m$ free. Therefore $\mathbf{y}' = \mathbf{w}'\mathbf{E}$ is a combination of the last $m - r$ rows of $\mathbf{E}$, and these rows span $\mathcal{N}(\mathbf{A}')$. They are independent because $\mathbf{w}'\mathbf{E} = \mathbf{0}'$ forces $\mathbf{w}' = \mathbf{0}'\mathbf{E}^{-1} = \mathbf{0}'$.
+*Part 4.* A vector $\mathbf{y}$ lies in $\mathcal{N}(\mathbf{A}')$ exactly when $\mathbf{y}'\mathbf{A} = \mathbf{0}'$. Write $\mathbf{y}' = \mathbf{w}'\mathbf{E}$, which is possible with $\mathbf{w}' = \mathbf{y}'\mathbf{E}^{-1}$. Then $\mathbf{y}'\mathbf{A} = \mathbf{w}'\mathbf{E}\mathbf{A} = \mathbf{w}'\operatorname{rref}(\mathbf{A})$, the combination of the rows of $\operatorname{rref}(\mathbf{A})$ with weights $\mathbf{w}$. The nonzero rows of $\operatorname{rref}(\mathbf{A})$ are independent (Part 2) and the others are zero, so $\mathbf{w}'\operatorname{rref}(\mathbf{A}) = \mathbf{0}'$ exactly when $w_1 = \cdots = w_r = 0$, with $w_{r+1}, \dots, w_m$ free. Therefore $\mathbf{y}' = \mathbf{w}'\mathbf{E}$ is a combination of the last $m - r$ rows of $\mathbf{E}$, and these rows span $\mathcal{N}(\mathbf{A}')$. They are independent because $\mathbf{w}'\mathbf{E} = \mathbf{0}'$ forces $\mathbf{w}' = \mathbf{0}'\mathbf{E}^{-1} = \mathbf{0}'$.
 
 $\square$
 
@@ -132,26 +132,26 @@ Reading off the dimensions gives the summary.
 | :--- | :--- | :--- | :--- |
 | $\mathcal{C}(\mathbf{A})$ | $\mathbb{R}^m$ | $r$ | Pivot columns of $\mathbf{A}$ |
 | $\mathcal{N}(\mathbf{A}')$ | $\mathbb{R}^m$ | $m - r$ | Last $m - r$ rows of $\mathbf{E}$ |
-| $\mathcal{C}(\mathbf{A}')$ | $\mathbb{R}^n$ | $r$ | Nonzero rows of $\mathbf{R}$ |
+| $\mathcal{C}(\mathbf{A}')$ | $\mathbb{R}^n$ | $r$ | Nonzero rows of $\operatorname{rref}(\mathbf{A})$ |
 | $\mathcal{N}(\mathbf{A})$ | $\mathbb{R}^n$ | $n - r$ | Special solutions |
 
 Part 1 and Part 2 show that the column space and the row space both have dimension $r$, the number of pivots. So $\operatorname{rank}(\mathbf{A}') = \operatorname{rank}(\mathbf{A})$: the number of independent rows equals the number of independent columns. This is *row rank equals column rank*, and it is a result that surprises people the first time they see it, because rows and columns of a rectangular matrix live in different spaces. Chapter 9 gives a second proof, from orthogonality. Applying Theorem 7.3 to $\mathbf{A}'$, which has $m$ columns, gives $\operatorname{rank}(\mathbf{A}) + \operatorname{nullity}(\mathbf{A}') = m$, which is the dimension of the left null space in the table.
 
-Two warnings. First, the pivot columns of $\mathbf{A}$ are the basis of $\mathcal{C}(\mathbf{A})$, not the pivot columns of $\mathbf{R}$. Row operations change the column space: in the example below the column space of $\mathbf{R}$ lies in the plane of vectors with third entry 0, and the column space of $\mathbf{A}$ does not. Row operations do not change the row space or the null space. Second, the right angles in Figure 7.1 have a short explanation. The $i$th entry of $\mathbf{A}\mathbf{x} = \mathbf{0}$ is the dot product of row $i$ with $\mathbf{x}$, so every vector of $\mathcal{N}(\mathbf{A})$ is orthogonal to every row, hence to the whole row space. In the same way, $\mathbf{y}'\mathbf{A} = \mathbf{0}'$ says that every vector of $\mathcal{N}(\mathbf{A}')$ is orthogonal to every column of $\mathbf{A}$. That each pair fills its space as orthogonal complements is the subject of Chapters 8 and 9.
+Two warnings. First, the pivot columns of $\mathbf{A}$ are the basis of $\mathcal{C}(\mathbf{A})$, not the pivot columns of $\operatorname{rref}(\mathbf{A})$. Row operations change the column space: in the example below the column space of $\operatorname{rref}(\mathbf{A})$ lies in the plane of vectors with third entry 0, and the column space of $\mathbf{A}$ does not. Row operations do not change the row space or the null space. Second, the right angles in Figure 7.1 have a short explanation. The $i$th entry of $\mathbf{A}\mathbf{x} = \mathbf{0}$ is the dot product of row $i$ with $\mathbf{x}$, so every vector of $\mathcal{N}(\mathbf{A})$ is orthogonal to every row, hence to the whole row space. In the same way, $\mathbf{y}'\mathbf{A} = \mathbf{0}'$ says that every vector of $\mathcal{N}(\mathbf{A}')$ is orthogonal to every column of $\mathbf{A}$. That each pair fills its space as orthogonal complements is the subject of Chapters 8 and 9.
 
 **Example 7.6 (All four subspaces).** Return to the matrix of Example 7.2. Elimination (clear below the first pivot, scale the second pivot row, clear above and below it) gives
 
 $$
-\mathbf{R} = \begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix},
+\operatorname{rref}(\mathbf{A}) = \begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix},
 \qquad
 \mathbf{E} = \begin{bmatrix} 0 & \tfrac{1}{2} & 0 \\ 1 & -\tfrac{1}{2} & 0 \\ -1 & -1 & 1 \end{bmatrix}
 $$
 
-and one checks $\mathbf{E}\mathbf{A} = \mathbf{R}$, for instance in the first row $\tfrac{1}{2}(2, 4, 0, -2) = (1, 2, 0, -1)$. There are $r = 2$ pivots, in columns 1 and 3, and the free columns are 2 and 4. By Theorem 7.5:
+and one checks $\mathbf{E}\mathbf{A} = \operatorname{rref}(\mathbf{A})$, for instance in the first row $\tfrac{1}{2}(2, 4, 0, -2) = (1, 2, 0, -1)$. There are $r = 2$ pivots, in columns 1 and 3, and the free columns are 2 and 4. By Theorem 7.5:
 
 - $\mathcal{C}(\mathbf{A})$ has basis $(1, 2, 3)'$ and $(1, 0, 1)'$, columns 1 and 3 of $\mathbf{A}$.
-- $\mathcal{C}(\mathbf{A}')$ has basis $(1, 2, 0, -1)'$ and $(0, 0, 1, 1)'$, the nonzero rows of $\mathbf{R}$.
-- $\mathcal{N}(\mathbf{A})$ has basis $\mathbf{s}_2 = (-2, 1, 0, 0)'$ and $\mathbf{s}_4 = (1, 0, -1, 1)'$. The entries come from the free columns of $\mathbf{R}$: column 2 is $(2, 0, 0)'$, so $\mathbf{s}_2$ has $-2$ in position 1 and $0$ in position 3, and column 4 is $(-1, 1, 0)'$, so $\mathbf{s}_4$ has $+1$ in position 1 and $-1$ in position 3.
+- $\mathcal{C}(\mathbf{A}')$ has basis $(1, 2, 0, -1)'$ and $(0, 0, 1, 1)'$, the nonzero rows of $\operatorname{rref}(\mathbf{A})$.
+- $\mathcal{N}(\mathbf{A})$ has basis $\mathbf{s}_2 = (-2, 1, 0, 0)'$ and $\mathbf{s}_4 = (1, 0, -1, 1)'$. The entries come from the free columns of $\operatorname{rref}(\mathbf{A})$: column 2 is $(2, 0, 0)'$, so $\mathbf{s}_2$ has $-2$ in position 1 and $0$ in position 3, and column 4 is $(-1, 1, 0)'$, so $\mathbf{s}_4$ has $+1$ in position 1 and $-1$ in position 3.
 - $\mathcal{N}(\mathbf{A}')$ has basis $(-1, -1, 1)'$, the last row of $\mathbf{E}$. Indeed $-1\cdot(\text{row }1) - 1\cdot(\text{row }2) + 1\cdot(\text{row }3) = \mathbf{0}'$, which is the relation we noticed at the start of Section 7.1.
 
 The dimensions are $2$, $2$, $2$, and $1$, matching $r$, $n - r$, $r$, and $m - r$ with $m = 3$, $n = 4$, $r = 2$. (Example 7.2 found the null vector $(2, -1, 0, 0)'$, which is $-\mathbf{s}_2$.)
@@ -209,7 +209,7 @@ print(left.T + 0.0)
 print(np.allclose(A @ null, 0), np.allclose(left.T @ A, 0))
 ```
 
-The printed $\mathbf{R}$, $\mathbf{E}$, and bases match Example 7.6. Adding `0.0` only turns the signed zeros that elimination leaves behind into plain zeros, so the printout is readable. The last line checks that the columns of `null` are annihilated by $\mathbf{A}$ and that the vector in `left` kills $\mathbf{A}$ from the left.
+The printed $\operatorname{rref}(\mathbf{A})$, $\mathbf{E}$, and bases match Example 7.6. Adding `0.0` only turns the signed zeros that elimination leaves behind into plain zeros, so the printout is readable. The last line checks that the columns of `null` are annihilated by $\mathbf{A}$ and that the vector in `left` kills $\mathbf{A}$ from the left.
 
 ---
 
@@ -323,17 +323,17 @@ In Example 7.7 the column of minutes is $60$ times the column of hours, so $\mat
 
 A matrix of rank $r$ has only $r$ independent columns, so all of its columns are built from $r$ of them. Writing that statement as a matrix product gives a factorization into two thin matrices.
 
-**Theorem 7.13 (Rank factorization).** Let $\mathbf{A}$ be an $m \times n$ matrix of rank $r \ge 1$. Then $\mathbf{A} = \mathbf{F}\mathbf{G}$, where $\mathbf{F}$ is $m \times r$, $\mathbf{G}$ is $r \times n$, and both have rank $r$. One choice takes $\mathbf{F}$ to be the pivot columns of $\mathbf{A}$ and $\mathbf{G}$ to be the nonzero rows of $\mathbf{R}$.
+**Theorem 7.13 (Rank factorization).** Let $\mathbf{A}$ be an $m \times n$ matrix of rank $r \ge 1$. Then $\mathbf{A} = \mathbf{F}\mathbf{G}$, where $\mathbf{F}$ is $m \times r$, $\mathbf{G}$ is $r \times n$, and both have rank $r$. One choice takes $\mathbf{F}$ to be the pivot columns of $\mathbf{A}$ and $\mathbf{G}$ to be the nonzero rows of $\operatorname{rref}(\mathbf{A})$.
 
 Conversely, if $\mathbf{A} = \mathbf{F}\mathbf{G}$ with $\mathbf{F}$ of size $m \times k$ and $\mathbf{G}$ of size $k \times n$, then $\operatorname{rank}(\mathbf{A}) \le k$.
 
-*Proof.* In the proof of Theorem 7.5, Part 1, we showed that column $j$ of $\mathbf{A}$ is $c_1\mathbf{a}_{\ast p_1} + \cdots + c_r\mathbf{a}_{\ast p_r}$, where $c_1, \dots, c_r$ are the first $r$ entries of column $j$ of $\mathbf{R}$. That is, column $j$ of $\mathbf{A}$ equals $\mathbf{F}$ times column $j$ of $\mathbf{G}$, where $\mathbf{F}$ holds the pivot columns and $\mathbf{G}$ the first $r$ rows of $\mathbf{R}$. Since this holds for every column, $\mathbf{A} = \mathbf{F}\mathbf{G}$. The matrix $\mathbf{F}$ has independent columns, so rank $r$, and $\mathbf{G}$ has independent rows (Theorem 7.5, Part 2), so $\operatorname{rank}(\mathbf{G}) = \operatorname{rank}(\mathbf{G}') = r$. For the converse, $\operatorname{rank}(\mathbf{F}\mathbf{G}) \le \operatorname{rank}(\mathbf{F}) \le k$ by Theorem 7.9, since $\mathbf{F}$ has only $k$ columns.
+*Proof.* In the proof of Theorem 7.5, Part 1, we showed that column $j$ of $\mathbf{A}$ is $c_1\mathbf{a}_{\ast p_1} + \cdots + c_r\mathbf{a}_{\ast p_r}$, where $c_1, \dots, c_r$ are the first $r$ entries of column $j$ of $\operatorname{rref}(\mathbf{A})$. That is, column $j$ of $\mathbf{A}$ equals $\mathbf{F}$ times column $j$ of $\mathbf{G}$, where $\mathbf{F}$ holds the pivot columns and $\mathbf{G}$ the first $r$ rows of $\operatorname{rref}(\mathbf{A})$. Since this holds for every column, $\mathbf{A} = \mathbf{F}\mathbf{G}$. The matrix $\mathbf{F}$ has independent columns, so rank $r$, and $\mathbf{G}$ has independent rows (Theorem 7.5, Part 2), so $\operatorname{rank}(\mathbf{G}) = \operatorname{rank}(\mathbf{G}') = r$. For the converse, $\operatorname{rank}(\mathbf{F}\mathbf{G}) \le \operatorname{rank}(\mathbf{F}) \le k$ by Theorem 7.9, since $\mathbf{F}$ has only $k$ columns.
 
 $\square$
 
 So the rank is the smallest $k$ for which $\mathbf{A}$ can be written as a product of an $m \times k$ and a $k \times n$ matrix.
 
-**Example 7.14.** For the matrix $\mathbf{A}$ of Example 7.2, the pivot columns are 1 and 3, and the nonzero rows of $\mathbf{R}$ come from Example 7.6:
+**Example 7.14.** For the matrix $\mathbf{A}$ of Example 7.2, the pivot columns are 1 and 3, and the nonzero rows of $\operatorname{rref}(\mathbf{A})$ come from Example 7.6:
 
 $$
 \begin{bmatrix} 1 & 2 & 1 & 0 \\ 2 & 4 & 0 & -2 \\ 3 & 6 & 1 & -2 \end{bmatrix}
@@ -362,7 +362,7 @@ print(np.allclose(F @ G, T))
 
 The table has rank 2, and the pivots are the math and physics columns. The pivot factorization describes each student by the math and physics scores and the other two subjects as combinations of those: the reading column is $-2$ times math plus $3$ times physics (the third column of $\mathbf{G}$ is $(-2, 3)'$), and writing is $-1$ times math plus $2$ times physics. It differs from the abilities-and-weights factorization by the invertible matrix $\mathbf{M}$ made of the first two columns of the weight table. Which of the many factorizations is most useful is what principal components answer in Chapters 16 and 18.
 
-Row operations give $\mathbf{E}\mathbf{A} = \mathbf{R}$. Column operations, which multiply on the right by invertible matrices, can finish the job of simplifying $\mathbf{A}$.
+Row operations give $\mathbf{E}\mathbf{A} = \operatorname{rref}(\mathbf{A})$. Column operations, which multiply on the right by invertible matrices, can finish the job of simplifying $\mathbf{A}$.
 
 **Theorem 7.15 (Rank-normal form).** Let $\mathbf{A}$ be an $m \times n$ matrix of rank $r$. There are invertible matrices $\mathbf{W}$ ($m \times m$) and $\mathbf{Z}$ ($n \times n$) such that
 
@@ -370,10 +370,10 @@ $$
 \mathbf{W}\mathbf{A}\mathbf{Z} = \begin{bmatrix} \mathbf{I}_r & \mathbf{O} \\ \mathbf{O} & \mathbf{O} \end{bmatrix}
 $$
 
-*Proof.* Take $\mathbf{W} = \mathbf{E}$, so $\mathbf{W}\mathbf{A} = \mathbf{R}$. Let $\boldsymbol{\Pi}$ be the permutation matrix that moves the pivot columns of $\mathbf{R}$ to the front, so that
+*Proof.* Take $\mathbf{W} = \mathbf{E}$, so $\mathbf{W}\mathbf{A} = \operatorname{rref}(\mathbf{A})$. Let $\boldsymbol{\Pi}$ be the permutation matrix that moves the pivot columns of $\operatorname{rref}(\mathbf{A})$ to the front, so that
 
 $$
-\mathbf{R}\boldsymbol{\Pi} = \begin{bmatrix} \mathbf{I}_r & \mathbf{B} \\ \mathbf{O} & \mathbf{O} \end{bmatrix}
+\operatorname{rref}(\mathbf{A})\boldsymbol{\Pi} = \begin{bmatrix} \mathbf{I}_r & \mathbf{B} \\ \mathbf{O} & \mathbf{O} \end{bmatrix}
 $$
 
 for some $r \times (n - r)$ matrix $\mathbf{B}$ (the pivot columns are $\mathbf{e}_1, \dots, \mathbf{e}_r$, and the zero rows stay at the bottom). Multiplying on the right by the invertible matrix $\mathbf{K} = \begin{bmatrix} \mathbf{I}_r & -\mathbf{B} \\ \mathbf{O} & \mathbf{I}_{n-r} \end{bmatrix}$ gives
@@ -394,7 +394,7 @@ Two $m \times n$ matrices are called *equivalent* if one is $\mathbf{P}\mathbf{A
 **Example 7.16.** For the $3 \times 4$ matrix $\mathbf{A}$, the pivot columns are 1 and 3 and the free columns are 2 and 4, so $\boldsymbol{\Pi}$ reorders the columns as $(1, 3, 2, 4)$. Then
 
 $$
-\mathbf{R}\boldsymbol{\Pi} = \begin{bmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix},
+\operatorname{rref}(\mathbf{A})\boldsymbol{\Pi} = \begin{bmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix},
 \qquad
 \mathbf{B} = \begin{bmatrix} 2 & -1 \\ 0 & 1 \end{bmatrix},
 \qquad

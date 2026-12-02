@@ -531,9 +531,10 @@ ax.plot([1 / np.sqrt(2)], [1 / np.sqrt(2)], "ko", ms=4)
 ax.set_aspect("equal")
 ax.set_xlabel("$x_1$")
 ax.set_ylabel("$x_2$")
-ax.legend(loc="lower right", fontsize=8)
+ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=8)
 fig.tight_layout()
-fig.savefig("figures/ch21/fig_21_1_unit_balls.png", dpi=150)
+fig.savefig("figures/ch21/fig_21_1_unit_balls.png", dpi=150,
+            bbox_inches="tight")
 plt.close(fig)
 ```
 
