@@ -395,11 +395,16 @@ Reusable tools live in `scripts/`. When you write a script that you run more tha
 | Script | What it does |
 | :--- | :--- |
 | `scripts/run_chapter_code.py` | Runs all python blocks of a chapter or solutions file (or `--all`) as one script from the book folder; reports errors, run time, and code lines over 79 characters; `--show-output` prints what the code prints |
+| `scripts/check_book.py` | Structural and style checks across the whole book: titles and sections against `OUTLINE.md`, heading levels, `---` before each `##`, banned phrases, em dashes, Unicode in prose, math spacing, exercise and solution pairing, box counts, "Section N.k" references that must resolve, and citations of other chapters' theorem numbers (Chapter 1 excepted) |
 
-Run it before handing off a chapter or a solutions file:
+Run both before handing off a chapter or a solutions file. The code runner takes the file to run (`--show-output` shows what the code prints), and the checker takes no arguments:
+
+```bash
+python3 scripts/check_book.py
+```
+
+Run the code runner on one file like this:
 
 ```bash
 python3 scripts/run_chapter_code.py chapters/ch01_vectors_and_geometry.md --show-output
 ```
-
-Still to write: a linter for the mechanical rules of this guide, and a check that every exercise has a solution.

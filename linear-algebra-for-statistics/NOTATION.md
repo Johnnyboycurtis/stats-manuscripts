@@ -108,7 +108,7 @@ This section collects the notation used in the book. Every symbol is defined in 
 | $\succ$, $\succeq$ | Positive definite; nonnegative definite (written $\mathbf{A} \succ \mathbf{O}$, $\mathbf{A} \succeq \mathbf{O}$) | §17.2 |
 | $\operatorname{In}(\mathbf{A})$ | Inertia: counts of positive, negative, and zero eigenvalues | §17.3 |
 | $r_{\mathbf{A}}(\mathbf{x})$ | Rayleigh quotient $\mathbf{x}'\mathbf{A}\mathbf{x}/\mathbf{x}'\mathbf{x}$ | §17.5 |
-| $\mathbf{U}\mathbf{D}\mathbf{V}'$, $\sigma_i$ | Singular value decomposition; singular values (the diagonal of $\mathbf{D}$) | §18.2 |
+| $\mathbf{U}\mathbf{D}\mathbf{V}'$, $\sigma_i$ | Singular value decomposition; singular values (the diagonal of $\mathbf{D}$) | §18.1 (informally), §18.2 |
 | $\mathbf{A}_k$ | The best rank-$k$ approximation of $\mathbf{A}$ | §18.5 |
 | $\mathbf{J}_k(\lambda)$ | A Jordan block of size $k$ with eigenvalue $\lambda$ | §19.3 |
 
@@ -152,3 +152,35 @@ A few letters serve different roles in different parts of the book. Each role is
 | $\mathbf{S}$ | Similarity matrix | Chapters 6 and 15 |
 | $\mathbf{Q}$ | Orthonormal columns (QR); orthogonal eigenvectors (spectral decomposition) | Chapters 11 and 16 |
 | $\boldsymbol{\Sigma}$ | Covariance matrix. It is never used for singular values; those form $\mathbf{D}$. | Chapter 23 |
+
+## Added During the First Draft (To Be Reviewed)
+
+These symbols were introduced by individual chapters while drafting. Each is defined in the chapter where it appears and is local to it unless stated. They are collected here so that clashes can be resolved in one pass. See `OPEN_QUESTIONS.md` for the decisions this needs.
+
+| Symbol | Meaning | Chapter |
+| :--- | :--- | :--- |
+| $\tau$, $\mathbf{A}_{ij}$ | A permutation as a map; the blocks of a partitioned matrix (also in $\mathbf{A}/\mathbf{A}_{11}$) | 2 |
+| $\operatorname{rref}(\mathbf{A})$ | The reduced row echelon form | 3 (also used in 5 to 7, 13) |
+| $\mathbf{E}_{ij}(c)$, $\mathbf{E}_i(c)$, $\boldsymbol{\Pi}_{ij}$ | The three kinds of elementary matrix | 3 |
+| $\mathbf{K}_n$ | The one-dimensional heat matrix (2 on the diagonal, $-1$ beside it); written $\mathbf{T}_n$ in Chapters 20 and 21 | 3 |
+| $\mathbf{L}_1$, $\mathbf{S}_Z$ | Unit lower factor in $\mathbf{L}_1\mathbf{D}\mathbf{L}_1'$; sample covariance of simulated draws | 4 |
+| $\mathbf{R}$ | The reduced row echelon form, $\mathbf{R} = \mathbf{E}\mathbf{A}$ (clashes with the QR factor of Chapter 11) | 5, 7 |
+| $\mathbf{U}$ | The reduced row echelon form, with entries $u_{ij}$ (clashes with the triangular and singular-vector uses) | 6 |
+| $\mathcal{B}_1$, $\mathcal{B}_2$, $\mathbf{S}_{1 \to 2}$, $\mathcal{Z}$ | Two bases; the change-of-basis matrix; the subspace of zero-sum vectors | 6 |
+| $r$, $\mathbf{F}$, $\mathbf{G}$ | Rank as a scalar; the factors in a rank factorization $\mathbf{A} = \mathbf{F}\mathbf{G}$ | 7 (also 13) |
+| $\mathbf{N}$, $\mathbf{B}$, $\boldsymbol{\theta}$ | Nilpotent block and invertible core block (§8.5); parameter vector in the group-effects example (clashes with the angle $\theta$) | 8 |
+| $\mathrm{SST}$, $\mathrm{SSR}$, $\mathrm{SSE}$, $\mathbf{X}_c$, $\mathbf{P}_{\mathbf{1}}$, $h_{ii}$ | Sums of squares; the column-centered data matrix $\mathbf{C}_n\mathbf{X}$; the hat matrix of the constant column; leverage | 10 (also 18 for $\mathbf{X}_c$) |
+| $\mathbf{T}$, $\mathbf{B}$, $\mathbf{W}$, $\mathbf{Z}$ | Hessenberg or tridiagonal matrix; bidiagonal matrix; the two orthogonal factors in $\mathbf{W}'\mathbf{A}\mathbf{Z}$ | 12 |
+| $\mathbf{A}^{(ij)}$, $c_{ij}$, $\mathbf{A}_j(\mathbf{b})$, $\mathbf{A}[R,S]$ | Matrix with a row and column deleted; cofactor; column replaced by $\mathbf{b}$; submatrix on row set $R$ and column set $S$ | 14 |
+| $\mathbb{C}$, $\mathbb{C}^n$ | The complex numbers; complex columns | 15 |
+| unitary | A matrix with $\mathbf{Q}^{\mathsf{H}}\mathbf{Q} = \mathbf{I}$ | 15 |
+| $\mathbf{R}$ | The upper triangular factor in the Schur form $\mathbf{A} = \mathbf{Q}\mathbf{R}\mathbf{Q}^{\mathsf{H}}$ | 15 |
+| $\mathbf{E}_j$, $\mu_j$, $\mathbf{P}_i$ | Spectral projector for a distinct eigenvalue; the distinct eigenvalues; the rank-one projector $\mathbf{q}_i\mathbf{q}_i'$ (clashes with the elementary matrix $\mathbf{E}$) | 16 |
+| $n_+$, $n_-$, $n_0$, $\mathbf{A}_{[k]}$, $\Delta_k$ | Inertia counts; leading $k \times k$ block and its determinant | 17 |
+| $\mathbf{D}^+$, $\mathbf{U}_r$, $\mathbf{V}_r$, $\mathbf{D}_r$ | Pseudo-inverse of $\mathbf{D}$; first $r$ columns of $\mathbf{U}$ and $\mathbf{V}$; the $r \times r$ block of $\mathbf{D}$ | 18 |
+| $\mathcal{G}_\lambda$, $m_{\mathbf{A}}(t)$, $\mathbf{N}_k$, $e^{\mathbf{M}}$ | Generalized eigenspace; minimal polynomial; the $k \times k$ shift matrix; matrix exponential | 19 |
+| $\mathbf{T}_n$, $\mathbf{S}$, $\mathbf{G}$ | Heat matrix; the selection matrix with columns $\mathbf{e}_j \otimes \mathbf{e}_j$; a generic matrix in the Kronecker sum | 20 |
+| $\mathbf{G}_J$, $\mathbf{G}_{GS}$, $\mathbf{G}_\omega$, $\alpha$, $\omega$ | Iteration matrices of Jacobi, Gauss-Seidel, and SOR; PageRank damping; SOR parameter | 21 |
+| $\mathbf{D}$, $\mathbf{L}$, $\mathbf{U}$ | Diagonal, strictly lower, and strictly upper parts of $\mathbf{A}$ in a splitting (not the LU factors) | 21 |
+| $\mathcal{P}_n$, $C[a,b]$, $T^{\ast}$, $\partial$, $[T]_{\mathcal{F},\mathcal{B}}$, $\mathbf{G}_{\mathcal{B}}$ | Polynomials of degree at most $n$; continuous functions; the adjoint; the derivative as a transformation; the matrix of $T$; the Gram matrix of a basis | 22 |
+| $\tau^2$, $\boldsymbol{\varepsilon}$, $s^2$, $\mathbf{X}_e$, $\hat{\boldsymbol{\Sigma}}_e$, $\mathbf{W}$ | Noise variance; noise vector; $\mathbf{e}'\mathbf{e}/(n-p)$; residual matrix; residual covariance; whitening matrix | 23 |

@@ -1,7 +1,7 @@
 # Linear Algebra for Statistics: A Gentle Introduction with Python
 
 **Author:** Jonathan Navarrete
-**Status:** Planning draft (outline, notation, and style guide written; no chapters yet)
+**Status:** First draft complete (24 chapters, 4 appendices, worked solutions, figures). Unreviewed. See `OPEN_QUESTIONS.md`.
 **Tagline:** *Everything you half-remember from linear algebra, rebuilt so it works.*
 
 ---
@@ -45,10 +45,11 @@ linear-algebra-for-statistics/
 ├── NOTATION.md      # Notation
 ├── MARKDOWNSTYLE.md # Style guide
 ├── book.toml        # Build metadata
-├── chapters/        # chNN_*.md and appX_*.md (empty so far)
-├── solutions/       # chNN_solutions.md, worked solutions (empty so far)
-├── figures/         # chNN/ figures produced by chapter code (empty so far)
-└── scripts/         # reusable tools (none yet)
+├── chapters/        # chNN_*.md and appX_*.md
+├── solutions/       # chNN_solutions.md, worked solutions to every exercise
+├── figures/         # chNN/ figures produced by chapter code
+├── OPEN_QUESTIONS.md # decisions and checks waiting for the author
+└── scripts/         # run_chapter_code.py, check_book.py
 ```
 
 The build uses the shared tool in the repository's `tools/manuscript/`:
@@ -59,8 +60,8 @@ python -m tools.manuscript combine linear-algebra-for-statistics
 
 ## Next Steps
 
-- [ ] Author reviews `OUTLINE.md`, `NOTATION.md`, and `MARKDOWNSTYLE.md` and decides on changes.
-- [ ] Draft Chapter 0 and Chapter 1 as the reference chapters that set voice, structure, and level of detail, with their exercises and solutions.
-- [ ] Write the helper scripts the style guide mentions (a linter, a runner for the python blocks of a chapter, and a check that every exercise has a solution).
-- [ ] Draft Chapters 2 to 23 and Appendices A to D, in outline order, reviewing as we go.
-- [ ] Create `references.bib` with checked entries once the book names sources.
+- [ ] Author reads `OPEN_QUESTIONS.md` and decides the cross-chapter items (echelon-form symbol, letter renamings, trimming).
+- [ ] Review the chapters, starting with Chapters 2 and 3, which are the longest.
+- [ ] Install Pandoc and Typst, build the PDF, and fix rendering problems.
+- [ ] Extend the shared build tool to include the appendices.
+- [ ] Create `references.bib` with checked entries if the book comes to name sources.

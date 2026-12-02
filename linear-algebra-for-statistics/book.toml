@@ -6,7 +6,7 @@
 title = "Linear Algebra for Statistics"
 subtitle = "A Gentle Introduction with Python"
 author = "Jonathan Navarrete"
-status = "Planning draft"
+status = "First draft"
 tagline = "Everything you half-remember from linear algebra, rebuilt so it works."
 
 [[parts]]
