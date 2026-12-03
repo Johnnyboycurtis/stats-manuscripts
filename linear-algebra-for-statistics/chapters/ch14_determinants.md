@@ -47,7 +47,7 @@ The same holds for a parallelepiped and its volume. In $\mathbb{R}^n$ we cannot 
 
 ## 14.2 Definition and Basic Properties, Derived From Row Operations
 
-Write the rows of an $n \times n$ matrix $\mathbf{A}$ as $\mathbf{a}_{1\ast}', \dots, \mathbf{a}_{n\ast}'$. Scaling and shear invariance are special cases of linearity in each row (Theorem 14.3). We use rows because elimination changes rows; Theorem 14.7 shows that columns obey the same rules.
+Write the rows of an $n \times n$ matrix $\mathbf{A}$ as $\mathbf{a}_{1\ast}', \dots, \mathbf{a}_{n\ast}'$. In Section 14.1 we built area from columns; here we state the axioms in terms of rows because elimination changes rows, and Theorem 14.7 soon shows that columns obey the exact same rules ($\det(\mathbf{A}') = \det(\mathbf{A})$). Scaling and shear invariance are special cases of linearity in each row (Theorem 14.3).
 
 **Definition 14.2 (Determinant).** The *determinant* is a function $\det$ that assigns a number $\det(\mathbf{A})$ to every $n \times n$ matrix and satisfies
 
@@ -341,7 +341,7 @@ $$
 
 Here $r_{xy}^2 = 961/1151.25 \approx 0.835$ and $30\cdot 614 - 124^2 = 3044 = 16\cdot 190.25$.
 
-If each observation $\mathbf{z}$ (a row of the data, written as a column) is replaced by $\mathbf{T}\mathbf{z}$ for a $2 \times 2$ matrix $\mathbf{T}$, such as a change of units, the sample covariance matrix becomes $\mathbf{T}\hat{\boldsymbol{\Sigma}}\mathbf{T}'$, and the generalized variance is multiplied by $\det(\mathbf{T})^2$. Measuring $x$ in units ten times smaller multiplies it by 100, and replacing $y$ by $y - 2x$ (a shear, $\det(\mathbf{T}) = 1$) changes nothing.
+If each observation $\mathbf{z}$ (a row of the data, written as a column) is replaced by $\mathbf{T}\mathbf{z}$ for a $2 \times 2$ matrix $\mathbf{T}$, such as a change of units, the sample covariance matrix becomes $\mathbf{T}\hat{\boldsymbol{\Sigma}}\mathbf{T}'$, and the generalized variance is multiplied by $\det(\mathbf{T})^2$. Measuring $x$ in units ten times smaller multiplies it by 100, and replacing $y$ by $y - 2x$ (a shear, $\det(\mathbf{T}) = 1$) changes nothing. For $p \ge 3$ variables, $\det(\hat{\boldsymbol{\Sigma}})$ still scales as the squared $p$-dimensional volume of the centered data cloud; one warning is that a single redundant or near-constant variable sends $\det(\hat{\boldsymbol{\Sigma}}) \to 0$ even when the remaining variables have large spread.
 
 ```python
 x = np.array([2.0, 3, 5, 6, 9])
@@ -486,7 +486,7 @@ big = rng.normal(size=(500, 500))
 print(det(big), np.linalg.slogdet(big))
 ```
 
-The first matrix has a tiny determinant and a huge condition number, and a change of $10^{-8}$ in the right-hand side moves the solution by about 100. The second has a tiny determinant and a condition number of 1. The $500 \times 500$ determinant overflows to $-\infty$, while `slogdet` returns a finite logarithm.
+The first matrix has a tiny determinant and a huge condition number, and a change of $10^{-8}$ in the right-hand side moves the solution by about 100. The second has a tiny determinant and a condition number of 1. The $500 \times 500$ determinant overflows to $-\infty$, while `slogdet` returns `(sign, log(|det|))`, giving a finite logarithm without overflow.
 
 ---
 

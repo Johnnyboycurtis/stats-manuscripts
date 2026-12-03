@@ -65,7 +65,7 @@ The first table gives the basic operations. Two differences affect every line of
 | Vector length | $\lVert\mathbf{x}\rVert$ | `np.linalg.norm(x)` | `norm(x)` | `sqrt(sum(x^2))` |
 | Kronecker product | $\mathbf{A}\otimes\mathbf{B}$ | `np.kron(A, B)` | `kron(A, B)` | `kronecker(A, B)` |
 | Pseudoinverse | $\mathbf{A}^{+}$ | `np.linalg.pinv(A)` | `pinv(A)` | `MASS::ginv(A)` |
-| Row $i$, column $j$ | $\mathbf{a}_{i\ast}'$, $\mathbf{a}_{\ast j}$ | `A[i, :]`, `A[:, j]` | `A(i, :)`, `A(:, j)` | `A[i, ]`, `A[, j]` |
+| Row $i$, column $j$ (1-based) | $\mathbf{a}_{i\ast}'$, $\mathbf{a}_{\ast j}$ | `A[i - 1, :]`, `A[:, j - 1]` | `A(i, :)`, `A(:, j)` | `A[i, ]`, `A[, j]` |
 
 In MATLAB, `A'` with a plain apostrophe is the conjugate transpose, which equals the transpose for real matrices, and `A.'` is the transpose without conjugation. In R, the function `MASS::ginv` comes from the `MASS` package, which ships with R, and `qr(A)` uses a default rank tolerance of `1e-7`, which is looser than `np.linalg.matrix_rank` (near machine precision). The second table gives the factorizations.
 

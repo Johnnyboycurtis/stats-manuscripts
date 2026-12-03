@@ -51,7 +51,7 @@ with equality exactly when $\mathbf{z} = \mathbf{p}$. If $\mathbf{z} \in \mathca
 
 $\square$
 
-So the fit is unique even when the coefficients might not be: the fitted values are the projection, and the coefficients write it in terms of the columns of $\mathbf{X}$. In the scatter plot the residuals are vertical gaps, and in $\mathbb{R}^5$ the residual vector is the perpendicular side of a right triangle.
+So the fit is unique even when the coefficients might not be: the fitted values are the projection, and the coefficients write it in terms of the columns of $\mathbf{X}$. In the 2D scatter plot the residuals are vertical gaps $y_i - \hat{y}_i$ (not perpendiculars to the line), because we are minimizing the sum of squared vertical prediction errors $\sum_{i=1}^n (y_i - \hat{y}_i)^2 = \lVert\mathbf{y} - \hat{\mathbf{y}}\rVert^2$; in $\mathbb{R}^n$, that squared sum is the squared length of the perpendicular side of a right triangle.
 
 ---
 
@@ -85,7 +85,7 @@ $$
 \approx \begin{bmatrix} 47.333 \\ 4.133 \end{bmatrix}
 $$
 
-using $\det(\mathbf{X}'\mathbf{X}) = 775 - 625 = 150$. The fitted values are $\hat{\mathbf{y}} = (55.6,\ 59.733,\ 68,\ 72.133,\ 84.533)'$ and the residuals are $\mathbf{e} = (4.4,\ -4.733,\ 4,\ -6.133,\ 2.467)'$. They add to zero, and $\mathbf{x}'\mathbf{e} = 8.8 - 14.2 + 20 - 36.8 + 22.2 = 0$, so $\mathbf{X}'\mathbf{e} = \mathbf{0}$.
+using the $2 \times 2$ inverse formula with $5 \cdot 155 - 25^2 = 150$. The fitted values are $\hat{\mathbf{y}} = (55.6,\ 59.733,\ 68,\ 72.133,\ 84.533)'$ and the residuals are $\mathbf{e} = (4.4,\ -4.733,\ 4,\ -6.133,\ 2.467)'$. They add to zero, and $\mathbf{x}'\mathbf{e} = 8.8 - 14.2 + 20 - 36.8 + 22.2 = 0$, so $\mathbf{X}'\mathbf{e} = \mathbf{0}$.
 
 ```python
 import numpy as np
@@ -107,7 +107,7 @@ print(beta_hat, fit, res, X.T @ res, sep="\n")
 
 When $\mathbf{X}$ has independent columns, $\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{y}$, and the matrix multiplying $\mathbf{y}$ is the orthogonal projector of Chapter 9 onto $\mathcal{C}(\mathbf{X})$.
 
-**Definition 10.6 (Hat matrix and residual maker).** For $\mathbf{X}$ with independent columns, the *hat matrix* is $\mathbf{P}_{\mathbf{X}} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'$, and $\mathbf{I}_n - \mathbf{P}_{\mathbf{X}}$ is the *residual maker*. For dependent columns, $\mathbf{P}_{\mathbf{X}}$ means the orthogonal projector onto $\mathcal{C}(\mathbf{X})$ (Section 10.5).
+**Definition 10.6 (Hat matrix and residual maker).** For $\mathbf{X}$ with independent columns, the *hat matrix* is $\mathbf{P}_{\mathbf{X}} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'$, and $\mathbf{I}_n - \mathbf{P}_{\mathbf{X}}$ is the *residual maker*. For dependent columns, $\mathbf{P}_{\mathbf{X}}$ means the orthogonal projector onto $\mathcal{C}(\mathbf{X})$ (which can be computed by taking any independent subset of columns that spans $\mathcal{C}(\mathbf{X})$, or via the Moore-Penrose inverse of Chapter 13). Here $\operatorname{tr}(\mathbf{I}_n - \mathbf{P}_{\mathbf{X}}) = n - p$ is the dimension of the residual space, called the *degrees of freedom for error* in regression.
 
 The properties we want hold for any symmetric idempotent matrix, so we prove that first.
 
@@ -222,7 +222,7 @@ so $a = \bar{y}$ and $\mathbf{X}_c'\mathbf{X}_c\mathbf{b} = \mathbf{X}_c'\mathbf
 
 $\square$
 
-**The simulated class.** A class of $n = 200$ students has hours studied, a prior-course average, and an exam score, all simulated. The truth is $\text{score} = 20 + 4\,\text{hours} + 0.5\,\text{prior} + \text{noise}$, with noise of standard deviation 6. Students with high prior averages tend to study more.
+**The simulated class.** Notice what $\hat{\boldsymbol{\Sigma}}\mathbf{b} = \mathbf{s}$ says: when predictors are uncorrelated, $\hat{\boldsymbol{\Sigma}}$ is diagonal and each multiple-regression slope equals its simple-regression slope; when predictors covary (off-diagonal entries of $\hat{\boldsymbol{\Sigma}}$ are nonzero), multiplying by $\hat{\boldsymbol{\Sigma}}^{-1}$ adjusts each slope for all other predictors. A class of $n = 200$ students has hours studied, a prior-course average, and an exam score, all simulated. The truth is $\text{score} = 20 + 4\,\text{hours} + 0.5\,\text{prior} + \text{noise}$, with noise of standard deviation 6. Students with high prior averages tend to study more.
 
 ```python
 rng = np.random.default_rng(10)
@@ -304,7 +304,7 @@ Suppose the data also hold study time in minutes, $60\,\mathbf{x}$. The design $
 
 $\square$
 
-Here the null space is spanned by $\mathbf{v} = (0, 60, -1, 0)'$: raising the hours coefficient by 60 and lowering the minutes coefficient by 1 changes nothing. The data fix the effect of one hour, $\beta_{\text{hours}} + 60\beta_{\text{minutes}}$, and the fitted values, $\text{SSE}$, and $R^2$, but not the split. `np.linalg.lstsq` returns the solution of smallest length, and Chapter 13 shows why.
+Here the null space is spanned by $\mathbf{v} = (0, 60, -1, 0)'$: raising the hours coefficient by 60 and lowering the minutes coefficient by 1 changes nothing. The data fix the effect of one hour, $\beta_{\text{hours}} + 60\beta_{\text{minutes}}$, and the fitted values, $\text{SSE}$, and $R^2$, but not the split. In linear models, combinations like $\beta_{\text{hours}} + 60\beta_{\text{minutes}}$ that take the same value for every least squares solution are called *estimable* (Chapter 13 characterizes them via the row space). `np.linalg.lstsq` returns the solution of smallest length, and Chapter 13 shows why.
 
 ```python
 Xd = np.column_stack([np.ones(n), hrs, 60 * hrs, prior])
@@ -414,7 +414,7 @@ print(np.abs(b_ne - b_lstsq).max(), np.abs(b_ne - b_proj).max(), rank)
 print(np.linalg.cond(XB), np.linalg.cond(XB.T @ XB))
 ```
 
-All three give $(15.666, 3.501, 0.598)$, differing by about $10^{-12}$, and `lstsq` reports rank 3. For the design with the app column, the condition number of $\mathbf{X}$ is about $988$ and that of $\mathbf{X}'\mathbf{X}$ about $977{,}000$, roughly its square (Chapter 11 returns to this).
+All three give $(15.666, 3.501, 0.598)$, differing by about $10^{-12}$, and `lstsq` reports rank 3. For the design with the app column, the condition number (`np.linalg.cond`, a measure of how much rounding or data errors can amplify in the solution; Chapter 21) of $\mathbf{X}$ is about $988$ and that of $\mathbf{X}'\mathbf{X}$ about $977{,}000$, roughly its square (Chapter 11 returns to why squaring it hurts accuracy).
 
 ```python
 import matplotlib

@@ -154,9 +154,9 @@ $$
 \mathbf{B} = \mathbf{A} - 2\mathbf{I} = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 0 & -2 \\ 1 & 0 & -1 \end{bmatrix}
 $$
 
-Here $\mathbf{B} = \mathbf{u}\mathbf{v}'$ with $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, -1)'$, so its rank is 1, and $\mathbf{B}^2 = \mathbf{u}(\mathbf{v}'\mathbf{u})\mathbf{v}' = \mathbf{O}$ because $\mathbf{v}'\mathbf{u} = 0$. So 2 is the only eigenvalue, with algebraic multiplicity 3. The nullities of $\mathbf{B}^0, \mathbf{B}, \mathbf{B}^2$ are $0, 2, 3$, so by Theorem 19.7(b) the numbers of blocks of size at least 1, 2, 3 are $2, 1, 0$: one block of size 2 and one of size 1, so $\mathbf{J} = \mathbf{J}_2(2) \oplus \mathbf{J}_1(2)$.
+Here $\mathbf{B} = \mathbf{u}\mathbf{v}'$ with $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, -1)'$, so its rank is 1, and $\mathbf{B}^2 = \mathbf{u}(\mathbf{v}'\mathbf{u})\mathbf{v}' = \mathbf{O}$ because $\mathbf{v}'\mathbf{u} = 0$. So 2 is the only eigenvalue, with algebraic multiplicity 3. The nullities of $\mathbf{B}^0 = \mathbf{I}, \mathbf{B}, \mathbf{B}^2$ are $0, 2, 3$, so by Theorem 19.7(b) the numbers of blocks of size at least 1, 2, 3 are $2, 1, 0$: one block of size 2 and one of size 1, written as the block-diagonal *direct sum* $\mathbf{J} = \mathbf{J}_2(2) \oplus \mathbf{J}_1(2) = \operatorname{diag}(\mathbf{J}_2(2), \mathbf{J}_1(2))$.
 
-For the basis, take $\mathbf{w} = \mathbf{e}_1$, which has height 2 with $\mathbf{B}\mathbf{w} = \mathbf{u}$. The eigenspace $\mathcal{N}(\mathbf{B}) = \{\mathbf{x} : x_1 = x_3\}$ has dimension 2, so we add an eigenvector independent of $\mathbf{u}$: $\mathbf{z} = \mathbf{e}_2$. (A multiple of $\mathbf{u}$ would repeat a direction; this is the extension step in the proof of Theorem 19.4.) With $\mathbf{S} = [\mathbf{B}\mathbf{w} \;\; \mathbf{w} \;\; \mathbf{z}]$,
+For the basis, choose a vector in $\mathcal{N}(\mathbf{B}^2) \setminus \mathcal{N}(\mathbf{B})$: here $\mathbf{w} = \mathbf{e}_1$ works because $\mathbf{B}\mathbf{w} = \mathbf{u} \ne \mathbf{0}$ and $\mathbf{B}^2\mathbf{w} = \mathbf{0}$ (so $\mathbf{w}$ has height 2). The eigenspace $\mathcal{N}(\mathbf{B}) = \{\mathbf{x} : x_1 = x_3\}$ has dimension 2, so we add an eigenvector independent of $\mathbf{u}$: $\mathbf{z} = \mathbf{e}_2$. (A multiple of $\mathbf{u}$ would repeat a direction; this is the extension step in the proof of Theorem 19.4.) With $\mathbf{S} = [\mathbf{B}\mathbf{w} \;\; \mathbf{w} \;\; \mathbf{z}]$,
 
 $$
 \mathbf{S} = \begin{bmatrix} 1 & 1 & 0 \\ 2 & 0 & 1 \\ 1 & 0 & 0 \end{bmatrix}, \qquad
@@ -434,7 +434,7 @@ plt.close(fig)
 
 **19.9.** For $\mathbf{A}$ of Exercise 19.1, find a formula for $\mathbf{A}^k$ and check it for $k = 2$.
 
-**19.10.** The recursion $x_t = 1.6x_{t-1} - 0.64x_{t-2}$ has $x_0 = 1$, $x_1 = 2$. Write its companion matrix, show it is defective, find $x_t = (a + bt)\rho^t$, and find the $t$ at which $x_t$ is largest.
+**19.10.** The recursion $x_t = 1.6x_{t-1} - 0.64x_{t-2}$ has $x_0 = 1$, $x_1 = 2$. Write its *companion matrix* $\mathbf{C} = \begin{bmatrix} 1.6 & -0.64 \\ 1 & 0 \end{bmatrix}$ mapping $(x_{t-1}, x_{t-2})'$ to $(x_t, x_{t-1})'$, show it is defective, find $x_t = (a + bt)\rho^t$, and find the $t$ at which $x_t$ is largest.
 
 **19.11.** For $\mathbf{A}$ of Exercise 19.1, find $e^{t\mathbf{A}}$, and check that its derivative at $t = 0$ is $\mathbf{A}$.
 

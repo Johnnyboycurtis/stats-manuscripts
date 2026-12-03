@@ -290,7 +290,7 @@ $$
 (\mathbf{A}'\mathbf{A})^{-1} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ -3 & 3 \end{bmatrix}
 $$
 
-since $\det(\mathbf{A}'\mathbf{A}) = 15 - 9 = 6$. Multiply on the left by $\mathbf{A}$ and on the right by $\mathbf{A}'$:
+since $3 \cdot 5 - 3 \cdot 3 = 6$ (the $2 \times 2$ inverse formula of Section 3.6). Multiply on the left by $\mathbf{A}$ and on the right by $\mathbf{A}'$:
 
 $$
 \mathbf{P}_{\mathcal{S}} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ 2 & 0 \\ -1 & 3 \end{bmatrix}\begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{bmatrix}
@@ -338,7 +338,7 @@ $$
 \mathbf{A}'\mathbf{y} = \begin{bmatrix} 340 \\ 1824 \end{bmatrix}
 $$
 
-with $\mathbf{y} = (60, 55, 72, 66, 87)'$ the scores. Since $\det(\mathbf{A}'\mathbf{A}) = 775 - 625 = 150$, solving $\mathbf{A}'\mathbf{A}\mathbf{c} = \mathbf{A}'\mathbf{y}$ gives
+with $\mathbf{y} = (60, 55, 72, 66, 87)'$ the scores. Since $5 \cdot 155 - 25^2 = 150$, solving $\mathbf{A}'\mathbf{A}\mathbf{c} = \mathbf{A}'\mathbf{y}$ gives
 
 $$
 \mathbf{c} = \frac{1}{150}\begin{bmatrix} 155 & -25 \\ -25 & 5 \end{bmatrix}\begin{bmatrix} 340 \\ 1824 \end{bmatrix}
@@ -416,7 +416,7 @@ Figure 7.1 of Chapter 7 drew the four fundamental subspaces of a matrix with sma
 
 (2) Apply part (1) to $\mathbf{A}'$, whose row space is $\mathcal{C}(\mathbf{A})$ and whose null space is $\mathcal{N}(\mathbf{A}')$.
 
-(3) The splitting and the orthogonality come from part (1). For any $\mathbf{x}$, $\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{x}_r + \mathbf{A}\mathbf{x}_n = \mathbf{A}\mathbf{x}_r$ because $\mathbf{A}\mathbf{x}_n = \mathbf{0}$. So every vector $\mathbf{A}\mathbf{x}$ of $\mathcal{C}(\mathbf{A})$ equals $\mathbf{A}\mathbf{x}_r$ for some $\mathbf{x}_r$ in the row space, which means the map is onto. If $\mathbf{x}_r$ and $\mathbf{x}_r'$ are in $\mathcal{C}(\mathbf{A}')$ and $\mathbf{A}\mathbf{x}_r = \mathbf{A}\mathbf{x}_r'$, then $\mathbf{x}_r - \mathbf{x}_r'$ is in $\mathcal{C}(\mathbf{A}') \cap \mathcal{N}(\mathbf{A}) = \{\mathbf{0}\}$, so $\mathbf{x}_r = \mathbf{x}_r'$, which means the map is one-to-one.
+(3) The splitting and the orthogonality come from part (1). For any $\mathbf{x}$, $\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{x}_r + \mathbf{A}\mathbf{x}_n = \mathbf{A}\mathbf{x}_r$ because $\mathbf{A}\mathbf{x}_n = \mathbf{0}$. So every vector $\mathbf{A}\mathbf{x}$ of $\mathcal{C}(\mathbf{A})$ equals $\mathbf{A}\mathbf{x}_r$ for some $\mathbf{x}_r$ in the row space, which means the map is onto. If $\mathbf{x}_r$ and $\tilde{\mathbf{x}}_r$ are in $\mathcal{C}(\mathbf{A}')$ and $\mathbf{A}\mathbf{x}_r = \mathbf{A}\tilde{\mathbf{x}}_r$, then $\mathbf{x}_r - \tilde{\mathbf{x}}_r$ is in $\mathcal{C}(\mathbf{A}') \cap \mathcal{N}(\mathbf{A}) = \{\mathbf{0}\}$, so $\mathbf{x}_r = \tilde{\mathbf{x}}_r$, which means the map is one-to-one.
 
 $\square$
 
@@ -461,7 +461,7 @@ Figure 9.2 shows the theorem for the smallest interesting case, a rank-1 matrix.
 
 ![Figure 9.2. The four subspaces of $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}$. Left, the input space: the row space is the line through $(1, 2)'$, the null space is the perpendicular line through $(-2, 1)'$, and the vector $\mathbf{x} = (3, 1)'$ splits into $\mathbf{x}_r = (1, 2)'$ and $\mathbf{x}_n = (2, -1)'$. Right, the output space: the column space is the line through $(1, 3)'$, the left null space is the perpendicular line through $(3, -1)'$, and $\mathbf{A}\mathbf{x} = (5, 15)'$ lies on the column space.](../figures/ch09/fig_9_2_four_subspaces.png)
 
-In regression, let $\mathbf{X}$ be an $n \times p$ design matrix of rank $p$. Then $\mathbb{R}^n = \mathcal{C}(\mathbf{X}) \oplus \mathcal{N}(\mathbf{X}')$: the fitted values live in the first piece (dimension $p$) and the residual vector lives in the second (dimension $n - p$), because it is orthogonal to every column of $\mathbf{X}$. For the five students the residual vector is confined to a three-dimensional subspace of $\mathbb{R}^5$. This is the geometry behind the phrase "$n - p$ degrees of freedom for error" in Chapter 10.
+In regression, let $\mathbf{X}$ be an $n \times p$ design matrix of rank $p$. Then $\mathbb{R}^n = \mathcal{C}(\mathbf{X}) \oplus \mathcal{N}(\mathbf{X}')$: the fitted values live in the first piece (dimension $p$) and the residual vector lives in the second (dimension $n - p$), because it is orthogonal to every column of $\mathbf{X}$. For the five students the residual vector is confined to a three-dimensional subspace of $\mathbb{R}^5$. This is the geometry behind the "$n - p$ degrees of freedom for error" that appears in Chapter 10.
 
 ---
 

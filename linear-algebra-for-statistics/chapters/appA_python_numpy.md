@@ -19,10 +19,10 @@ The book uses two add-on packages: `numpy` for arrays and matrices, and `matplot
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install numpy matplotlib
+pip install numpy matplotlib scipy sympy
 ```
 
-On Windows the second line is `venv\Scripts\activate`. After activation the word `python` refers to the Python inside the folder `venv`, and `pip install` puts packages there.
+On Windows the second line is `venv\Scripts\activate`. After activation the word `python` refers to the Python inside the folder `venv`, and `pip install` puts packages there (if you only plan to run the core `numpy`/`matplotlib` chapters, `scipy` and `sympy` can be omitted).
 
 ### A.1.2 Scripts and notebooks
 
@@ -60,7 +60,9 @@ print(f"The mean of {len(scores)} scores is {mean(scores):.1f}")
 print(scores[0], scores[-1])   # first entry and last entry
 ```
 
-Four facts about the language are enough to start. First, `range(1, 5)` produces 1, 2, 3, 4: it starts at the first number and stops before the second. Second, the lines inside a loop or a function are indented by four spaces, and the indentation is part of the syntax. Third, `def` defines a function, and `return` hands back its result. Fourth, counting starts at 0, which the next section develops.
+Four facts about the language are enough to start. First, `range(1, 5)` produces 1, 2, 3, 4: it starts at the first number and stops before the second. Second, the lines inside a loop, conditional (`if` / `elif` / `else` with `==`, `!=`, `<`), or function are indented by four spaces, and the indentation is part of the syntax. Third, `def` defines a function, and `return` hands back its result; when a function returns several values (a tuple, like `Q, R = np.linalg.qr(A)`), comma-separated names unpack them, and `*_` discards trailing entries. Fourth, counting starts at 0, which the next section develops.
+
+Three compact idioms also appear throughout the chapters: list comprehensions (`[k ** 2 for k in range(1, 5)]` builds `[1, 4, 9, 16]` in one line), `.append(x)` to grow a list, augmented assignment (`x += 1` or `row /= pivot`, though `/=` fails on integer arrays unless created with `dtype=float`), and `dict(...)` for key-value options in plotting. Chapters also use `axis=0` (down rows, one result per column) and `axis=1` (across columns, one result per row), plus boolean masks such as `R[np.abs(R) < 1e-12] = 0.0` and fancy row indexing such as `R[[i, p]] = R[[p, i]]` to swap rows.
 
 The line `import numpy as np` loads the `numpy` package and gives it the short name `np`. The call to `np.set_printoptions` asks `numpy` to print at most three decimals and to show tiny numbers such as `1e-17` as 0, so that small matrices print readably. Both lines open the first code block of every chapter.
 
@@ -161,9 +163,9 @@ The next table translates the notation of the book into code. Here `A` and `B` a
 | $\mathbf{A} \odot \mathbf{B}$ | `A * B` | Entrywise product |
 | $\mathbf{Q}\mathbf{R}$ | `Q, R = np.linalg.qr(A)` | |
 | $\mathbf{L}\mathbf{L}'$ | `L = np.linalg.cholesky(S)` | Returns the lower triangular $\mathbf{L}$ |
-| $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}'$ | `lam, Q = np.linalg.eigh(S)` | Symmetric $\mathbf{S}$; eigenvalues in increasing order |
-| $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ | `lam, V = np.linalg.eig(A)` | General square $\mathbf{A}$; values may be complex |
-| $\mathbf{U}\mathbf{D}\mathbf{V}'$ | `U, d, Vt = np.linalg.svd(A)` | `d` is a 1-D array of singular values; `Vt` is $\mathbf{V}'$ |
+| $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}'$ | `lam, Q = np.linalg.eigh(S)` | Symmetric $\mathbf{S}$; eigenvalues in increasing order; eigenvectors are columns `Q[:, j]` |
+| $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ | `lam, V = np.linalg.eig(A)` | General square $\mathbf{A}$; values may be complex; eigenvectors are columns `V[:, j]` |
+| $\mathbf{U}\mathbf{D}\mathbf{V}'$ | `U, d, Vt = np.linalg.svd(A, full_matrices=False)` | `d` is a 1-D array of singular values; `Vt` is $\mathbf{V}'$; `full_matrices=False` keeps shapes compatible for `U @ np.diag(d) @ Vt` |
 | $\hat{\boldsymbol{\beta}}$ | `np.linalg.lstsq(X, y, rcond=None)[0]` | Least squares solution |
 
 The table rows are used in the following block, which builds two small matrices by hand and checks that several routines agree with the mathematics.
@@ -254,12 +256,12 @@ The plotting library is `matplotlib`. Its interface has two objects: a *figure* 
 The first example draws a line plot with markers and, in a second panel, vectors as arrows. The method `annotate` with `arrowprops` draws an arrow from a start point to a tip, and `set_aspect("equal")` gives the two axes the same scale, which matters whenever lengths or angles are the point of the picture.
 
 ```python
-import os
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-os.makedirs("figures/appA", exist_ok=True)
+Path("figures/appA").mkdir(parents=True, exist_ok=True)
 
 t = np.linspace(0, 2, 9)
 fig, axes = plt.subplots(1, 2, figsize=(9, 4))
@@ -293,7 +295,7 @@ plt.close(fig)
 
 ![Figure A.1. Left: two curves drawn with `plot`, one with markers and one dashed. Right: the vectors $\mathbf{a} = (3, 1)'$ and $\mathbf{c} = (1, 2)'$ and their sum, drawn as arrows from the origin with equal scales on both axes.](../figures/appA/fig_A_1_lines_arrows.png)
 
-The second example shows a matrix as an image and a function of two variables as a surface in 3-D axes. The method `imshow` colors each entry of a matrix by its value, which is a good way to see the structure of a larger matrix, such as a correlation matrix. A 3-D panel is created by passing `projection="3d"` when the panel is added to the figure.
+The second example shows a matrix as an image and a function of two variables as a surface in 3-D axes. The method `imshow` colors each entry of a matrix by its value, which is a good way to see the structure of a larger matrix, such as a correlation matrix. Because `np.cov` and `np.corrcoef` treat rows as variables by default, we always pass `rowvar=False` for this book's $n \times p$ data matrices (rows = subjects, columns = variables). A 3-D panel is created by passing `projection="3d"` when the panel is added to the figure.
 
 ```python
 rng = np.random.default_rng(3)

@@ -1,6 +1,6 @@
 # Chapter 5: Subspaces and Span
 
-Chapter 1 left a question open. Given a few vectors, which vectors can you reach by adding and scaling them? In the plane the answer could be seen in a picture: two vectors along one line reach only that line, and two vectors in different directions reach everything. In regression the same question has a practical face. A design matrix $\mathbf{X}$ has a few columns, and a choice of weights $\mathbf{w}$ produces the fitted values $\mathbf{X}\mathbf{w}$, a combination of those columns. The set of all fitted values the model can produce is the set of vectors reachable from the columns. What shape does that set have, and what does it mean when the observed response lies outside it?
+Chapter 1 left a question open, and Chapters 3 and 4 focused on square, invertible systems where $\mathbf{A}\mathbf{x} = \mathbf{b}$ has one exact solution. In regression, however, a design matrix $\mathbf{X}$ is usually tall and rectangular, so $\mathbf{X}\mathbf{w} = \mathbf{y}$ almost never holds exactly. Given the columns of $\mathbf{X}$, which vectors can you reach by adding and scaling them? A choice of weights $\mathbf{w}$ produces the fitted values $\mathbf{X}\mathbf{w}$, a combination of those columns. The set of all fitted values the model can produce is the set of vectors reachable from the columns. What shape does that set have, and what does it mean when the observed response lies outside it?
 
 This chapter gives these sets a name and a few working rules. The sets that arise (lines and planes through the origin, and their higher-dimensional cousins) are called subspaces, and a short test decides whether a set is one. The set reached by a list of vectors is their span. Two subspaces come with every matrix: the column space, which collects everything the matrix can output, and the null space, which collects every input the matrix sends to zero. We compute the null space by elimination, by hand and in code, and see why it answers a statistical question: when do two different sets of regression weights give exactly the same fitted values? We close by combining subspaces through intersections and sums.
 
@@ -359,7 +359,7 @@ print(A @ N)
 
 The output shows the reduced matrix of the hand computation, the pivot columns $0$ and $2$ (Python counts from 0), the two special solutions as the columns of `N`, and a zero matrix for `A @ N`.
 
-`NumPy` has no single call for the null space. A library route uses the singular value decomposition of Chapter 18, as a black box: the vectors attached to zero singular values span the null space. The two methods return different vectors, since a null space has many spanning sets, so we compare them with `same_span`.
+`NumPy` has no single call for the null space. A library route uses the singular value decomposition of Chapter 18, as a black box: `np.linalg.svd` returns $\min(m, n)$ singular values in `s` and an $n \times n$ matrix `Vt` whose rows correspond to input directions, so zero-padding `s` to length $n$ and taking the rows of `Vt` with singular value below `tol` spans the null space. The two methods return different vectors, since a null space has many spanning sets, so we compare them with `same_span`.
 
 ```python
 def null_space_svd(A, tol=1e-10):

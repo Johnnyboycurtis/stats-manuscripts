@@ -1,6 +1,6 @@
 # Appendix B: Proofs and Complex Numbers
 
-This appendix collects two kinds of background that the main chapters use without stopping to explain: the standard patterns of mathematical proof, and the arithmetic of complex numbers and complex vectors. Read Sections B.1 and B.2 before the first proof in Chapter 1 if proofs are new to you, and Sections B.3 and B.4 before the eigenvalue chapters.
+This appendix collects two kinds of background that the main chapters use without stopping to explain: the standard patterns of mathematical proof, and the arithmetic of complex numbers and complex vectors. Read Sections B.1 and B.2 alongside Chapters 1 and 2 if proofs are new to you (after seeing matrix multiplication and the transpose in Chapter 2), and Sections B.3 and B.4 before the eigenvalue chapters.
 
 ---
 
@@ -99,6 +99,8 @@ print(np.isclose(np.trace(E.T @ E), np.sum(E ** 2)))
 ```
 
 The trace of $\mathbf{C}\mathbf{D} - \mathbf{D}\mathbf{C}$ prints as about $4 \times 10^{-16}$, which is 0 up to rounding, while the trace of $\mathbf{I}_4$ is 4, as in Example B.3. The last two lines show that $\mathbf{E}'\mathbf{E}$ of a random nonzero $\mathbf{E}$ is far from the zero matrix, and that its trace is the sum of squares of the entries of $\mathbf{E}$, the fact used in Example B.5. The comparisons use `np.allclose` and `np.isclose`, for the reasons given in Appendix A.
+
+Three variants of these patterns also recur across the chapters: proving two subspaces equal ($\mathcal{S} = \mathcal{T}$) by showing $\mathcal{S} \subseteq \mathcal{T}$ and $\mathcal{T} \subseteq \mathcal{S}$ separately; proving uniqueness by assuming two objects satisfy the condition and showing they are equal (as in Example B.2); and proving "the following are equivalent" by a cycle of implications such as $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$.
 
 ---
 
@@ -216,7 +218,7 @@ $$
 
 which is real and positive for every nonzero $\mathbf{x}$. For $\mathbf{x} = (1, i)'$ we get $\mathbf{x}^{\mathsf{H}}\mathbf{x} = 1\cdot 1 + (-i)(i) = 2$, so $\lVert\mathbf{x}\rVert = \sqrt{2}$.
 
-Rules that hold for the transpose carry over with one extra conjugation. The product rule becomes $(\mathbf{A}\mathbf{B})^{\mathsf{H}} = \mathbf{B}^{\mathsf{H}}\mathbf{A}^{\mathsf{H}}$, because conjugation respects products. A square matrix with $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$ is *Hermitian*. A real symmetric matrix is Hermitian, and Hermitian matrices are the complex analogue of symmetric ones. The central fact about them, used in Chapter 16 for real symmetric matrices, has a short proof.
+Rules that hold for the transpose carry over with one extra conjugation: $(\mathbf{A}^{\mathsf{H}})^{\mathsf{H}} = \mathbf{A}$, $(\lambda\mathbf{v})^{\mathsf{H}} = \bar{\lambda}\mathbf{v}^{\mathsf{H}}$, and $(\mathbf{A}\mathbf{B})^{\mathsf{H}} = \mathbf{B}^{\mathsf{H}}\mathbf{A}^{\mathsf{H}}$, because conjugation respects products. Two complex vectors $\mathbf{x}, \mathbf{y} \in \mathbb{C}^n$ are *orthogonal* when $\mathbf{x}^{\mathsf{H}}\mathbf{y} = 0$, and a square complex matrix $\mathbf{Q}$ with $\mathbf{Q}^{\mathsf{H}}\mathbf{Q} = \mathbf{I}$ is *unitary* (the complex analogue of an orthogonal matrix). A square matrix with $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$ is *Hermitian*. A real symmetric matrix is Hermitian, and Hermitian matrices are the complex analogue of symmetric ones. The central fact about them, used in Chapter 16 for real symmetric matrices, has a short proof.
 
 **Theorem B.9.** The eigenvalues of a Hermitian matrix are real.
 
@@ -232,7 +234,7 @@ $$
 
 is Hermitian: its diagonal is real, and the $(1,2)$ entry $1 - i$ is the conjugate of the $(2,1)$ entry $1 + i$. Its trace is 5 and its determinant is $6 - (1 - i)(1 + i) = 6 - 2 = 4$, so its characteristic polynomial is $\lambda^2 - 5\lambda + 4 = (\lambda - 1)(\lambda - 4)$ and its eigenvalues are 1 and 4, both real.
 
-A real matrix need not have real eigenvalues, because the proof above needs $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$. The matrix $\mathbf{B} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ rotates the plane by a quarter turn. With $\mathbf{v} = (1, -i)'$ we get $\mathbf{B}\mathbf{v} = (i, 1)'$, and $i\mathbf{v} = (i, 1)'$ as well, so $\mathbf{v}$ is an eigenvector with eigenvalue $i$. The conjugate vector gives the eigenvalue $-i$.
+A real matrix need not have real eigenvalues, because the proof above needs $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$. The matrix $\mathbf{B} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ rotates the plane by a quarter turn. To find an eigenvector for $\lambda = i$, solve $(\mathbf{B} - i\mathbf{I})\mathbf{v} = \mathbf{0}$: row reduction on $\begin{bmatrix} -i & -1 \\ 1 & -i \end{bmatrix}$ (add $i$ times row 2 to row 1, or divide row 1 by $-i$, which multiplies by $i$) gives $v_1 - iv_2 = 0$, so setting $v_2 = -i$ gives $v_1 = 1$ and $\mathbf{v} = (1, -i)'$ (or equivalently $v_2 = 1$ gives $(i, 1)'$). Checking: $\mathbf{B}\mathbf{v} = (i, 1)' = i\mathbf{v}$. The conjugate vector gives the eigenvalue $-i$.
 
 In `numpy`, `A.conj().T` is $\mathbf{A}^{\mathsf{H}}$, and `np.vdot(x, y)` computes $\mathbf{x}^{\mathsf{H}}\mathbf{y}$: it conjugates its first argument. Plain `x @ y` does not conjugate.
 

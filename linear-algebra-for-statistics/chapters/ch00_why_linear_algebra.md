@@ -66,7 +66,7 @@ b_0 + 9b_1 &\approx 87
 \end{aligned}
 $$
 
-There are more equations than unknowns, so no line passes through all five points and the equations cannot all hold exactly. Linear algebra restates the problem as one question about vectors: find the combination of the two columns $(1, 1, 1, 1, 1)'$ and $(2, 3, 5, 6, 9)'$ that lies closest to the score column $(60, 55, 72, 66, 87)'$. The answer is a projection, and Chapters 9 and 10 build the theory. For now, a library routine gives the answer.
+There are more equations than unknowns, so no line passes through all five points and the equations cannot all hold exactly. Linear algebra restates the problem as one question about vectors: find the combination of the two columns $(1, 1, 1, 1, 1)'$ and $(2, 3, 5, 6, 9)'$ that lies closest to the score column $(60, 55, 72, 66, 87)'$ (the prime `'` marks the transpose, turning a row into a column). The answer is a projection, and Chapters 9 and 10 build the theory. For now, a library routine gives the answer.
 
 ```python
 import numpy as np

@@ -144,7 +144,7 @@ The first piece is the class average and the second is the vector of deviations.
 
 The same constant line has other complements, and each one gives a different split.
 
-**Example 8.6 (A second complement: the baseline).** Let $\mathcal{T}'$ be the set of vectors in $\mathbb{R}^n$ whose first entry is zero. A constant vector with first entry zero is the zero vector, so $\mathcal{C}(\mathbf{1})\cap\mathcal{T}' = \{\mathbf{0}\}$, and $\dim(\mathcal{T}') = n-1$ (it is spanned by $\mathbf{e}_2,\dots,\mathbf{e}_n$). So $\mathcal{T}'$ is also a complement of $\mathcal{C}(\mathbf{1})$. Its split of $\mathbf{y}$ is $\mathbf{y} = y_1\mathbf{1} + (\mathbf{y}-y_1\mathbf{1})$: the constant piece is the first student's score, and the other piece measures everyone against that student. For the five scores,
+**Example 8.6 (A second complement: the baseline).** Let $\tilde{\mathcal{T}}$ be the set of vectors in $\mathbb{R}^n$ whose first entry is zero. A constant vector with first entry zero is the zero vector, so $\mathcal{C}(\mathbf{1})\cap\tilde{\mathcal{T}} = \{\mathbf{0}\}$, and $\dim(\tilde{\mathcal{T}}) = n-1$ (it is spanned by $\mathbf{e}_2,\dots,\mathbf{e}_n$). So $\tilde{\mathcal{T}}$ is also a complement of $\mathcal{C}(\mathbf{1})$. Its split of $\mathbf{y}$ is $\mathbf{y} = y_1\mathbf{1} + (\mathbf{y}-y_1\mathbf{1})$: the constant piece is the first student's score, and the other piece measures everyone against that student. For the five scores,
 
 $$
 \begin{bmatrix} 60 \\ 55 \\ 72 \\ 66 \\ 87 \end{bmatrix}
@@ -400,7 +400,7 @@ The condition holds for an invertible matrix, for a projector (because $\mathbf{
 
 $\square$
 
-So the row space is always a complement of the null space. It is the complement at right angles to $\mathcal{N}(\mathbf{A})$, which Chapter 9 makes precise. In Example 8.14 it is the complement for the constraint $\mathbf{c} = \mathbf{z}$, that is, $\mu = \alpha_1+\alpha_2+\alpha_3$, and the representative of $\boldsymbol{\theta}_0$ is $(56.25, 17.75, 7.75, 30.75)'$. Chapter 13 shows that this is the representative of smallest length.
+So the row space is always a complement of the null space. It is the complement at right angles to $\mathcal{N}(\mathbf{A})$, which Chapter 9 makes precise. In Example 8.14, every row of $\mathbf{X}$ satisfies $\mathbf{x}_{i\ast}'\mathbf{z} = 0$ (since $\mathbf{X}\mathbf{z} = \mathbf{0}$), and since $\operatorname{rank}(\mathbf{X}) = 3 = \dim\mathcal{N}(\mathbf{z}')$, we have $\mathcal{C}(\mathbf{X}') = \mathcal{N}(\mathbf{z}')$. Thus $\mathcal{C}(\mathbf{X}')$ is the complement for the constraint $\mathbf{c} = \mathbf{z}$, that is, $\mu = \alpha_1+\alpha_2+\alpha_3$, and the representative of $\boldsymbol{\theta}_0$ is $(56.25, 17.75, 7.75, 30.75)'$. Chapter 13 shows that this is the representative of smallest length.
 
 ```python
 print(constrain(theta0, z, z))
@@ -593,7 +593,7 @@ $$
 
 **8.9.** Let $\mathbf{P}$ be a projector. Prove: (a) $\mathbf{P}\mathbf{x} = \mathbf{x}$ if and only if $\mathbf{x}\in\mathcal{C}(\mathbf{P})$; (b) $\mathbf{I}-\mathbf{P}$ is a projector with $\mathcal{C}(\mathbf{I}-\mathbf{P}) = \mathcal{N}(\mathbf{P})$ and $\mathcal{N}(\mathbf{I}-\mathbf{P}) = \mathcal{C}(\mathbf{P})$; (c) $\operatorname{rank}(\mathbf{P})+\operatorname{rank}(\mathbf{I}-\mathbf{P}) = n$.
 
-**8.10.** Let $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, 1)'$. Compute $\mathbf{P} = \mathbf{u}\mathbf{v}'/\mathbf{v}'\mathbf{u}$, verify $\mathbf{P}^2 = \mathbf{P}$ by multiplying out, and describe $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$. If $\mathbf{v}'\mathbf{u} = 0$, show that $\mathbf{u}\mathbf{v}'$ is nilpotent.
+**8.10.** Let $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, 1)'$. Compute $\mathbf{P} = \mathbf{u}\mathbf{v}'/\mathbf{v}'\mathbf{u}$, verify $\mathbf{P}^2 = \mathbf{P}$ by multiplying out, and describe $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$. If $\mathbf{v}'\mathbf{u} = 0$, show that $\mathbf{M} = \mathbf{u}\mathbf{v}'$ is nilpotent (meaning $\mathbf{M}^k = \mathbf{O}$ for some $k \ge 1$; here $k = 2$).
 
 **8.11.** Show that $\mathbf{P}'$ is a projector whenever $\mathbf{P}$ is. For $\mathbf{P} = \begin{bmatrix} 1 & -1 \\ 0 & 0 \end{bmatrix}$, find $\mathcal{C}(\mathbf{P}')$ and $\mathcal{N}(\mathbf{P}')$ and compare them with $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$.
 
@@ -623,7 +623,7 @@ $$
 
 **8.C3.** Simulate four groups of sizes $(5, 8, 12, 15)$ with seed 83, group means $(50, 60, 55, 70)$, and noise standard deviation 5 (made-up data with known truth). Build the $40\times 5$ design matrix, find the null space vector $\mathbf{z}$, and take the group means as fitted values. Using Theorem 8.16, compute the representatives of $(0, \text{group means})'$ under $\sum_j\alpha_j = 0$ and under $\sum_j n_j\alpha_j = 0$, where $n_j$ is the size of group $j$. Show that $\mu$ is the mean of the four group means under the first and the mean of all 40 scores under the second, and that both reproduce the fitted values.
 
-**8.C4.** (uses Section 8.5) With seed 84, build $\mathbf{A} = \mathbf{S}\operatorname{diag}(\mathbf{B},\mathbf{N})\mathbf{S}^{-1}$ in $\mathbb{R}^{5\times 5}$, where $\mathbf{S}$ and the $3\times 3$ matrix $\mathbf{B}$ are random normal matrices and $\mathbf{N} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$. Print the ranks of $\mathbf{A}^0,\dots,\mathbf{A}^4$ to find $k$. Then build bases of $\mathcal{C}(\mathbf{A}^k)$ and $\mathcal{N}(\mathbf{A}^k)$, form a matrix $\mathbf{S}'$ from them, and show that $\mathbf{S}'^{-1}\mathbf{A}\mathbf{S}'$ is block diagonal with an invertible $3\times 3$ block and a nilpotent $2\times 2$ block.
+**8.C4.** (uses Section 8.5) With seed 84, build $\mathbf{A} = \mathbf{S}\operatorname{diag}(\mathbf{B},\mathbf{N})\mathbf{S}^{-1}$ in $\mathbb{R}^{5\times 5}$, where $\mathbf{S}$ and the $3\times 3$ matrix $\mathbf{B}$ are random normal matrices and $\mathbf{N} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$. Print the ranks of $\mathbf{A}^0,\dots,\mathbf{A}^4$ to find $k$. Then build bases of $\mathcal{C}(\mathbf{A}^k)$ and $\mathcal{N}(\mathbf{A}^k)$, form a matrix $\tilde{\mathbf{S}}$ from them, and show that $\tilde{\mathbf{S}}^{-1}\mathbf{A}\tilde{\mathbf{S}}$ is block diagonal with an invertible $3\times 3$ block and a nilpotent $2\times 2$ block.
 
 ---
 

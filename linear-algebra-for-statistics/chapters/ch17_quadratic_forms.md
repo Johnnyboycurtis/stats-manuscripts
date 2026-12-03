@@ -177,7 +177,7 @@ So the nonnegative definite matrices are the Gram matrices, and the sample covar
 
 $\square$
 
-**Example 17.16 (Leading minors are not enough).** For $\mathbf{A} = \begin{bmatrix} 0 & 0 \\ 0 & -1 \end{bmatrix}$ the leading minors are $0$ and $0$, but $\mathbf{e}_2'\mathbf{A}\mathbf{e}_2 = -1$, so $\mathbf{A}$ is not nonnegative definite. The principal minor $-1$ from the second row and column catches it.
+**Example 17.16 (Leading minors are not enough).** For $\mathbf{A} = \begin{bmatrix} 0 & 0 \\ 0 & -1 \end{bmatrix}$ the leading minors are $0$ and $0$, but $\mathbf{e}_2'\mathbf{A}\mathbf{e}_2 = -1$, so $\mathbf{A}$ is not nonnegative definite. The principal minor $-1$ from the second row and column catches it. More generally, unlike Theorem 17.8 for $\succ \mathbf{O}$, naive pivots without row swaps fail for $\succeq \mathbf{O}$ (even $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$ has a zero first pivot), and Cholesky $\mathbf{L}\mathbf{L}'$ exists only with $l_{ii} \ge 0$ allowed and is no longer unique; the reliable tests for $\succeq \mathbf{O}$ are eigenvalues $\ge 0$, all principal minors $\ge 0$, and $\mathbf{A} = \mathbf{B}'\mathbf{B}$.
 
 Principal minors of size 1 and 2 have a familiar meaning. For $\mathbf{W} \succeq \mathbf{O}$, the $1 \times 1$ minors give $w_{ii} \ge 0$, so variances are nonnegative, and the $2 \times 2$ minors give $w_{ii}w_{jj} - w_{ij}^2 \ge 0$, that is, $\lvert w_{ij}\rvert \le \sqrt{w_{ii}w_{jj}}$. Applied to a sample covariance matrix, this is the statement that a sample correlation lies in $[-1, 1]$.
 
@@ -342,6 +342,7 @@ print("sample covariance:\n", S, "\neigenvalues", lam)
 
 def dist(P):
     D = P - m
+    # einsum evaluates (D @ inv(S) * D).sum(axis=1): d_i' S^{-1} d_i per row
     return np.sqrt(np.einsum("ij,jk,ik->i", D, np.linalg.inv(S), D))
 
 

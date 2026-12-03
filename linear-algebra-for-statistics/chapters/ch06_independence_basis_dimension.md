@@ -250,7 +250,7 @@ $$
 
 $\square$
 
-The formula is also what regression does. If $\mathbf{x}$ is not in $\mathcal{S}$, the right side still produces a vector of weights, namely the weights of the projection of $\mathbf{x}$ onto $\mathcal{S}$. That is least squares, and it is the subject of Chapter 10. For now we use it only for vectors that are in $\mathcal{S}$.
+The formula is also what regression does. If $\mathbf{x}$ is not in $\mathcal{S}$, the right side still produces a vector of weights, namely the weights of the closest point in $\mathcal{S}$ to $\mathbf{x}$ (the orthogonal projection onto $\mathcal{S}$). That is least squares, and it is the subject of Chapters 9 and 10. For now we use the formula only for vectors that are in $\mathcal{S}$, and Section 6.5.2 warns why forming $\mathbf{A}'\mathbf{A}$ can lose numerical accuracy when columns are nearly dependent.
 
 **Example 6.12.** Let $\mathbf{b}_1 = (1, 0, 1)'$ and $\mathbf{b}_2 = (0, 1, 1)'$, which span a plane in $\mathbb{R}^3$, and let $\mathbf{x} = (2, 3, 5)'$. Then
 $$
@@ -480,7 +480,7 @@ print(P, P @ c1)
 
 We solve the systems with `np.linalg.solve` and do not form the inverses, as the style of the book prescribes. The matrix `P` printed is $\mathbf{S}_2^{-1}\mathbf{S}_1$.
 
-**The statistics link: new predictors from old.** A regression analyst often replaces predictors by combinations of them: hours in minutes, the sum and difference of two scores, a column centered at its mean. If $\mathbf{X}$ is $n \times p$ with independent columns and $\mathbf{T}$ is an invertible $p \times p$ matrix, then $\mathbf{X}\mathbf{T}$ is another basis of the same space $\mathcal{C}(\mathbf{X})$ (Exercise 6.12). Chapter 10 shows that least squares fits depend only on this space, so the fitted values are unchanged, and only the coordinates, the regression coefficients, are relabeled. A small case: for the hours vector $\mathbf{x} = (2, 3, 5, 6, 9)'$ of the five students, with mean $5$ and centered version $\mathbf{x}_c = \mathbf{x} - 5\cdot\mathbf{1}$, we have
+**The statistics link: new predictors from old.** A regression analyst often replaces predictors by combinations of them: hours in minutes, the sum and difference of two scores, a column centered at its mean. If $\mathbf{X}$ is $n \times p$ with independent columns and $\mathbf{T}$ is an invertible $p \times p$ matrix, then $\tilde{\mathbf{X}} = \mathbf{X}\mathbf{T}$ is another basis of the same space $\mathcal{C}(\mathbf{X})$ (Exercise 6.12), and any vector $\mathbf{y} = \mathbf{X}\mathbf{c} = \tilde{\mathbf{X}}(\mathbf{T}^{-1}\mathbf{c})$ has its coordinates transformed by $\mathbf{T}^{-1}$ (Exercise 6.18). Chapter 10 shows that least squares fits depend only on this space, so the fitted values are unchanged, and only the coordinates, the regression coefficients, are relabeled. A small case: for the hours vector $\mathbf{x} = (2, 3, 5, 6, 9)'$ of the five students, with mean $5$ and centered version $\mathbf{x}_c = \mathbf{x} - 5\cdot\mathbf{1}$, we have
 $$
 [\mathbf{1} \ \ \mathbf{x}_c] = [\mathbf{1} \ \ \mathbf{x}]\begin{bmatrix} 1 & -5 \\ 0 & 1 \end{bmatrix}
 $$
@@ -792,7 +792,7 @@ Reduce $\mathbf{A}$ to reduced row echelon form, find the pivot columns, and giv
 
 **6.C1.** Write a function `is_independent(A)` that uses the Gram test with a tolerance, and a second function that uses elimination. Run both on 1,000 random matrices of random shapes (seed 31), half of which have a column built as a combination of the others. Print how many pairs of answers agree. Then take a random $20 \times 3$ matrix, make its third column a combination of the first two plus noise of size $10^{-k}$ for $k = 2, 4, \dots, 14$, and print for each $k$ both answers. Where do they begin to disagree, and why?
 
-**6.C2.** Reproduce the demonstration of Section 6.5.2 with the matrix whose columns are $\mathbf{g}_1$, $\mathbf{g}_2$, and $\mathbf{g}_1 + \mathbf{g}_2 + \varepsilon\mathbf{z}$, but print the condition numbers `np.linalg.cond(A)` and `np.linalg.cond(A.T @ A)` for $\varepsilon = 10^{-1}, 10^{-3}, \dots, 10^{-9}$. State how the second compares with the first and connect your answer to what you saw about the Gram test.
+**6.C2.** Reproduce the demonstration of Section 6.5.2 with the matrix whose columns are $\mathbf{g}_1$, $\mathbf{g}_2$, and $\mathbf{g}_1 + \mathbf{g}_2 + \varepsilon\mathbf{z}$, and (previewing the condition number of Chapter 21, which measures how sensitive a system is to rounding) print `np.linalg.cond(A)` and `np.linalg.cond(A.T @ A)` for $\varepsilon = 10^{-1}, 10^{-3}, \dots, 10^{-9}$. State how the second compares with the first and connect your answer to what you saw about the Gram test.
 
 **6.C3.** Draw a random $4 \times 4$ matrix $\mathbf{S}$ with `rng.normal` (seed 5) and a random $4 \times 4$ matrix $\mathbf{A}$, and a random vector $\mathbf{x}$. Compute $\mathbf{B} = \mathbf{S}^{-1}\mathbf{A}\mathbf{S}$ without an explicit inverse. Verify with `np.allclose` that (a) $[\mathbf{A}\mathbf{x}]_{\mathcal{B}} = \mathbf{B}[\mathbf{x}]_{\mathcal{B}}$, (b) $\operatorname{tr}(\mathbf{B}) = \operatorname{tr}(\mathbf{A})$, and (c) $\mathbf{B}^3 = \mathbf{S}^{-1}\mathbf{A}^3\mathbf{S}$. Then draw a second basis matrix and check that the matrix $\mathbf{S}_{1 \to 2}$ of Theorem 6.24 maps coordinates correctly.
 

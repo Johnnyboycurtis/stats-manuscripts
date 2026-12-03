@@ -26,7 +26,7 @@ Five students record how many hours they studied for an exam and the score they 
 | Hours studied | 2 | 3 | 5 | 6 | 9 |
 | Exam score | 60 | 55 | 72 | 66 | 87 |
 
-Read down the rows of the table and you see five students. Read along the columns, and you see two variables. This book takes the second view: the hours form one list of five numbers, the scores form another, and each list is a vector.
+Read down the columns of the table and you see five students. Read along the rows, and you see two variables. This book takes the second view: the hours form one list of five numbers, the scores form another, and each list is a vector (in Chapter 2, when tables become matrices, we will place subjects in rows and variables in columns).
 
 **Definition 1.1 (Vector).** A *vector* in $\mathbb{R}^n$ is an ordered list of $n$ real numbers, written as a column:
 
@@ -263,7 +263,7 @@ $$
 \mathbf{x}'\mathbf{y} = \lVert\mathbf{x}\rVert\,\lVert\mathbf{y}\rVert\cos\theta
 $$
 
-*Proof.* The points $\mathbf{0}$, $\mathbf{x}$, and $\mathbf{y}$ form a triangle in a plane. Its sides have lengths $\lVert\mathbf{x}\rVert$, $\lVert\mathbf{y}\rVert$, and $\lVert\mathbf{x} - \mathbf{y}\rVert$, and the angle at the origin is $\theta$. The law of cosines gives
+*Proof.* The points $\mathbf{0}$, $\mathbf{x}$, and $\mathbf{y}$ form a triangle in a plane, with the vector $\mathbf{x} - \mathbf{y}$ connecting the tip of $\mathbf{y}$ to the tip of $\mathbf{x}$ (since $\mathbf{y} + (\mathbf{x} - \mathbf{y}) = \mathbf{x}$). Its sides have lengths $\lVert\mathbf{x}\rVert$, $\lVert\mathbf{y}\rVert$, and $\lVert\mathbf{x} - \mathbf{y}\rVert$, and the angle at the origin is $\theta$. By the law of cosines from trigonometry ($c^2 = a^2 + b^2 - 2ab\cos\theta$), which also holds in the degenerate cases $\theta = 0$ and $\theta = \pi$,
 
 $$
 \lVert\mathbf{x} - \mathbf{y}\rVert^2 = \lVert\mathbf{x}\rVert^2 + \lVert\mathbf{y}\rVert^2 - 2\lVert\mathbf{x}\rVert\,\lVert\mathbf{y}\rVert\cos\theta
@@ -487,13 +487,13 @@ $$
 t = \frac{\mathbf{x}_c'\mathbf{y}_c}{\mathbf{x}_c'\mathbf{x}_c} = \frac{124}{30} \approx 4.133
 $$
 
-so the projection is $4.133\,\mathbf{x}_c = (-12.4, -8.267, 0, 4.133, 16.533)'$. In words, the best description of the centered scores as a multiple of the centered hours says that each additional hour of study goes with about 4.13 additional points. That weight is the slope of the least squares line through the five points, and Chapter 10 develops regression from this very projection. The squared length of the shadow compared with the squared length of $\mathbf{y}_c$ is
+so the projection is $4.133\,\mathbf{x}_c = (-12.4, -8.267, 0, 4.133, 16.533)'$. In words, the best description of the centered scores as a multiple of the centered hours says that each additional hour of study goes with about 4.13 additional points. That weight is the slope $b_1$ of the least squares line $\text{score} \approx b_0 + b_1\,\text{hours}$ from Section 0.2.1: once we center both columns so the line passes through $(\bar{x}, \bar{y})$, the intercept $b_0 = \bar{y} - b_1\bar{x}$ is absorbed and only the slope remains (Chapter 10 derives both together). The squared length of the shadow compared with the squared length of $\mathbf{y}_c$ is
 
 $$
-\frac{\lVert\mathbf{p}\rVert^2}{\lVert\mathbf{y}_c\rVert^2} = \frac{4.133^2 \cdot 30}{614} \approx 0.835
+\frac{\lVert\mathbf{p}\rVert^2}{\lVert\mathbf{y}_c\rVert^2} = \frac{(\mathbf{x}_c'\mathbf{y}_c)^2}{\lVert\mathbf{x}_c\rVert^2\lVert\mathbf{y}_c\rVert^2} = r_{xy}^2 = \cos^2\theta \approx \frac{4.133^2 \cdot 30}{614} \approx 0.835
 $$
 
-which equals $r_{xy}^2 = 0.914^2$. So the squared correlation is the fraction of the squared length of the centered scores that lies along the direction of the centered hours: about 83.5% here.
+which equals $0.914^2$. So the squared correlation is the fraction of the squared length of the centered scores that lies along the direction of the centered hours: about 83.5% here.
 
 ```python
 def project(y, x):

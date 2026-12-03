@@ -139,7 +139,7 @@ Part 1 and Part 2 show that the column space and the row space both have dimensi
 
 Two warnings. First, the pivot columns of $\mathbf{A}$ are the basis of $\mathcal{C}(\mathbf{A})$, not the pivot columns of $\operatorname{rref}(\mathbf{A})$. Row operations change the column space: in the example below the column space of $\operatorname{rref}(\mathbf{A})$ lies in the plane of vectors with third entry 0, and the column space of $\mathbf{A}$ does not. Row operations do not change the row space or the null space. Second, the right angles in Figure 7.1 have a short explanation. The $i$th entry of $\mathbf{A}\mathbf{x} = \mathbf{0}$ is the dot product of row $i$ with $\mathbf{x}$, so every vector of $\mathcal{N}(\mathbf{A})$ is orthogonal to every row, hence to the whole row space. In the same way, $\mathbf{y}'\mathbf{A} = \mathbf{0}'$ says that every vector of $\mathcal{N}(\mathbf{A}')$ is orthogonal to every column of $\mathbf{A}$. That each pair fills its space as orthogonal complements is the subject of Chapters 8 and 9.
 
-**Example 7.6 (All four subspaces).** Return to the matrix of Example 7.2. Elimination (clear below the first pivot, scale the second pivot row, clear above and below it) gives
+**Example 7.6 (All four subspaces).** Return to the matrix of Example 7.2. Just as Chapter 3 found $\mathbf{A}^{-1}$ by reducing $[\mathbf{A} \mid \mathbf{I}]$, we find $\mathbf{E}$ by applying the same row operations to $[\mathbf{A} \mid \mathbf{I}_3]$ (equivalently, eliminating $\mathbf{A}'$ finds $\mathcal{N}(\mathbf{A}')$ directly). Elimination (clear below the first pivot, scale the second pivot row, clear above and below it) gives
 
 $$
 \operatorname{rref}(\mathbf{A}) = \begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix},
@@ -156,7 +156,7 @@ and one checks $\mathbf{E}\mathbf{A} = \operatorname{rref}(\mathbf{A})$, for ins
 
 The dimensions are $2$, $2$, $2$, and $1$, matching $r$, $n - r$, $r$, and $m - r$ with $m = 3$, $n = 4$, $r = 2$. (Example 7.2 found the null vector $(2, -1, 0, 0)'$, which is $-\mathbf{s}_2$.)
 
-In regression terms, take $\mathbf{X}$ to be an $n \times p$ design matrix. The column space $\mathcal{C}(\mathbf{X})$ is the set of all fitted vectors the model can produce. The null space $\mathcal{N}(\mathbf{X})$ is the set of coefficient vectors that change no fitted value, so it measures how much the coefficients are not determined by the data. The left null space $\mathcal{N}(\mathbf{X}')$ holds the vectors in $\mathbb{R}^n$ orthogonal to every predictor, and Chapter 10 shows that the residual vector of a regression lives there. When $\mathbf{X}$ has full column rank it has dimension $n - p$.
+In regression terms, take $\mathbf{X}$ to be an $n \times p$ design matrix. The column space $\mathcal{C}(\mathbf{X})$ is the set of all fitted vectors the model can produce. The null space $\mathcal{N}(\mathbf{X})$ is the set of coefficient vectors that change no fitted value, so it measures how much the coefficients are not determined by the data. Its complement, the row space $\mathcal{C}(\mathbf{X}')$, holds the combinations $\mathbf{c}'\boldsymbol{\beta}$ that *are* uniquely determined (Chapter 13 calls these *estimable*). The left null space $\mathcal{N}(\mathbf{X}')$ holds the vectors in $\mathbb{R}^n$ orthogonal to every predictor, and Chapter 10 shows that the residual vector of a regression lives there. When $\mathbf{X}$ has full column rank it has dimension $n - p$.
 
 Code for the whole procedure takes two short functions. The first is Gauss-Jordan elimination on the augmented matrix $[\mathbf{A} \mid \mathbf{I}]$, so that the same row operations also build $\mathbf{E}$. The second reads the four bases out of $\mathbf{R}$ and $\mathbf{E}$ as Theorem 7.5 describes.
 
@@ -265,7 +265,7 @@ $\square$
 
 A product can lose rank but cannot gain it. One consequence is that multiplying by an invertible matrix leaves the rank alone. If $\mathbf{P}$ ($m \times m$) and $\mathbf{Q}$ ($n \times n$) are invertible, then $\operatorname{rank}(\mathbf{P}\mathbf{A}) \le \operatorname{rank}(\mathbf{A}) = \operatorname{rank}(\mathbf{P}^{-1}\mathbf{P}\mathbf{A}) \le \operatorname{rank}(\mathbf{P}\mathbf{A})$, so $\operatorname{rank}(\mathbf{P}\mathbf{A}) = \operatorname{rank}(\mathbf{A})$, and the same argument gives $\operatorname{rank}(\mathbf{A}\mathbf{Q}) = \operatorname{rank}(\mathbf{A})$. Row operations and column operations therefore never change the rank. We use this repeatedly below.
 
-The upper bounds have a matching lower bound.
+The upper bounds have a matching lower bound: $\mathbf{B}$ sends $\mathbb{R}^p$ into an output space of dimension $\operatorname{rank}(\mathbf{B})$ inside $\mathbb{R}^n$, and $\mathbf{A}$ can kill at most $\operatorname{nullity}(\mathbf{A}) = n - \operatorname{rank}(\mathbf{A})$ of those dimensions, leaving at least $\operatorname{rank}(\mathbf{B}) - (n - \operatorname{rank}(\mathbf{A}))$.
 
 **Theorem 7.10 (Sylvester's rank inequality).** For $\mathbf{A}$ of size $m \times n$ and $\mathbf{B}$ of size $n \times p$,
 

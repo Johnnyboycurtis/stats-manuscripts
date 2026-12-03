@@ -31,13 +31,13 @@ Each weight is a product of one entry of $\mathbf{a} = (1-s,\ s)'$ and one entry
 
 The list of all pairwise products of the entries of $\mathbf{a}$ and $\mathbf{b}$ is what the Kronecker product builds. Section 20.5 shows that $g$ is the dot product of that list with the readings stacked column by column.
 
-The second motivation is the grid thread. In Chapter 3 a rod was cut into points and the heat equation became a tridiagonal system. Now take a square plate held at temperature 0 along its edge and heated by a steady source (a made-up model, arbitrary units). Cut each side into $n + 1$ pieces, $h = 1/(n+1)$, and let $u_{ij}$ be the temperature at the interior point in row $i$ and column $j$. Approximating the second derivatives as in Chapter 3, the equation at each point is
+The second motivation is the grid thread. In Chapter 3 a rod was cut into points and the heat equation became a tridiagonal system. Now take a square plate held at temperature 0 along its edge and heated by a steady source (a made-up model, arbitrary units). Cut each side into $n + 1$ pieces, $h = 1/(n+1)$, and let $u_{ij}$ be the temperature at the interior point in row $i$ and column $j$. Summing the horizontal second difference $(2u_{ij} - u_{i,j-1} - u_{i,j+1})/h^2$ and the vertical second difference $(2u_{ij} - u_{i-1,j} - u_{i+1,j})/h^2$ gives the equation at each point:
 
 $$
 4u_{ij} - u_{i-1,j} - u_{i+1,j} - u_{i,j-1} - u_{i,j+1} = h^2 f_{ij}
 $$
 
-with $u = 0$ on the edge. Listing the $n^2$ unknowns in one vector gives an $n^2 \times n^2$ matrix: for $n = 31$ it has $961^2 \approx 9 \times 10^5$ entries, and for $n = 1000$ it would have $10^{12}$. Chapter 3 called the one-dimensional matrix $\mathbf{K}_n$. Because $\mathbf{K}$ with two subscripts is the commutation matrix of Section 20.5, this chapter writes $\mathbf{T}_n$ for the $n \times n$ tridiagonal matrix with $2$ on the diagonal and $-1$ on the two neighboring diagonals. Section 20.6 solves the plate problem with $\mathbf{T}_n$ alone.
+with $u = 0$ on the edge. Listing the $n^2$ unknowns in one vector gives an $n^2 \times n^2$ matrix: for $n = 31$ it has $961^2 \approx 9 \times 10^5$ entries, and for $n = 1000$ it would have $10^{12}$. As in Chapters 3 and 4, we write $\mathbf{T}_n$ for the $n \times n$ tridiagonal matrix with $2$ on the diagonal and $-1$ on the two neighboring diagonals. Section 20.6 solves the plate problem with $\mathbf{T}_n$ alone.
 
 ---
 
@@ -183,7 +183,7 @@ The vector $\operatorname{vec}(\mathbf{A}')$ lists the rows of $\mathbf{A}$, so 
 
 **Definition 20.12 (Commutation matrix).** The *commutation matrix* $\mathbf{K}_{mn}$ is the $mn \times mn$ matrix with $\mathbf{K}_{mn}\operatorname{vec}(\mathbf{A}) = \operatorname{vec}(\mathbf{A}')$ for every $m \times n$ matrix $\mathbf{A}$.
 
-Chapter 3 used $\mathbf{K}$ locally for the heat matrix, which this chapter calls $\mathbf{T}_n$. From here on $\mathbf{K}_{mn}$, always with two subscripts, is the commutation matrix.
+Here $\mathbf{K}_{mn}$, always with two subscripts, is the commutation matrix (distinct from the 1D heat matrix $\mathbf{T}_n$).
 
 **Theorem 20.13 (Properties of the commutation matrix).**
 
@@ -224,7 +224,7 @@ print(np.where(K23 == 1)[1] + 1)
 
 The argument `order="F"` makes `reshape` read the matrix column by column, the order of vec. `NumPy` stores matrices row by row, so the plain `M.flatten()` gives $\operatorname{vec}(\mathbf{M}')$, not $\operatorname{vec}(\mathbf{M})$, as the first line shows. This is the most common slip when translating vec formulas into code.
 
-**Statistics link: multivariate regression.** Suppose $q$ responses are measured on the same $n$ subjects and regressed on the same $n \times p$ design matrix $\mathbf{X}$ (Chapter 10), so $\mathbf{Y} \approx \mathbf{X}\mathbf{B}$ with $\mathbf{Y}$ of size $n \times q$ and $\mathbf{B}$ of size $p \times q$. By the vec identity $\operatorname{vec}(\mathbf{X}\mathbf{B}) = (\mathbf{I}_q \otimes \mathbf{X})\operatorname{vec}(\mathbf{B})$, so least squares for the stacked response is ordinary least squares with design $\mathbf{I}_q \otimes \mathbf{X}$. Its normal equations matrix is $\mathbf{I} \otimes \mathbf{X}'\mathbf{X}$, and the solution is $(\mathbf{I} \otimes (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}')\operatorname{vec}(\mathbf{Y}) = \operatorname{vec}((\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{Y})$. The big problem splits into $q$ ordinary regressions, one per column of $\mathbf{Y}$.
+**Statistics link: multivariate regression.** Suppose $q$ responses are measured on the same $n$ subjects and regressed on the same $n \times p$ design matrix $\mathbf{X}$ (Chapter 10), so $\mathbf{Y} \approx \mathbf{X}\mathbf{B}$ with $\mathbf{Y}$ of size $n \times q$ and $\mathbf{B}$ of size $p \times q$. By the vec identity $\operatorname{vec}(\mathbf{X}\mathbf{B}) = (\mathbf{I}_q \otimes \mathbf{X})\operatorname{vec}(\mathbf{B})$, so least squares for the stacked response is ordinary least squares with design $\mathbf{I}_q \otimes \mathbf{X}$. Its normal equations matrix is $\mathbf{I} \otimes \mathbf{X}'\mathbf{X}$, and the solution is $(\mathbf{I} \otimes (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}')\operatorname{vec}(\mathbf{Y}) = \operatorname{vec}((\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{Y})$. With uncorrelated outcomes the big problem splits into $q$ ordinary regressions; when outcomes are correlated across a $q \times q$ covariance $\boldsymbol{\Sigma}$, stacking with $\operatorname{vec}$ and $\boldsymbol{\Sigma} \otimes \mathbf{I}_n$ keeps the full system in one matrix.
 
 **Grid link: refining a grid.** Linear interpolation from three equally spaced points to five is the $5 \times 3$ matrix $\mathbf{P}$ with rows $\mathbf{e}_1'$, $\tfrac12(\mathbf{e}_1 + \mathbf{e}_2)'$, $\mathbf{e}_2'$, $\tfrac12(\mathbf{e}_2 + \mathbf{e}_3)'$, $\mathbf{e}_3'$. Interpolating a $3 \times 3$ grid of values $\mathbf{F}$ down the columns and then along the rows is $\mathbf{P}\mathbf{F}\mathbf{P}'$, which in vec form is $(\mathbf{P} \otimes \mathbf{P})\operatorname{vec}(\mathbf{F})$. Bilinear interpolation of a whole grid is a Kronecker product that never needs to be formed. Section 20.8 checks it.
 
@@ -525,4 +525,4 @@ plt.close(fig)
 
 ## What Comes Next
 
-Chapter 21 turns to norms and to the convergence of iterations. The grid problem returns there: when the coefficients vary from point to point the eigenvalue trick of this chapter fails, and Jacobi, Gauss-Seidel, and conjugate gradient iterations take over. The eigenvalues $\lambda_k + \lambda_l$ found here control how fast they converge. Chapter 22 steps back to general vector spaces, where the Kronecker product reappears as the tensor product, and Chapter 23 uses vec and the Kronecker product for matrices of observations.
+Chapter 21 turns to norms and to the convergence of iterations. When a grid problem has coefficients that vary from point to point, the eigenvalue trick of this chapter fails, and Jacobi, Gauss-Seidel, and conjugate gradient iterations take over; Chapter 21 demonstrates those solvers on the 1D heat matrix and explains how eigenvalues control convergence speed. Chapter 22 steps back to abstract vector spaces and inner products on functions, and Chapter 23 brings the regression and covariance threads together through random vectors.

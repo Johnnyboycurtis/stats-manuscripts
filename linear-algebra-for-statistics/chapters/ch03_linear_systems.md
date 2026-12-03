@@ -528,7 +528,7 @@ The inverse, when it exists, is unique. If $\mathbf{B}$ and $\mathbf{C}$ both wo
 
 $\square$
 
-In words, a square system has a solution for every right-hand side exactly when elimination produces $n$ pivots, and then the solution is unique. Later chapters add more equivalent statements to the list: in terms of rank (Chapter 7) and of the determinant (Chapter 14).
+In words, a square system has a solution for every right-hand side exactly when elimination produces $n$ pivots, and then the solution is unique. A useful consequence is that for a square matrix, a one-sided inverse is already the two-sided inverse: if $\mathbf{A}\mathbf{C} = \mathbf{I}$, then $\mathbf{A}\mathbf{x} = \mathbf{b}$ is solved by $\mathbf{x} = \mathbf{C}\mathbf{b}$ for every $\mathbf{b} \in \mathbb{R}^n$, so $\mathbf{A}$ is invertible by (2) $\Rightarrow$ (4), and multiplying $\mathbf{A}\mathbf{C} = \mathbf{I}$ on the left by $\mathbf{A}^{-1}$ gives $\mathbf{C} = \mathbf{A}^{-1}$ (similarly, $\mathbf{C}\mathbf{A} = \mathbf{I}$ forces $\mathbf{A}\mathbf{x} = \mathbf{0} \Rightarrow \mathbf{x} = \mathbf{C}\mathbf{A}\mathbf{x} = \mathbf{0}$, so $\mathbf{C} = \mathbf{A}^{-1}$ by (3) $\Rightarrow$ (4)). Later chapters add more equivalent statements to the list: in terms of rank (Chapter 7) and of the determinant (Chapter 14).
 
 ### 3.6.1 Computing the Inverse and Its Properties
 
@@ -691,7 +691,7 @@ print(np.diag(U), ops, (n - 1) * n * (2 * n - 1) // 6)
 print(back_substitute(U, c), np.linalg.inv(K) * 4)
 ```
 
-Without pivoting the answer is $(0, 1)'$. With partial pivoting it is $(1, 1)'$, the same as the library routine. The second block reproduces the pivots $2, 1.5, 1.333$ of the heat problem, the solution $(1.5, 2, 1.5)'$, and the operation count of 5 for $n = 3$ (the formula gives $2\cdot3\cdot5/6 = 5$). The last matrix printed is $4\mathbf{K}_3^{-1}$, which has no zeros.
+Without pivoting the answer is $(0, 1)'$. With partial pivoting it is $(1, 1)'$, the same as the library routine. The second block reproduces the pivots $2, 1.5, 1.333$ of the heat problem, the solution $(1.5, 2, 1.5)'$, and the operation count of 5 for $n = 3$ (the formula gives $2\cdot3\cdot5/6 = 5$). The last matrix printed is $4\mathbf{T}_3^{-1}$, which has no zeros.
 
 There is a second source of error that no row order can repair. Some systems are so sensitive that a tiny change in $\mathbf{b}$ or $\mathbf{A}$ changes the solution a great deal, even when the arithmetic is exact. Two nearly parallel lines meet at a point that moves a long way when one line is nudged (Exercise 3.18). A number that measures this sensitivity, the condition number, is the subject of Chapter 21. The lab shows an example whose error comes from the matrix and not from the algorithm.
 
@@ -931,9 +931,9 @@ $$
 
 **3.C2.** Reproduce the experiment of Section 3.7.2 for $\varepsilon = 10^{-k}$ with $k = 2, 4, \dots, 20$. For each $\varepsilon$ solve $\begin{bmatrix} \varepsilon & 2 \\ 1 & 3 \end{bmatrix}\mathbf{x} = (2, 4)'$ with and without partial pivoting, and compare with `np.linalg.solve`. Print the error in $x_1$ for both and plot both on a log scale against $k$. State at what size of $\varepsilon$ the unpivoted method fails and why.
 
-**3.C3.** Solve the heat problem with the source $f(x) = \sin(\pi x)$, whose exact solution is $u(x) = \sin(\pi x)/\pi^2$. For $n = 3, 7, 15, 31$ (so that $h = 1/4, 1/8, 1/16, 1/32$) build $\mathbf{K}_n$, use the right-hand side $h^2 f(x_i)$, solve with `np.linalg.solve`, and print the largest error at the grid points. Report the ratio of successive errors and say what it suggests about how the error depends on $h$.
+**3.C3.** Solve the heat problem with the source $f(x) = \sin(\pi x)$, whose exact solution is $u(x) = \sin(\pi x)/\pi^2$. For $n = 3, 7, 15, 31$ (so that $h = 1/4, 1/8, 1/16, 1/32$) build $\mathbf{T}_n$, use the right-hand side $h^2 f(x_i)$, solve with `np.linalg.solve`, and print the largest error at the grid points. Report the ratio of successive errors and say what it suggests about how the error depends on $h$.
 
-**3.C4.** Count operations. For $n = 10, 20, 40, 80$ run `forward_eliminate` on a random matrix (seed 9) and print `ops` next to $(n-1)n(2n-1)/6$ and $n^3/3$, together with the ratio of `ops` at successive values of $n$. Then write a function `tridiagonal_solve(lower, diag, upper, rhs)` that stores only the three diagonals, eliminates without row swaps, and back-substitutes. Test it on $\mathbf{K}_{1000}$ of Section 3.8.2 with a right-hand side of ones, and print the largest difference from `np.linalg.solve`.
+**3.C4.** Count operations. For $n = 10, 20, 40, 80$ run `forward_eliminate` on a random matrix (seed 9) and print `ops` next to $(n-1)n(2n-1)/6$ and $n^3/3$, together with the ratio of `ops` at successive values of $n$. Then write a function `tridiagonal_solve(lower, diag, upper, rhs)` that stores only the three diagonals, eliminates without row swaps, and back-substitutes. Test it on $\mathbf{T}_{1000}$ of Section 3.8.2 with a right-hand side of ones, and print the largest difference from `np.linalg.solve`.
 
 ---
 

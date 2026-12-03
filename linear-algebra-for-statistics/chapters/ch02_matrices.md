@@ -224,7 +224,7 @@ The code reproduces the grades of Section 2.1, Example 2.11 both ways, and Examp
 
 ## 2.4 Matrix Multiplication
 
-Suppose $\mathbf{B}$ has columns $\mathbf{b}_{\ast 1}, \dots, \mathbf{b}_{\ast p}$. The natural product $\mathbf{A}\mathbf{B}$ should apply $\mathbf{A}$ to each column.
+Suppose $\mathbf{B}$ has columns $\mathbf{b}_{\ast 1}, \dots, \mathbf{b}_{\ast p}$. Why is matrix multiplication not entry-by-entry? Because we want $\mathbf{A}\mathbf{B}$ to represent applying the function $\mathbf{B}$ followed by $\mathbf{A}$: sending $\mathbf{x}$ to $\mathbf{A}(\mathbf{B}\mathbf{x})$ forces $\mathbf{A}\mathbf{B}$ to apply $\mathbf{A}$ to each column of $\mathbf{B}$, which gives the row-times-column rule below.
 
 **Definition 2.16 (Matrix product).** Let $\mathbf{A}$ be $m \times n$ and $\mathbf{B}$ be $n \times p$. The *product* $\mathbf{A}\mathbf{B}$ is the $m \times p$ matrix with entries
 
@@ -487,7 +487,7 @@ Slicing, as in `A1[:2, 2:]`, picks out a block. The code assembles $\mathbf{A}\m
 
 ## 2.6 The Trace of a Square Matrix
 
-The diagonal entries of a square matrix are easy to read, and their sum has a name.
+The diagonal entries of a square matrix are easy to read, and their sum has a name. In statistics, the trace measures total variance (summing the variances along the diagonal of a covariance matrix), equals the sum of the eigenvalues (Chapter 15), and powers the "trace trick" for expectations of quadratic forms (Chapter 23).
 
 **Definition 2.27 (Trace).** The *trace* of an $n \times n$ matrix $\mathbf{A}$ is the sum of its diagonal entries,
 

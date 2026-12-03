@@ -149,7 +149,7 @@ The formula of Theorem 11.4 computes every coefficient $\mathbf{q}_i'\mathbf{a}_
 
 $\square$
 
-On a computer the $\mathbf{q}_i$ carry rounding error and are only approximately orthogonal, and then the two orders differ. MGS measures each coefficient on a vector already cleaned of earlier directions, so it catches leftovers that CGS does not see. Known results from numerical analysis, not proved here, say that the loss of orthogonality is roughly the condition number of the matrix (large when columns are nearly dependent; Chapter 21) times the rounding unit for MGS, and its square times the rounding unit for CGS. Section 11.5 shows both. The two algorithms in code:
+On a computer the $\mathbf{q}_i$ carry rounding error and are only approximately orthogonal, and then the two orders differ. MGS measures each coefficient on a vector already cleaned of earlier directions, so it catches leftovers that CGS does not see. Double-precision arithmetic keeps roughly 16 digits (its *rounding unit* is about $10^{-16}$), and the *condition number* of a matrix (defined formally in Chapter 21) bounds how much relative errors amplify when solving a system. Known results from numerical analysis, not proved here, say that the loss of orthogonality is roughly the condition number times the rounding unit for MGS, and its square times the rounding unit for CGS. Section 11.5 shows both. The two algorithms in code:
 
 ```python
 def cgs(A):
@@ -312,7 +312,7 @@ $$
 \end{aligned}
 $$
 
-These are the coefficients of Chapter 9, and the slope is the one from the centered vectors of Chapter 1, because Gram-Schmidt performed that centering as its second step. The residual length needs no residuals: $\lVert\mathbf{Q}'\mathbf{y}\rVert^2 = 5\cdot 68^2 + 124^2/30 = 23632.533$, so $\lVert\mathbf{e}\rVert^2 = 23734 - 23632.533 = 101.467$.
+These are the coefficients of Chapter 9, and the slope is the one from the centered vectors of Chapter 1, because Gram-Schmidt performed that centering as its second step. In general, $r_{jj}$ is the length of predictor $j$ after projecting out predictors $1, \dots, j-1$, and $(\mathbf{q}_j'\mathbf{y})^2$ is the exact reduction in $\mathrm{SSE}$ (sequential sum of squares) from adding predictor $j$ in that order (Exercise 11.15). The residual length needs no residuals: $\lVert\mathbf{Q}'\mathbf{y}\rVert^2 = 5\cdot 68^2 + 124^2/30 = 23632.533$, so $\lVert\mathbf{e}\rVert^2 = 23734 - 23632.533 = 101.467$.
 
 ```python
 hours = np.array([2.0, 3.0, 5.0, 6.0, 9.0])
@@ -489,7 +489,7 @@ At degree 3 the condition number of $\mathbf{X}$ is $114$ and the errors are $8.
 
 **11.C1.** Write a two-pass classical Gram-Schmidt: for each column, run the subtraction loop twice, the second time on the cleaned vector, adding the new coefficients into `R`. Apply `cgs`, `mgs`, and your version to the $8 \times 8$ Hilbert matrix and print each loss of orthogonality. What does the extra pass buy?
 
-**11.C2.** Draw a random $6 \times 4$ matrix with `rng.normal` (seed 3), and take its thin $\mathbf{Q}$ from `np.linalg.qr`. Verify numerically that $\mathbf{Q}'\mathbf{Q} = \mathbf{I}$ and that $\lVert\mathbf{Q}\mathbf{x}\rVert = \lVert\mathbf{x}\rVert$ and the angle is preserved for 1000 random pairs. Then take the full $6 \times 6$ $\mathbf{Q}$ (`mode="complete"`) and check $\mathbf{Q}'\mathbf{Q} = \mathbf{Q}\mathbf{Q}' = \mathbf{I}$ and that $\lvert\det\mathbf{Q}\rvert = 1$.
+**11.C2.** Draw a random $6 \times 4$ matrix with `rng.normal` (seed 3), and take its thin $\mathbf{Q}$ from `np.linalg.qr`. Verify numerically that $\mathbf{Q}'\mathbf{Q} = \mathbf{I}$ and that $\lVert\mathbf{Q}\mathbf{x}\rVert = \lVert\mathbf{x}\rVert$ and the angle is preserved for 1000 random pairs. Then take the full $6 \times 6$ $\mathbf{Q}$ (`mode="complete"`), check $\mathbf{Q}'\mathbf{Q} = \mathbf{Q}\mathbf{Q}' = \mathbf{I}$, and (previewing the determinant of Chapter 14 via `np.linalg.det(Q)`) verify that $\lvert\det(\mathbf{Q})\rvert = 1$.
 
 **11.C3.** Simulate $n = 100$ observations (seed 5): $\mathbf{x}_1$ standard normal, $\mathbf{x}_2 = \mathbf{x}_1 + 10^{-6}\,\mathbf{z}_2$, $\mathbf{x}_3 = \mathbf{x}_1 + 10^{-6}\,\mathbf{z}_3$ with $\mathbf{z}_2, \mathbf{z}_3$ standard normal, and $\mathbf{y} = \mathbf{X}\boldsymbol{\beta}$ for $\boldsymbol{\beta} = (1, 2, 3)'$, with no noise. Solve by the normal equations and by QR (with `back_sub`), and print each error and each condition number. Which method is better, and by how many digits?
 

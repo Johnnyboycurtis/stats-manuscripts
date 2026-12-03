@@ -413,7 +413,7 @@ b_0 + 9b_1 &\approx 87
 \end{aligned}
 $$
 
-There are more equations than unknowns, so no line passes through all five points and the equations cannot all hold exactly. Linear algebra restates the problem as one question about vectors: find the combination of the two columns $(1, 1, 1, 1, 1)'$ and $(2, 3, 5, 6, 9)'$ that lies closest to the score column $(60, 55, 72, 66, 87)'$. The answer is a projection, and Chapters 9 and 10 build the theory. For now, a library routine gives the answer.
+There are more equations than unknowns, so no line passes through all five points and the equations cannot all hold exactly. Linear algebra restates the problem as one question about vectors: find the combination of the two columns $(1, 1, 1, 1, 1)'$ and $(2, 3, 5, 6, 9)'$ that lies closest to the score column $(60, 55, 72, 66, 87)'$ (the prime `'` marks the transpose, turning a row into a column). The answer is a projection, and Chapters 9 and 10 build the theory. For now, a library routine gives the answer.
 
 ```python
 import numpy as np
@@ -693,7 +693,7 @@ Five students record how many hours they studied for an exam and the score they 
 | Hours studied | 2 | 3 | 5 | 6 | 9 |
 | Exam score | 60 | 55 | 72 | 66 | 87 |
 
-Read down the rows of the table and you see five students. Read along the columns, and you see two variables. This book takes the second view: the hours form one list of five numbers, the scores form another, and each list is a vector.
+Read down the columns of the table and you see five students. Read along the rows, and you see two variables. This book takes the second view: the hours form one list of five numbers, the scores form another, and each list is a vector (in Chapter 2, when tables become matrices, we will place subjects in rows and variables in columns).
 
 **Definition 1.1 (Vector).** A *vector* in $\mathbb{R}^n$ is an ordered list of $n$ real numbers, written as a column:
 
@@ -936,7 +936,7 @@ $$
 \mathbf{x}'\mathbf{y} = \lVert\mathbf{x}\rVert\,\lVert\mathbf{y}\rVert\cos\theta
 $$
 
-*Proof.* The points $\mathbf{0}$, $\mathbf{x}$, and $\mathbf{y}$ form a triangle in a plane. Its sides have lengths $\lVert\mathbf{x}\rVert$, $\lVert\mathbf{y}\rVert$, and $\lVert\mathbf{x} - \mathbf{y}\rVert$, and the angle at the origin is $\theta$. The law of cosines gives
+*Proof.* The points $\mathbf{0}$, $\mathbf{x}$, and $\mathbf{y}$ form a triangle in a plane, with the vector $\mathbf{x} - \mathbf{y}$ connecting the tip of $\mathbf{y}$ to the tip of $\mathbf{x}$ (since $\mathbf{y} + (\mathbf{x} - \mathbf{y}) = \mathbf{x}$). Its sides have lengths $\lVert\mathbf{x}\rVert$, $\lVert\mathbf{y}\rVert$, and $\lVert\mathbf{x} - \mathbf{y}\rVert$, and the angle at the origin is $\theta$. By the law of cosines from trigonometry ($c^2 = a^2 + b^2 - 2ab\cos\theta$), which also holds in the degenerate cases $\theta = 0$ and $\theta = \pi$,
 
 $$
 \lVert\mathbf{x} - \mathbf{y}\rVert^2 = \lVert\mathbf{x}\rVert^2 + \lVert\mathbf{y}\rVert^2 - 2\lVert\mathbf{x}\rVert\,\lVert\mathbf{y}\rVert\cos\theta
@@ -1162,13 +1162,13 @@ $$
 t = \frac{\mathbf{x}_c'\mathbf{y}_c}{\mathbf{x}_c'\mathbf{x}_c} = \frac{124}{30} \approx 4.133
 $$
 
-so the projection is $4.133\,\mathbf{x}_c = (-12.4, -8.267, 0, 4.133, 16.533)'$. In words, the best description of the centered scores as a multiple of the centered hours says that each additional hour of study goes with about 4.13 additional points. That weight is the slope of the least squares line through the five points, and Chapter 10 develops regression from this very projection. The squared length of the shadow compared with the squared length of $\mathbf{y}_c$ is
+so the projection is $4.133\,\mathbf{x}_c = (-12.4, -8.267, 0, 4.133, 16.533)'$. In words, the best description of the centered scores as a multiple of the centered hours says that each additional hour of study goes with about 4.13 additional points. That weight is the slope $b_1$ of the least squares line $\text{score} \approx b_0 + b_1\,\text{hours}$ from Section 0.2.1: once we center both columns so the line passes through $(\bar{x}, \bar{y})$, the intercept $b_0 = \bar{y} - b_1\bar{x}$ is absorbed and only the slope remains (Chapter 10 derives both together). The squared length of the shadow compared with the squared length of $\mathbf{y}_c$ is
 
 $$
-\frac{\lVert\mathbf{p}\rVert^2}{\lVert\mathbf{y}_c\rVert^2} = \frac{4.133^2 \cdot 30}{614} \approx 0.835
+\frac{\lVert\mathbf{p}\rVert^2}{\lVert\mathbf{y}_c\rVert^2} = \frac{(\mathbf{x}_c'\mathbf{y}_c)^2}{\lVert\mathbf{x}_c\rVert^2\lVert\mathbf{y}_c\rVert^2} = r_{xy}^2 = \cos^2\theta \approx \frac{4.133^2 \cdot 30}{614} \approx 0.835
 $$
 
-which equals $r_{xy}^2 = 0.914^2$. So the squared correlation is the fraction of the squared length of the centered scores that lies along the direction of the centered hours: about 83.5% here.
+which equals $0.914^2$. So the squared correlation is the fraction of the squared length of the centered scores that lies along the direction of the centered hours: about 83.5% here.
 
 ```python
 def project(y, x):
@@ -1649,7 +1649,7 @@ The code reproduces the grades of Section 2.1, Example 2.11 both ways, and Examp
 
 ## 2.4 Matrix Multiplication
 
-Suppose $\mathbf{B}$ has columns $\mathbf{b}_{\ast 1}, \dots, \mathbf{b}_{\ast p}$. The natural product $\mathbf{A}\mathbf{B}$ should apply $\mathbf{A}$ to each column.
+Suppose $\mathbf{B}$ has columns $\mathbf{b}_{\ast 1}, \dots, \mathbf{b}_{\ast p}$. Why is matrix multiplication not entry-by-entry? Because we want $\mathbf{A}\mathbf{B}$ to represent applying the function $\mathbf{B}$ followed by $\mathbf{A}$: sending $\mathbf{x}$ to $\mathbf{A}(\mathbf{B}\mathbf{x})$ forces $\mathbf{A}\mathbf{B}$ to apply $\mathbf{A}$ to each column of $\mathbf{B}$, which gives the row-times-column rule below.
 
 **Definition 2.16 (Matrix product).** Let $\mathbf{A}$ be $m \times n$ and $\mathbf{B}$ be $n \times p$. The *product* $\mathbf{A}\mathbf{B}$ is the $m \times p$ matrix with entries
 
@@ -1916,7 +1916,7 @@ Slicing, as in `A1[:2, 2:]`, picks out a block. The code assembles $\mathbf{A}\m
 
 ## 2.6 The Trace of a Square Matrix
 
-The diagonal entries of a square matrix are easy to read, and their sum has a name.
+The diagonal entries of a square matrix are easy to read, and their sum has a name. In statistics, the trace measures total variance (summing the variances along the diagonal of a covariance matrix), equals the sum of the eigenvalues (Chapter 15), and powers the "trace trick" for expectations of quadratic forms (Chapter 23).
 
 **Definition 2.27 (Trace).** The *trace* of an $n \times n$ matrix $\mathbf{A}$ is the sum of its diagonal entries,
 
@@ -2807,7 +2807,7 @@ The inverse, when it exists, is unique. If $\mathbf{B}$ and $\mathbf{C}$ both wo
 
 $\square$
 
-In words, a square system has a solution for every right-hand side exactly when elimination produces $n$ pivots, and then the solution is unique. Later chapters add more equivalent statements to the list: in terms of rank (Chapter 7) and of the determinant (Chapter 14).
+In words, a square system has a solution for every right-hand side exactly when elimination produces $n$ pivots, and then the solution is unique. A useful consequence is that for a square matrix, a one-sided inverse is already the two-sided inverse: if $\mathbf{A}\mathbf{C} = \mathbf{I}$, then $\mathbf{A}\mathbf{x} = \mathbf{b}$ is solved by $\mathbf{x} = \mathbf{C}\mathbf{b}$ for every $\mathbf{b} \in \mathbb{R}^n$, so $\mathbf{A}$ is invertible by (2) $\Rightarrow$ (4), and multiplying $\mathbf{A}\mathbf{C} = \mathbf{I}$ on the left by $\mathbf{A}^{-1}$ gives $\mathbf{C} = \mathbf{A}^{-1}$ (similarly, $\mathbf{C}\mathbf{A} = \mathbf{I}$ forces $\mathbf{A}\mathbf{x} = \mathbf{0} \Rightarrow \mathbf{x} = \mathbf{C}\mathbf{A}\mathbf{x} = \mathbf{0}$, so $\mathbf{C} = \mathbf{A}^{-1}$ by (3) $\Rightarrow$ (4)). Later chapters add more equivalent statements to the list: in terms of rank (Chapter 7) and of the determinant (Chapter 14).
 
 ### 3.6.1 Computing the Inverse and Its Properties
 
@@ -2972,7 +2972,7 @@ print(np.diag(U), ops, (n - 1) * n * (2 * n - 1) // 6)
 print(back_substitute(U, c), np.linalg.inv(K) * 4)
 ```
 
-Without pivoting the answer is $(0, 1)'$. With partial pivoting it is $(1, 1)'$, the same as the library routine. The second block reproduces the pivots $2, 1.5, 1.333$ of the heat problem, the solution $(1.5, 2, 1.5)'$, and the operation count of 5 for $n = 3$ (the formula gives $2\cdot3\cdot5/6 = 5$). The last matrix printed is $4\mathbf{K}_3^{-1}$, which has no zeros.
+Without pivoting the answer is $(0, 1)'$. With partial pivoting it is $(1, 1)'$, the same as the library routine. The second block reproduces the pivots $2, 1.5, 1.333$ of the heat problem, the solution $(1.5, 2, 1.5)'$, and the operation count of 5 for $n = 3$ (the formula gives $2\cdot3\cdot5/6 = 5$). The last matrix printed is $4\mathbf{T}_3^{-1}$, which has no zeros.
 
 There is a second source of error that no row order can repair. Some systems are so sensitive that a tiny change in $\mathbf{b}$ or $\mathbf{A}$ changes the solution a great deal, even when the arithmetic is exact. Two nearly parallel lines meet at a point that moves a long way when one line is nudged (Exercise 3.18). A number that measures this sensitivity, the condition number, is the subject of Chapter 21. The lab shows an example whose error comes from the matrix and not from the algorithm.
 
@@ -3216,9 +3216,9 @@ $$
 
 **3.C2.** Reproduce the experiment of Section 3.7.2 for $\varepsilon = 10^{-k}$ with $k = 2, 4, \dots, 20$. For each $\varepsilon$ solve $\begin{bmatrix} \varepsilon & 2 \\ 1 & 3 \end{bmatrix}\mathbf{x} = (2, 4)'$ with and without partial pivoting, and compare with `np.linalg.solve`. Print the error in $x_1$ for both and plot both on a log scale against $k$. State at what size of $\varepsilon$ the unpivoted method fails and why.
 
-**3.C3.** Solve the heat problem with the source $f(x) = \sin(\pi x)$, whose exact solution is $u(x) = \sin(\pi x)/\pi^2$. For $n = 3, 7, 15, 31$ (so that $h = 1/4, 1/8, 1/16, 1/32$) build $\mathbf{K}_n$, use the right-hand side $h^2 f(x_i)$, solve with `np.linalg.solve`, and print the largest error at the grid points. Report the ratio of successive errors and say what it suggests about how the error depends on $h$.
+**3.C3.** Solve the heat problem with the source $f(x) = \sin(\pi x)$, whose exact solution is $u(x) = \sin(\pi x)/\pi^2$. For $n = 3, 7, 15, 31$ (so that $h = 1/4, 1/8, 1/16, 1/32$) build $\mathbf{T}_n$, use the right-hand side $h^2 f(x_i)$, solve with `np.linalg.solve`, and print the largest error at the grid points. Report the ratio of successive errors and say what it suggests about how the error depends on $h$.
 
-**3.C4.** Count operations. For $n = 10, 20, 40, 80$ run `forward_eliminate` on a random matrix (seed 9) and print `ops` next to $(n-1)n(2n-1)/6$ and $n^3/3$, together with the ratio of `ops` at successive values of $n$. Then write a function `tridiagonal_solve(lower, diag, upper, rhs)` that stores only the three diagonals, eliminates without row swaps, and back-substitutes. Test it on $\mathbf{K}_{1000}$ of Section 3.8.2 with a right-hand side of ones, and print the largest difference from `np.linalg.solve`.
+**3.C4.** Count operations. For $n = 10, 20, 40, 80$ run `forward_eliminate` on a random matrix (seed 9) and print `ops` next to $(n-1)n(2n-1)/6$ and $n^3/3$, together with the ratio of `ops` at successive values of $n$. Then write a function `tridiagonal_solve(lower, diag, upper, rhs)` that stores only the three diagonals, eliminates without row swaps, and back-substitutes. Test it on $\mathbf{T}_{1000}$ of Section 3.8.2 with a right-hand side of ones, and print the largest difference from `np.linalg.solve`.
 
 ---
 
@@ -3450,7 +3450,7 @@ $$
 \mathbf{P}_k\mathbf{G}_j\mathbf{P}_k = \mathbf{I} - (\mathbf{P}_k\boldsymbol{\ell}_j)(\mathbf{e}_j'\mathbf{P}_k) = \mathbf{I} - (\mathbf{P}_k\boldsymbol{\ell}_j)\mathbf{e}_j'
 $$
 
-because $\mathbf{P}_k\mathbf{P}_k = \mathbf{I}$ and $\mathbf{e}_j'\mathbf{P}_k = (\mathbf{P}_k\mathbf{e}_j)' = \mathbf{e}_j'$. The result has the same form as $\mathbf{G}_j$, with the entries of $\boldsymbol{\ell}_j$ below position $j$ permuted. Pushing $\mathbf{P}_{n-1}, \dots, \mathbf{P}_2$ past the matrices to their left with this rule (and $\mathbf{P}_k\mathbf{P}_k = \mathbf{I}$) gives $\mathbf{U} = \mathbf{G}_{n-1}'\cdots\mathbf{G}_1'\,\boldsymbol{\Pi}\mathbf{A}$ with $\boldsymbol{\Pi} = \mathbf{P}_{n-1}\cdots\mathbf{P}_1$, where $\mathbf{G}_j' = \mathbf{I} - \boldsymbol{\ell}_j'\mathbf{e}_j'$ and $\boldsymbol{\ell}_j' = \mathbf{P}_{n-1}\cdots\mathbf{P}_{j+1}\boldsymbol{\ell}_j$ still has zeros in positions $1, \dots, j$. The argument of Theorem 4.2 applies to the $\mathbf{G}_j'$ and gives $\boldsymbol{\Pi}\mathbf{A} = \mathbf{L}\mathbf{U}$ with $\mathbf{L} = \mathbf{I} + \sum_j \boldsymbol{\ell}_j'\mathbf{e}_j'$.
+because $\mathbf{P}_k\mathbf{P}_k = \mathbf{I}$ and $\mathbf{e}_j'\mathbf{P}_k = (\mathbf{P}_k\mathbf{e}_j)' = \mathbf{e}_j'$. The result has the same form as $\mathbf{G}_j$, with the entries of $\boldsymbol{\ell}_j$ below position $j$ permuted. Pushing $\mathbf{P}_{n-1}, \dots, \mathbf{P}_2$ past the matrices to their left with this rule (and $\mathbf{P}_k\mathbf{P}_k = \mathbf{I}$) gives $\mathbf{U} = \tilde{\mathbf{G}}_{n-1}\cdots\tilde{\mathbf{G}}_1\,\boldsymbol{\Pi}\mathbf{A}$ with $\boldsymbol{\Pi} = \mathbf{P}_{n-1}\cdots\mathbf{P}_1$, where $\tilde{\mathbf{G}}_j = \mathbf{I} - \tilde{\boldsymbol{\ell}}_j\mathbf{e}_j'$ and $\tilde{\boldsymbol{\ell}}_j = \mathbf{P}_{n-1}\cdots\mathbf{P}_{j+1}\boldsymbol{\ell}_j$ still has zeros in positions $1, \dots, j$. The argument of Theorem 4.2 applies to the $\tilde{\mathbf{G}}_j$ and gives $\boldsymbol{\Pi}\mathbf{A} = \mathbf{L}\mathbf{U}$ with $\mathbf{L} = \mathbf{I} + \sum_j \tilde{\boldsymbol{\ell}}_j\mathbf{e}_j'$.
 
 $\square$
 
@@ -4016,7 +4016,7 @@ The printed ratios are the time with a fresh factorization each time divided by 
 
 ### Coding Exercises
 
-**4.C1.** Simulate $n = 100{,}000$ correlated pairs with seed 12 and target correlation $0.6$, as $\mathbf{Z}\mathbf{L}'$ with $\mathbf{L}$ from Exercise 4.11. Print the sample covariance matrix. Then rotate the draws first, forming $\mathbf{Z}\mathbf{W}'\mathbf{L}'$ where $\mathbf{W}$ is a rotation by $30^\circ$, and print its sample covariance matrix. Compare both with the target and with each other. Which matrix plays the role of $\mathbf{L}$ in Theorem 4.13 for each sample, and why are both sample covariances near the target even though the draws differ?
+**4.C1.** Simulate $n = 100{,}000$ correlated pairs with seed 12 and target correlation $0.6$, as $\mathbf{Z}\mathbf{L}'$ with $\mathbf{L}$ from Exercise 4.11. Print the sample covariance matrix. Then rotate the draws first, forming $\mathbf{Z}\mathbf{W}'\mathbf{L}'$ where $\mathbf{W} = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ is the $30^\circ$ ($\theta = \pi/6$) rotation matrix (so $\mathbf{W}'\mathbf{W} = \mathbf{I}_2$), and print its sample covariance matrix. Compare both with the target and with each other. Which matrix plays the role of $\mathbf{L}$ in Theorem 4.13 for each sample, and why are both sample covariances near the target even though the draws differ?
 
 **4.C2.** Start from the five students of Example 4.18. Simulate five more students with seed 21 (hours uniform on $[1, 10]$, score $= 50 + 4\cdot\text{hours} +$ normal noise with standard deviation $5$). Add them one at a time, updating $(\mathbf{X}'\mathbf{X})^{-1}$ and the coefficients with Sherman-Morrison. After each step print the largest difference between the updated inverse and a fresh `np.linalg.inv`, and the current slope. What do you see?
 
@@ -4048,7 +4048,7 @@ With Chapters 1 to 4 we have vectors, matrices, and the machinery of solving $\m
 
 # Chapter 5: Subspaces and Span
 
-Chapter 1 left a question open. Given a few vectors, which vectors can you reach by adding and scaling them? In the plane the answer could be seen in a picture: two vectors along one line reach only that line, and two vectors in different directions reach everything. In regression the same question has a practical face. A design matrix $\mathbf{X}$ has a few columns, and a choice of weights $\mathbf{w}$ produces the fitted values $\mathbf{X}\mathbf{w}$, a combination of those columns. The set of all fitted values the model can produce is the set of vectors reachable from the columns. What shape does that set have, and what does it mean when the observed response lies outside it?
+Chapter 1 left a question open, and Chapters 3 and 4 focused on square, invertible systems where $\mathbf{A}\mathbf{x} = \mathbf{b}$ has one exact solution. In regression, however, a design matrix $\mathbf{X}$ is usually tall and rectangular, so $\mathbf{X}\mathbf{w} = \mathbf{y}$ almost never holds exactly. Given the columns of $\mathbf{X}$, which vectors can you reach by adding and scaling them? A choice of weights $\mathbf{w}$ produces the fitted values $\mathbf{X}\mathbf{w}$, a combination of those columns. The set of all fitted values the model can produce is the set of vectors reachable from the columns. What shape does that set have, and what does it mean when the observed response lies outside it?
 
 This chapter gives these sets a name and a few working rules. The sets that arise (lines and planes through the origin, and their higher-dimensional cousins) are called subspaces, and a short test decides whether a set is one. The set reached by a list of vectors is their span. Two subspaces come with every matrix: the column space, which collects everything the matrix can output, and the null space, which collects every input the matrix sends to zero. We compute the null space by elimination, by hand and in code, and see why it answers a statistical question: when do two different sets of regression weights give exactly the same fitted values? We close by combining subspaces through intersections and sums.
 
@@ -4413,7 +4413,7 @@ print(A @ N)
 
 The output shows the reduced matrix of the hand computation, the pivot columns $0$ and $2$ (Python counts from 0), the two special solutions as the columns of `N`, and a zero matrix for `A @ N`.
 
-`NumPy` has no single call for the null space. A library route uses the singular value decomposition of Chapter 18, as a black box: the vectors attached to zero singular values span the null space. The two methods return different vectors, since a null space has many spanning sets, so we compare them with `same_span`.
+`NumPy` has no single call for the null space. A library route uses the singular value decomposition of Chapter 18, as a black box: `np.linalg.svd` returns $\min(m, n)$ singular values in `s` and an $n \times n$ matrix `Vt` whose rows correspond to input directions, so zero-padding `s` to length $n$ and taking the rows of `Vt` with singular value below `tol` spans the null space. The two methods return different vectors, since a null space has many spanning sets, so we compare them with `same_span`.
 
 ```python
 def null_space_svd(A, tol=1e-10):
@@ -5082,7 +5082,7 @@ $$
 
 $\square$
 
-The formula is also what regression does. If $\mathbf{x}$ is not in $\mathcal{S}$, the right side still produces a vector of weights, namely the weights of the projection of $\mathbf{x}$ onto $\mathcal{S}$. That is least squares, and it is the subject of Chapter 10. For now we use it only for vectors that are in $\mathcal{S}$.
+The formula is also what regression does. If $\mathbf{x}$ is not in $\mathcal{S}$, the right side still produces a vector of weights, namely the weights of the closest point in $\mathcal{S}$ to $\mathbf{x}$ (the orthogonal projection onto $\mathcal{S}$). That is least squares, and it is the subject of Chapters 9 and 10. For now we use the formula only for vectors that are in $\mathcal{S}$, and Section 6.5.2 warns why forming $\mathbf{A}'\mathbf{A}$ can lose numerical accuracy when columns are nearly dependent.
 
 **Example 6.12.** Let $\mathbf{b}_1 = (1, 0, 1)'$ and $\mathbf{b}_2 = (0, 1, 1)'$, which span a plane in $\mathbb{R}^3$, and let $\mathbf{x} = (2, 3, 5)'$. Then
 $$
@@ -5316,7 +5316,7 @@ print(P, P @ c1)
 
 We solve the systems with `np.linalg.solve` and do not form the inverses, as the style of the book prescribes. The matrix `P` printed is $\mathbf{S}_2^{-1}\mathbf{S}_1$.
 
-**The statistics link: new predictors from old.** A regression analyst often replaces predictors by combinations of them: hours in minutes, the sum and difference of two scores, a column centered at its mean. If $\mathbf{X}$ is $n \times p$ with independent columns and $\mathbf{T}$ is an invertible $p \times p$ matrix, then $\mathbf{X}\mathbf{T}$ is another basis of the same space $\mathcal{C}(\mathbf{X})$ (Exercise 6.12). Chapter 10 shows that least squares fits depend only on this space, so the fitted values are unchanged, and only the coordinates, the regression coefficients, are relabeled. A small case: for the hours vector $\mathbf{x} = (2, 3, 5, 6, 9)'$ of the five students, with mean $5$ and centered version $\mathbf{x}_c = \mathbf{x} - 5\cdot\mathbf{1}$, we have
+**The statistics link: new predictors from old.** A regression analyst often replaces predictors by combinations of them: hours in minutes, the sum and difference of two scores, a column centered at its mean. If $\mathbf{X}$ is $n \times p$ with independent columns and $\mathbf{T}$ is an invertible $p \times p$ matrix, then $\tilde{\mathbf{X}} = \mathbf{X}\mathbf{T}$ is another basis of the same space $\mathcal{C}(\mathbf{X})$ (Exercise 6.12), and any vector $\mathbf{y} = \mathbf{X}\mathbf{c} = \tilde{\mathbf{X}}(\mathbf{T}^{-1}\mathbf{c})$ has its coordinates transformed by $\mathbf{T}^{-1}$ (Exercise 6.18). Chapter 10 shows that least squares fits depend only on this space, so the fitted values are unchanged, and only the coordinates, the regression coefficients, are relabeled. A small case: for the hours vector $\mathbf{x} = (2, 3, 5, 6, 9)'$ of the five students, with mean $5$ and centered version $\mathbf{x}_c = \mathbf{x} - 5\cdot\mathbf{1}$, we have
 $$
 [\mathbf{1} \ \ \mathbf{x}_c] = [\mathbf{1} \ \ \mathbf{x}]\begin{bmatrix} 1 & -5 \\ 0 & 1 \end{bmatrix}
 $$
@@ -5632,7 +5632,7 @@ Reduce $\mathbf{A}$ to reduced row echelon form, find the pivot columns, and giv
 
 **6.C1.** Write a function `is_independent(A)` that uses the Gram test with a tolerance, and a second function that uses elimination. Run both on 1,000 random matrices of random shapes (seed 31), half of which have a column built as a combination of the others. Print how many pairs of answers agree. Then take a random $20 \times 3$ matrix, make its third column a combination of the first two plus noise of size $10^{-k}$ for $k = 2, 4, \dots, 14$, and print for each $k$ both answers. Where do they begin to disagree, and why?
 
-**6.C2.** Reproduce the demonstration of Section 6.5.2 with the matrix whose columns are $\mathbf{g}_1$, $\mathbf{g}_2$, and $\mathbf{g}_1 + \mathbf{g}_2 + \varepsilon\mathbf{z}$, but print the condition numbers `np.linalg.cond(A)` and `np.linalg.cond(A.T @ A)` for $\varepsilon = 10^{-1}, 10^{-3}, \dots, 10^{-9}$. State how the second compares with the first and connect your answer to what you saw about the Gram test.
+**6.C2.** Reproduce the demonstration of Section 6.5.2 with the matrix whose columns are $\mathbf{g}_1$, $\mathbf{g}_2$, and $\mathbf{g}_1 + \mathbf{g}_2 + \varepsilon\mathbf{z}$, and (previewing the condition number of Chapter 21, which measures how sensitive a system is to rounding) print `np.linalg.cond(A)` and `np.linalg.cond(A.T @ A)` for $\varepsilon = 10^{-1}, 10^{-3}, \dots, 10^{-9}$. State how the second compares with the first and connect your answer to what you saw about the Gram test.
 
 **6.C3.** Draw a random $4 \times 4$ matrix $\mathbf{S}$ with `rng.normal` (seed 5) and a random $4 \times 4$ matrix $\mathbf{A}$, and a random vector $\mathbf{x}$. Compute $\mathbf{B} = \mathbf{S}^{-1}\mathbf{A}\mathbf{S}$ without an explicit inverse. Verify with `np.allclose` that (a) $[\mathbf{A}\mathbf{x}]_{\mathcal{B}} = \mathbf{B}[\mathbf{x}]_{\mathcal{B}}$, (b) $\operatorname{tr}(\mathbf{B}) = \operatorname{tr}(\mathbf{A})$, and (c) $\mathbf{B}^3 = \mathbf{S}^{-1}\mathbf{A}^3\mathbf{S}$. Then draw a second basis matrix and check that the matrix $\mathbf{S}_{1 \to 2}$ of Theorem 6.24 maps coordinates correctly.
 
@@ -5796,7 +5796,7 @@ Part 1 and Part 2 show that the column space and the row space both have dimensi
 
 Two warnings. First, the pivot columns of $\mathbf{A}$ are the basis of $\mathcal{C}(\mathbf{A})$, not the pivot columns of $\operatorname{rref}(\mathbf{A})$. Row operations change the column space: in the example below the column space of $\operatorname{rref}(\mathbf{A})$ lies in the plane of vectors with third entry 0, and the column space of $\mathbf{A}$ does not. Row operations do not change the row space or the null space. Second, the right angles in Figure 7.1 have a short explanation. The $i$th entry of $\mathbf{A}\mathbf{x} = \mathbf{0}$ is the dot product of row $i$ with $\mathbf{x}$, so every vector of $\mathcal{N}(\mathbf{A})$ is orthogonal to every row, hence to the whole row space. In the same way, $\mathbf{y}'\mathbf{A} = \mathbf{0}'$ says that every vector of $\mathcal{N}(\mathbf{A}')$ is orthogonal to every column of $\mathbf{A}$. That each pair fills its space as orthogonal complements is the subject of Chapters 8 and 9.
 
-**Example 7.6 (All four subspaces).** Return to the matrix of Example 7.2. Elimination (clear below the first pivot, scale the second pivot row, clear above and below it) gives
+**Example 7.6 (All four subspaces).** Return to the matrix of Example 7.2. Just as Chapter 3 found $\mathbf{A}^{-1}$ by reducing $[\mathbf{A} \mid \mathbf{I}]$, we find $\mathbf{E}$ by applying the same row operations to $[\mathbf{A} \mid \mathbf{I}_3]$ (equivalently, eliminating $\mathbf{A}'$ finds $\mathcal{N}(\mathbf{A}')$ directly). Elimination (clear below the first pivot, scale the second pivot row, clear above and below it) gives
 
 $$
 \operatorname{rref}(\mathbf{A}) = \begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix},
@@ -5813,7 +5813,7 @@ and one checks $\mathbf{E}\mathbf{A} = \operatorname{rref}(\mathbf{A})$, for ins
 
 The dimensions are $2$, $2$, $2$, and $1$, matching $r$, $n - r$, $r$, and $m - r$ with $m = 3$, $n = 4$, $r = 2$. (Example 7.2 found the null vector $(2, -1, 0, 0)'$, which is $-\mathbf{s}_2$.)
 
-In regression terms, take $\mathbf{X}$ to be an $n \times p$ design matrix. The column space $\mathcal{C}(\mathbf{X})$ is the set of all fitted vectors the model can produce. The null space $\mathcal{N}(\mathbf{X})$ is the set of coefficient vectors that change no fitted value, so it measures how much the coefficients are not determined by the data. The left null space $\mathcal{N}(\mathbf{X}')$ holds the vectors in $\mathbb{R}^n$ orthogonal to every predictor, and Chapter 10 shows that the residual vector of a regression lives there. When $\mathbf{X}$ has full column rank it has dimension $n - p$.
+In regression terms, take $\mathbf{X}$ to be an $n \times p$ design matrix. The column space $\mathcal{C}(\mathbf{X})$ is the set of all fitted vectors the model can produce. The null space $\mathcal{N}(\mathbf{X})$ is the set of coefficient vectors that change no fitted value, so it measures how much the coefficients are not determined by the data. Its complement, the row space $\mathcal{C}(\mathbf{X}')$, holds the combinations $\mathbf{c}'\boldsymbol{\beta}$ that *are* uniquely determined (Chapter 13 calls these *estimable*). The left null space $\mathcal{N}(\mathbf{X}')$ holds the vectors in $\mathbb{R}^n$ orthogonal to every predictor, and Chapter 10 shows that the residual vector of a regression lives there. When $\mathbf{X}$ has full column rank it has dimension $n - p$.
 
 Code for the whole procedure takes two short functions. The first is Gauss-Jordan elimination on the augmented matrix $[\mathbf{A} \mid \mathbf{I}]$, so that the same row operations also build $\mathbf{E}$. The second reads the four bases out of $\mathbf{R}$ and $\mathbf{E}$ as Theorem 7.5 describes.
 
@@ -5924,7 +5924,7 @@ $\square$
 
 A product can lose rank but cannot gain it. One consequence is that multiplying by an invertible matrix leaves the rank alone. If $\mathbf{P}$ ($m \times m$) and $\mathbf{Q}$ ($n \times n$) are invertible, then $\operatorname{rank}(\mathbf{P}\mathbf{A}) \le \operatorname{rank}(\mathbf{A}) = \operatorname{rank}(\mathbf{P}^{-1}\mathbf{P}\mathbf{A}) \le \operatorname{rank}(\mathbf{P}\mathbf{A})$, so $\operatorname{rank}(\mathbf{P}\mathbf{A}) = \operatorname{rank}(\mathbf{A})$, and the same argument gives $\operatorname{rank}(\mathbf{A}\mathbf{Q}) = \operatorname{rank}(\mathbf{A})$. Row operations and column operations therefore never change the rank. We use this repeatedly below.
 
-The upper bounds have a matching lower bound.
+The upper bounds have a matching lower bound: $\mathbf{B}$ sends $\mathbb{R}^p$ into an output space of dimension $\operatorname{rank}(\mathbf{B})$ inside $\mathbb{R}^n$, and $\mathbf{A}$ can kill at most $\operatorname{nullity}(\mathbf{A}) = n - \operatorname{rank}(\mathbf{A})$ of those dimensions, leaving at least $\operatorname{rank}(\mathbf{B}) - (n - \operatorname{rank}(\mathbf{A}))$.
 
 **Theorem 7.10 (Sylvester's rank inequality).** For $\mathbf{A}$ of size $m \times n$ and $\mathbf{B}$ of size $n \times p$,
 
@@ -6601,7 +6601,7 @@ The first piece is the class average and the second is the vector of deviations.
 
 The same constant line has other complements, and each one gives a different split.
 
-**Example 8.6 (A second complement: the baseline).** Let $\mathcal{T}'$ be the set of vectors in $\mathbb{R}^n$ whose first entry is zero. A constant vector with first entry zero is the zero vector, so $\mathcal{C}(\mathbf{1})\cap\mathcal{T}' = \{\mathbf{0}\}$, and $\dim(\mathcal{T}') = n-1$ (it is spanned by $\mathbf{e}_2,\dots,\mathbf{e}_n$). So $\mathcal{T}'$ is also a complement of $\mathcal{C}(\mathbf{1})$. Its split of $\mathbf{y}$ is $\mathbf{y} = y_1\mathbf{1} + (\mathbf{y}-y_1\mathbf{1})$: the constant piece is the first student's score, and the other piece measures everyone against that student. For the five scores,
+**Example 8.6 (A second complement: the baseline).** Let $\tilde{\mathcal{T}}$ be the set of vectors in $\mathbb{R}^n$ whose first entry is zero. A constant vector with first entry zero is the zero vector, so $\mathcal{C}(\mathbf{1})\cap\tilde{\mathcal{T}} = \{\mathbf{0}\}$, and $\dim(\tilde{\mathcal{T}}) = n-1$ (it is spanned by $\mathbf{e}_2,\dots,\mathbf{e}_n$). So $\tilde{\mathcal{T}}$ is also a complement of $\mathcal{C}(\mathbf{1})$. Its split of $\mathbf{y}$ is $\mathbf{y} = y_1\mathbf{1} + (\mathbf{y}-y_1\mathbf{1})$: the constant piece is the first student's score, and the other piece measures everyone against that student. For the five scores,
 
 $$
 \begin{bmatrix} 60 \\ 55 \\ 72 \\ 66 \\ 87 \end{bmatrix}
@@ -6861,7 +6861,7 @@ The condition holds for an invertible matrix, for a projector (because $\mathbf{
 
 $\square$
 
-So the row space is always a complement of the null space. It is the complement at right angles to $\mathcal{N}(\mathbf{A})$, which Chapter 9 makes precise. In Example 8.14 it is the complement for the constraint $\mathbf{c} = \mathbf{z}$, that is, $\mu = \alpha_1+\alpha_2+\alpha_3$, and the representative of $\boldsymbol{\theta}_0$ is $(56.25, 17.75, 7.75, 30.75)'$. Chapter 13 shows that this is the representative of smallest length.
+So the row space is always a complement of the null space. It is the complement at right angles to $\mathcal{N}(\mathbf{A})$, which Chapter 9 makes precise. In Example 8.14, every row of $\mathbf{X}$ satisfies $\mathbf{x}_{i\ast}'\mathbf{z} = 0$ (since $\mathbf{X}\mathbf{z} = \mathbf{0}$), and since $\operatorname{rank}(\mathbf{X}) = 3 = \dim\mathcal{N}(\mathbf{z}')$, we have $\mathcal{C}(\mathbf{X}') = \mathcal{N}(\mathbf{z}')$. Thus $\mathcal{C}(\mathbf{X}')$ is the complement for the constraint $\mathbf{c} = \mathbf{z}$, that is, $\mu = \alpha_1+\alpha_2+\alpha_3$, and the representative of $\boldsymbol{\theta}_0$ is $(56.25, 17.75, 7.75, 30.75)'$. Chapter 13 shows that this is the representative of smallest length.
 
 ```python
 print(constrain(theta0, z, z))
@@ -7060,7 +7060,7 @@ $$
 
 **8.9.** Let $\mathbf{P}$ be a projector. Prove: (a) $\mathbf{P}\mathbf{x} = \mathbf{x}$ if and only if $\mathbf{x}\in\mathcal{C}(\mathbf{P})$; (b) $\mathbf{I}-\mathbf{P}$ is a projector with $\mathcal{C}(\mathbf{I}-\mathbf{P}) = \mathcal{N}(\mathbf{P})$ and $\mathcal{N}(\mathbf{I}-\mathbf{P}) = \mathcal{C}(\mathbf{P})$; (c) $\operatorname{rank}(\mathbf{P})+\operatorname{rank}(\mathbf{I}-\mathbf{P}) = n$.
 
-**8.10.** Let $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, 1)'$. Compute $\mathbf{P} = \mathbf{u}\mathbf{v}'/\mathbf{v}'\mathbf{u}$, verify $\mathbf{P}^2 = \mathbf{P}$ by multiplying out, and describe $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$. If $\mathbf{v}'\mathbf{u} = 0$, show that $\mathbf{u}\mathbf{v}'$ is nilpotent.
+**8.10.** Let $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, 1)'$. Compute $\mathbf{P} = \mathbf{u}\mathbf{v}'/\mathbf{v}'\mathbf{u}$, verify $\mathbf{P}^2 = \mathbf{P}$ by multiplying out, and describe $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$. If $\mathbf{v}'\mathbf{u} = 0$, show that $\mathbf{M} = \mathbf{u}\mathbf{v}'$ is nilpotent (meaning $\mathbf{M}^k = \mathbf{O}$ for some $k \ge 1$; here $k = 2$).
 
 **8.11.** Show that $\mathbf{P}'$ is a projector whenever $\mathbf{P}$ is. For $\mathbf{P} = \begin{bmatrix} 1 & -1 \\ 0 & 0 \end{bmatrix}$, find $\mathcal{C}(\mathbf{P}')$ and $\mathcal{N}(\mathbf{P}')$ and compare them with $\mathcal{C}(\mathbf{P})$ and $\mathcal{N}(\mathbf{P})$.
 
@@ -7090,7 +7090,7 @@ $$
 
 **8.C3.** Simulate four groups of sizes $(5, 8, 12, 15)$ with seed 83, group means $(50, 60, 55, 70)$, and noise standard deviation 5 (made-up data with known truth). Build the $40\times 5$ design matrix, find the null space vector $\mathbf{z}$, and take the group means as fitted values. Using Theorem 8.16, compute the representatives of $(0, \text{group means})'$ under $\sum_j\alpha_j = 0$ and under $\sum_j n_j\alpha_j = 0$, where $n_j$ is the size of group $j$. Show that $\mu$ is the mean of the four group means under the first and the mean of all 40 scores under the second, and that both reproduce the fitted values.
 
-**8.C4.** (uses Section 8.5) With seed 84, build $\mathbf{A} = \mathbf{S}\operatorname{diag}(\mathbf{B},\mathbf{N})\mathbf{S}^{-1}$ in $\mathbb{R}^{5\times 5}$, where $\mathbf{S}$ and the $3\times 3$ matrix $\mathbf{B}$ are random normal matrices and $\mathbf{N} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$. Print the ranks of $\mathbf{A}^0,\dots,\mathbf{A}^4$ to find $k$. Then build bases of $\mathcal{C}(\mathbf{A}^k)$ and $\mathcal{N}(\mathbf{A}^k)$, form a matrix $\mathbf{S}'$ from them, and show that $\mathbf{S}'^{-1}\mathbf{A}\mathbf{S}'$ is block diagonal with an invertible $3\times 3$ block and a nilpotent $2\times 2$ block.
+**8.C4.** (uses Section 8.5) With seed 84, build $\mathbf{A} = \mathbf{S}\operatorname{diag}(\mathbf{B},\mathbf{N})\mathbf{S}^{-1}$ in $\mathbb{R}^{5\times 5}$, where $\mathbf{S}$ and the $3\times 3$ matrix $\mathbf{B}$ are random normal matrices and $\mathbf{N} = \begin{bmatrix} 0 & 0 \\ 1 & 0 \end{bmatrix}$. Print the ranks of $\mathbf{A}^0,\dots,\mathbf{A}^4$ to find $k$. Then build bases of $\mathcal{C}(\mathbf{A}^k)$ and $\mathcal{N}(\mathbf{A}^k)$, form a matrix $\tilde{\mathbf{S}}$ from them, and show that $\tilde{\mathbf{S}}^{-1}\mathbf{A}\tilde{\mathbf{S}}$ is block diagonal with an invertible $3\times 3$ block and a nilpotent $2\times 2$ block.
 
 ---
 
@@ -7414,7 +7414,7 @@ $$
 (\mathbf{A}'\mathbf{A})^{-1} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ -3 & 3 \end{bmatrix}
 $$
 
-since $\det(\mathbf{A}'\mathbf{A}) = 15 - 9 = 6$. Multiply on the left by $\mathbf{A}$ and on the right by $\mathbf{A}'$:
+since $3 \cdot 5 - 3 \cdot 3 = 6$ (the $2 \times 2$ inverse formula of Section 3.6). Multiply on the left by $\mathbf{A}$ and on the right by $\mathbf{A}'$:
 
 $$
 \mathbf{P}_{\mathcal{S}} = \frac{1}{6}\begin{bmatrix} 5 & -3 \\ 2 & 0 \\ -1 & 3 \end{bmatrix}\begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{bmatrix}
@@ -7462,7 +7462,7 @@ $$
 \mathbf{A}'\mathbf{y} = \begin{bmatrix} 340 \\ 1824 \end{bmatrix}
 $$
 
-with $\mathbf{y} = (60, 55, 72, 66, 87)'$ the scores. Since $\det(\mathbf{A}'\mathbf{A}) = 775 - 625 = 150$, solving $\mathbf{A}'\mathbf{A}\mathbf{c} = \mathbf{A}'\mathbf{y}$ gives
+with $\mathbf{y} = (60, 55, 72, 66, 87)'$ the scores. Since $5 \cdot 155 - 25^2 = 150$, solving $\mathbf{A}'\mathbf{A}\mathbf{c} = \mathbf{A}'\mathbf{y}$ gives
 
 $$
 \mathbf{c} = \frac{1}{150}\begin{bmatrix} 155 & -25 \\ -25 & 5 \end{bmatrix}\begin{bmatrix} 340 \\ 1824 \end{bmatrix}
@@ -7544,7 +7544,7 @@ Figure 7.1 of Chapter 7 drew the four fundamental subspaces of a matrix with sma
 
 (2) Apply part (1) to $\mathbf{A}'$, whose row space is $\mathcal{C}(\mathbf{A})$ and whose null space is $\mathcal{N}(\mathbf{A}')$.
 
-(3) The splitting and the orthogonality come from part (1). For any $\mathbf{x}$, $\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{x}_r + \mathbf{A}\mathbf{x}_n = \mathbf{A}\mathbf{x}_r$ because $\mathbf{A}\mathbf{x}_n = \mathbf{0}$. So every vector $\mathbf{A}\mathbf{x}$ of $\mathcal{C}(\mathbf{A})$ equals $\mathbf{A}\mathbf{x}_r$ for some $\mathbf{x}_r$ in the row space, which means the map is onto. If $\mathbf{x}_r$ and $\mathbf{x}_r'$ are in $\mathcal{C}(\mathbf{A}')$ and $\mathbf{A}\mathbf{x}_r = \mathbf{A}\mathbf{x}_r'$, then $\mathbf{x}_r - \mathbf{x}_r'$ is in $\mathcal{C}(\mathbf{A}') \cap \mathcal{N}(\mathbf{A}) = \{\mathbf{0}\}$, so $\mathbf{x}_r = \mathbf{x}_r'$, which means the map is one-to-one.
+(3) The splitting and the orthogonality come from part (1). For any $\mathbf{x}$, $\mathbf{A}\mathbf{x} = \mathbf{A}\mathbf{x}_r + \mathbf{A}\mathbf{x}_n = \mathbf{A}\mathbf{x}_r$ because $\mathbf{A}\mathbf{x}_n = \mathbf{0}$. So every vector $\mathbf{A}\mathbf{x}$ of $\mathcal{C}(\mathbf{A})$ equals $\mathbf{A}\mathbf{x}_r$ for some $\mathbf{x}_r$ in the row space, which means the map is onto. If $\mathbf{x}_r$ and $\tilde{\mathbf{x}}_r$ are in $\mathcal{C}(\mathbf{A}')$ and $\mathbf{A}\mathbf{x}_r = \mathbf{A}\tilde{\mathbf{x}}_r$, then $\mathbf{x}_r - \tilde{\mathbf{x}}_r$ is in $\mathcal{C}(\mathbf{A}') \cap \mathcal{N}(\mathbf{A}) = \{\mathbf{0}\}$, so $\mathbf{x}_r = \tilde{\mathbf{x}}_r$, which means the map is one-to-one.
 
 $\square$
 
@@ -7589,7 +7589,7 @@ Figure 9.2 shows the theorem for the smallest interesting case, a rank-1 matrix.
 
 ![Figure 9.2. The four subspaces of $\mathbf{A} = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}$. Left, the input space: the row space is the line through $(1, 2)'$, the null space is the perpendicular line through $(-2, 1)'$, and the vector $\mathbf{x} = (3, 1)'$ splits into $\mathbf{x}_r = (1, 2)'$ and $\mathbf{x}_n = (2, -1)'$. Right, the output space: the column space is the line through $(1, 3)'$, the left null space is the perpendicular line through $(3, -1)'$, and $\mathbf{A}\mathbf{x} = (5, 15)'$ lies on the column space.](figures/ch09/fig_9_2_four_subspaces.png)
 
-In regression, let $\mathbf{X}$ be an $n \times p$ design matrix of rank $p$. Then $\mathbb{R}^n = \mathcal{C}(\mathbf{X}) \oplus \mathcal{N}(\mathbf{X}')$: the fitted values live in the first piece (dimension $p$) and the residual vector lives in the second (dimension $n - p$), because it is orthogonal to every column of $\mathbf{X}$. For the five students the residual vector is confined to a three-dimensional subspace of $\mathbb{R}^5$. This is the geometry behind the phrase "$n - p$ degrees of freedom for error" in Chapter 10.
+In regression, let $\mathbf{X}$ be an $n \times p$ design matrix of rank $p$. Then $\mathbb{R}^n = \mathcal{C}(\mathbf{X}) \oplus \mathcal{N}(\mathbf{X}')$: the fitted values live in the first piece (dimension $p$) and the residual vector lives in the second (dimension $n - p$), because it is orthogonal to every column of $\mathbf{X}$. For the five students the residual vector is confined to a three-dimensional subspace of $\mathbb{R}^5$. This is the geometry behind the "$n - p$ degrees of freedom for error" that appears in Chapter 10.
 
 ---
 
@@ -7863,7 +7863,7 @@ with equality exactly when $\mathbf{z} = \mathbf{p}$. If $\mathbf{z} \in \mathca
 
 $\square$
 
-So the fit is unique even when the coefficients might not be: the fitted values are the projection, and the coefficients write it in terms of the columns of $\mathbf{X}$. In the scatter plot the residuals are vertical gaps, and in $\mathbb{R}^5$ the residual vector is the perpendicular side of a right triangle.
+So the fit is unique even when the coefficients might not be: the fitted values are the projection, and the coefficients write it in terms of the columns of $\mathbf{X}$. In the 2D scatter plot the residuals are vertical gaps $y_i - \hat{y}_i$ (not perpendiculars to the line), because we are minimizing the sum of squared vertical prediction errors $\sum_{i=1}^n (y_i - \hat{y}_i)^2 = \lVert\mathbf{y} - \hat{\mathbf{y}}\rVert^2$; in $\mathbb{R}^n$, that squared sum is the squared length of the perpendicular side of a right triangle.
 
 ---
 
@@ -7899,7 +7899,7 @@ $$
 \approx \begin{bmatrix} 47.333 \\ 4.133 \end{bmatrix}
 $$
 
-using $\det(\mathbf{X}'\mathbf{X}) = 775 - 625 = 150$. The fitted values are $\hat{\mathbf{y}} = (55.6,\ 59.733,\ 68,\ 72.133,\ 84.533)'$ and the residuals are $\mathbf{e} = (4.4,\ -4.733,\ 4,\ -6.133,\ 2.467)'$. They add to zero, and $\mathbf{x}'\mathbf{e} = 8.8 - 14.2 + 20 - 36.8 + 22.2 = 0$, so $\mathbf{X}'\mathbf{e} = \mathbf{0}$.
+using the $2 \times 2$ inverse formula with $5 \cdot 155 - 25^2 = 150$. The fitted values are $\hat{\mathbf{y}} = (55.6,\ 59.733,\ 68,\ 72.133,\ 84.533)'$ and the residuals are $\mathbf{e} = (4.4,\ -4.733,\ 4,\ -6.133,\ 2.467)'$. They add to zero, and $\mathbf{x}'\mathbf{e} = 8.8 - 14.2 + 20 - 36.8 + 22.2 = 0$, so $\mathbf{X}'\mathbf{e} = \mathbf{0}$.
 
 ```python
 import numpy as np
@@ -7923,7 +7923,7 @@ print(beta_hat, fit, res, X.T @ res, sep="\n")
 
 When $\mathbf{X}$ has independent columns, $\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{y}$, and the matrix multiplying $\mathbf{y}$ is the orthogonal projector of Chapter 9 onto $\mathcal{C}(\mathbf{X})$.
 
-**Definition 10.6 (Hat matrix and residual maker).** For $\mathbf{X}$ with independent columns, the *hat matrix* is $\mathbf{P}_{\mathbf{X}} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'$, and $\mathbf{I}_n - \mathbf{P}_{\mathbf{X}}$ is the *residual maker*. For dependent columns, $\mathbf{P}_{\mathbf{X}}$ means the orthogonal projector onto $\mathcal{C}(\mathbf{X})$ (Section 10.5).
+**Definition 10.6 (Hat matrix and residual maker).** For $\mathbf{X}$ with independent columns, the *hat matrix* is $\mathbf{P}_{\mathbf{X}} = \mathbf{X}(\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'$, and $\mathbf{I}_n - \mathbf{P}_{\mathbf{X}}$ is the *residual maker*. For dependent columns, $\mathbf{P}_{\mathbf{X}}$ means the orthogonal projector onto $\mathcal{C}(\mathbf{X})$ (which can be computed by taking any independent subset of columns that spans $\mathcal{C}(\mathbf{X})$, or via the Moore-Penrose inverse of Chapter 13). Here $\operatorname{tr}(\mathbf{I}_n - \mathbf{P}_{\mathbf{X}}) = n - p$ is the dimension of the residual space, called the *degrees of freedom for error* in regression.
 
 The properties we want hold for any symmetric idempotent matrix, so we prove that first.
 
@@ -8040,7 +8040,7 @@ so $a = \bar{y}$ and $\mathbf{X}_c'\mathbf{X}_c\mathbf{b} = \mathbf{X}_c'\mathbf
 
 $\square$
 
-**The simulated class.** A class of $n = 200$ students has hours studied, a prior-course average, and an exam score, all simulated. The truth is $\text{score} = 20 + 4\,\text{hours} + 0.5\,\text{prior} + \text{noise}$, with noise of standard deviation 6. Students with high prior averages tend to study more.
+**The simulated class.** Notice what $\hat{\boldsymbol{\Sigma}}\mathbf{b} = \mathbf{s}$ says: when predictors are uncorrelated, $\hat{\boldsymbol{\Sigma}}$ is diagonal and each multiple-regression slope equals its simple-regression slope; when predictors covary (off-diagonal entries of $\hat{\boldsymbol{\Sigma}}$ are nonzero), multiplying by $\hat{\boldsymbol{\Sigma}}^{-1}$ adjusts each slope for all other predictors. A class of $n = 200$ students has hours studied, a prior-course average, and an exam score, all simulated. The truth is $\text{score} = 20 + 4\,\text{hours} + 0.5\,\text{prior} + \text{noise}$, with noise of standard deviation 6. Students with high prior averages tend to study more.
 
 ```python
 rng = np.random.default_rng(10)
@@ -8124,7 +8124,7 @@ Suppose the data also hold study time in minutes, $60\,\mathbf{x}$. The design $
 
 $\square$
 
-Here the null space is spanned by $\mathbf{v} = (0, 60, -1, 0)'$: raising the hours coefficient by 60 and lowering the minutes coefficient by 1 changes nothing. The data fix the effect of one hour, $\beta_{\text{hours}} + 60\beta_{\text{minutes}}$, and the fitted values, $\text{SSE}$, and $R^2$, but not the split. `np.linalg.lstsq` returns the solution of smallest length, and Chapter 13 shows why.
+Here the null space is spanned by $\mathbf{v} = (0, 60, -1, 0)'$: raising the hours coefficient by 60 and lowering the minutes coefficient by 1 changes nothing. The data fix the effect of one hour, $\beta_{\text{hours}} + 60\beta_{\text{minutes}}$, and the fitted values, $\text{SSE}$, and $R^2$, but not the split. In linear models, combinations like $\beta_{\text{hours}} + 60\beta_{\text{minutes}}$ that take the same value for every least squares solution are called *estimable* (Chapter 13 characterizes them via the row space). `np.linalg.lstsq` returns the solution of smallest length, and Chapter 13 shows why.
 
 ```python
 Xd = np.column_stack([np.ones(n), hrs, 60 * hrs, prior])
@@ -8238,7 +8238,7 @@ print(np.abs(b_ne - b_lstsq).max(), np.abs(b_ne - b_proj).max(), rank)
 print(np.linalg.cond(XB), np.linalg.cond(XB.T @ XB))
 ```
 
-All three give $(15.666, 3.501, 0.598)$, differing by about $10^{-12}$, and `lstsq` reports rank 3. For the design with the app column, the condition number of $\mathbf{X}$ is about $988$ and that of $\mathbf{X}'\mathbf{X}$ about $977{,}000$, roughly its square (Chapter 11 returns to this).
+All three give $(15.666, 3.501, 0.598)$, differing by about $10^{-12}$, and `lstsq` reports rank 3. For the design with the app column, the condition number (`np.linalg.cond`, a measure of how much rounding or data errors can amplify in the solution; Chapter 21) of $\mathbf{X}$ is about $988$ and that of $\mathbf{X}'\mathbf{X}$ about $977{,}000$, roughly its square (Chapter 11 returns to why squaring it hurts accuracy).
 
 ```python
 import matplotlib
@@ -8481,7 +8481,7 @@ The formula of Theorem 11.4 computes every coefficient $\mathbf{q}_i'\mathbf{a}_
 
 $\square$
 
-On a computer the $\mathbf{q}_i$ carry rounding error and are only approximately orthogonal, and then the two orders differ. MGS measures each coefficient on a vector already cleaned of earlier directions, so it catches leftovers that CGS does not see. Known results from numerical analysis, not proved here, say that the loss of orthogonality is roughly the condition number of the matrix (large when columns are nearly dependent; Chapter 21) times the rounding unit for MGS, and its square times the rounding unit for CGS. Section 11.5 shows both. The two algorithms in code:
+On a computer the $\mathbf{q}_i$ carry rounding error and are only approximately orthogonal, and then the two orders differ. MGS measures each coefficient on a vector already cleaned of earlier directions, so it catches leftovers that CGS does not see. Double-precision arithmetic keeps roughly 16 digits (its *rounding unit* is about $10^{-16}$), and the *condition number* of a matrix (defined formally in Chapter 21) bounds how much relative errors amplify when solving a system. Known results from numerical analysis, not proved here, say that the loss of orthogonality is roughly the condition number times the rounding unit for MGS, and its square times the rounding unit for CGS. Section 11.5 shows both. The two algorithms in code:
 
 ```python
 def cgs(A):
@@ -8648,7 +8648,7 @@ $$
 \end{aligned}
 $$
 
-These are the coefficients of Chapter 9, and the slope is the one from the centered vectors of Chapter 1, because Gram-Schmidt performed that centering as its second step. The residual length needs no residuals: $\lVert\mathbf{Q}'\mathbf{y}\rVert^2 = 5\cdot 68^2 + 124^2/30 = 23632.533$, so $\lVert\mathbf{e}\rVert^2 = 23734 - 23632.533 = 101.467$.
+These are the coefficients of Chapter 9, and the slope is the one from the centered vectors of Chapter 1, because Gram-Schmidt performed that centering as its second step. In general, $r_{jj}$ is the length of predictor $j$ after projecting out predictors $1, \dots, j-1$, and $(\mathbf{q}_j'\mathbf{y})^2$ is the exact reduction in $\mathrm{SSE}$ (sequential sum of squares) from adding predictor $j$ in that order (Exercise 11.15). The residual length needs no residuals: $\lVert\mathbf{Q}'\mathbf{y}\rVert^2 = 5\cdot 68^2 + 124^2/30 = 23632.533$, so $\lVert\mathbf{e}\rVert^2 = 23734 - 23632.533 = 101.467$.
 
 ```python
 hours = np.array([2.0, 3.0, 5.0, 6.0, 9.0])
@@ -8829,7 +8829,7 @@ At degree 3 the condition number of $\mathbf{X}$ is $114$ and the errors are $8.
 
 **11.C1.** Write a two-pass classical Gram-Schmidt: for each column, run the subtraction loop twice, the second time on the cleaned vector, adding the new coefficients into `R`. Apply `cgs`, `mgs`, and your version to the $8 \times 8$ Hilbert matrix and print each loss of orthogonality. What does the extra pass buy?
 
-**11.C2.** Draw a random $6 \times 4$ matrix with `rng.normal` (seed 3), and take its thin $\mathbf{Q}$ from `np.linalg.qr`. Verify numerically that $\mathbf{Q}'\mathbf{Q} = \mathbf{I}$ and that $\lVert\mathbf{Q}\mathbf{x}\rVert = \lVert\mathbf{x}\rVert$ and the angle is preserved for 1000 random pairs. Then take the full $6 \times 6$ $\mathbf{Q}$ (`mode="complete"`) and check $\mathbf{Q}'\mathbf{Q} = \mathbf{Q}\mathbf{Q}' = \mathbf{I}$ and that $\lvert\det\mathbf{Q}\rvert = 1$.
+**11.C2.** Draw a random $6 \times 4$ matrix with `rng.normal` (seed 3), and take its thin $\mathbf{Q}$ from `np.linalg.qr`. Verify numerically that $\mathbf{Q}'\mathbf{Q} = \mathbf{I}$ and that $\lVert\mathbf{Q}\mathbf{x}\rVert = \lVert\mathbf{x}\rVert$ and the angle is preserved for 1000 random pairs. Then take the full $6 \times 6$ $\mathbf{Q}$ (`mode="complete"`), check $\mathbf{Q}'\mathbf{Q} = \mathbf{Q}\mathbf{Q}' = \mathbf{I}$, and (previewing the determinant of Chapter 14 via `np.linalg.det(Q)`) verify that $\lvert\det(\mathbf{Q})\rvert = 1$.
 
 **11.C3.** Simulate $n = 100$ observations (seed 5): $\mathbf{x}_1$ standard normal, $\mathbf{x}_2 = \mathbf{x}_1 + 10^{-6}\,\mathbf{z}_2$, $\mathbf{x}_3 = \mathbf{x}_1 + 10^{-6}\,\mathbf{z}_3$ with $\mathbf{z}_2, \mathbf{z}_3$ standard normal, and $\mathbf{y} = \mathbf{X}\boldsymbol{\beta}$ for $\boldsymbol{\beta} = (1, 2, 3)'$, with no noise. Solve by the normal equations and by QR (with `back_sub`), and print each error and each condition number. Which method is better, and by how many digits?
 
@@ -9180,7 +9180,7 @@ Here `np.linalg.svd` computes the singular values, which Chapter 18 defines. The
 
 ## 12.6 Where to Read More on Statistical Linear Models
 
-This book develops the linear algebra under linear models and not the statistics: sampling distributions of estimators, tests and confidence regions, designs and analysis of variance, generalized linear models, and correlated errors. Those need more probability than Chapter 23 introduces and fill books of their own. Four kinds of sources are worth knowing. Graduate texts on the theory of the linear model prove the results on estimability, best linear unbiased estimation, and distributions that rest on the projections, generalized inverses, and quadratic forms of this book. Matrix algebra handbooks for statisticians collect identities, and are best used for lookup. Applied regression texts show the same fits with data, diagnostics, and modeling judgment. Numerical linear algebra texts, and the documentation of the libraries behind `NumPy`, treat this chapter's algorithms with a rounding-error analysis that we only sketched. Appendix D lists next steps by topic.
+This book develops the linear algebra under linear models and not the statistics: sampling distributions of estimators, tests and confidence regions, designs and analysis of variance, generalized linear models, and correlated errors. Those need more probability than Chapter 23 introduces and fill books of their own. Four kinds of sources are worth knowing. Graduate texts on the theory of the linear model prove the results on which parameter combinations can be uniquely estimated (estimability, Chapter 13), why least squares has minimum variance (best linear unbiased estimation, Chapter 23), and distributions that rest on projections, generalized inverses, and quadratic forms. Matrix algebra handbooks for statisticians collect identities, and are best used for lookup. Applied regression texts show the same fits with data, diagnostics, and modeling judgment. Numerical linear algebra texts, and the documentation of the libraries behind `NumPy`, treat this chapter's algorithms with a rounding-error analysis that we only sketched. Appendix D lists next steps by topic.
 
 ---
 
@@ -9497,7 +9497,7 @@ For an invertible matrix the only property of $\mathbf{A}^{-1}$ that solves $\ma
 
 **Definition 13.6 (Generalized inverse).** Let $\mathbf{A}$ be an $m \times n$ matrix. An $n \times m$ matrix, written $\mathbf{A}^{-}$, is a *generalized inverse* of $\mathbf{A}$ if $\mathbf{A}\mathbf{A}^{-}\mathbf{A} = \mathbf{A}$.
 
-If $\mathbf{A}$ is invertible, $\mathbf{A}^{-1}$ is one. The symbol $\mathbf{A}^{-}$ stands for any matrix with the property, so a statement about $\mathbf{A}^{-}$ holds for every choice.
+If $\mathbf{A}$ is invertible, $\mathbf{A}^{-1}$ is one. The symbol $\mathbf{A}^{-}$ stands for any matrix with the property, so a statement about $\mathbf{A}^{-}$ holds for every choice. Why introduce non-unique generalized inverses when Section 13.5 gives a unique one? First, proofs that hold for every $\mathbf{A}^{-}$ cover all valid parameterizations at once; second, dropping redundant predictors or imposing baseline constraints (as regression software does) corresponds to choosing a sparse $\mathbf{A}^{-}$ rather than the minimum-norm inverse $\mathbf{A}^{+}$.
 
 **Example 13.7 (Many generalized inverses).** Let $\mathbf{A} = \mathbf{1}\mathbf{1}' = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$. For any $2 \times 2$ matrix $\mathbf{G}$, $\mathbf{A}\mathbf{G}\mathbf{A} = \mathbf{1}(\mathbf{1}'\mathbf{G}\mathbf{1})\mathbf{1}' = (\mathbf{1}'\mathbf{G}\mathbf{1})\,\mathbf{A}$, and $\mathbf{1}'\mathbf{G}\mathbf{1}$ is the sum of the entries of $\mathbf{G}$. So $\mathbf{G}$ is a generalized inverse exactly when its entries add to 1. The matrices $\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$, $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$, and $\tfrac14\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ qualify, and $\begin{bmatrix} 1 & 1 \\ 0 & 0 \end{bmatrix}$ does not. With $\mathbf{b} = (2, 2)'$ they give the solutions $(2, 0)'$, $(0, 2)'$, and $(1, 1)'$ of $x_1 + x_2 = 2$: all solve it, and they differ.
 
@@ -9749,7 +9749,7 @@ for th in ([75, -1, -11, 12], [74, 0, -10, 13]):
 print(np.linalg.norm(theta_mn))
 ```
 
-The minimum-norm solution is $(56.25, 17.75, 7.75, 30.75)'$, its fitted values are the section means, and the two other parameterizations (effects adding to zero, and section 1 as baseline) fit identically but have longer coefficient vectors. The minimum-norm choice is natural but depends on the units of the columns: Exercise 13.15 shows that rescaling a predictor changes how it splits the slope between redundant copies. Chapter 7 mentioned that `lstsq` returns the shortest solution, and this is the reason.
+The minimum-norm solution is $(56.25, 17.75, 7.75, 30.75)'$, its fitted values are the section means, and the two other parameterizations (effects adding to zero, and section 1 as baseline) fit identically but have longer coefficient vectors. Notice the statistical lesson: a linear combination $\mathbf{c}'\boldsymbol{\theta}$ takes the same value for every least squares solution $\boldsymbol{\theta}_p + \mathcal{N}(\mathbf{X})$ exactly when $\mathbf{c} \perp \mathcal{N}(\mathbf{X})$, that is, $\mathbf{c} \in \mathcal{C}(\mathbf{X}')$ by the Fundamental Theorem (Chapter 9). Such combinations are called *estimable*. Here individual $\mu$ and $\alpha_j$ are not estimable (so $\mu = 56.25$ from $\mathbf{X}^{+}$ has no substantive meaning on its own), whereas the section means $\mu + \alpha_j$ and contrasts $\alpha_j - \alpha_k$ are estimable and agree under every generalized inverse. The minimum-norm choice is natural but depends on the units of the columns: Exercise 13.15 shows that rescaling a predictor changes how it splits the slope between redundant copies. Chapter 7 mentioned that `lstsq` returns the shortest solution, and this is the reason.
 
 ---
 
@@ -9826,7 +9826,7 @@ print(beta_gi, beta_base)
 print(np.linalg.norm(beta_mn), np.linalg.norm(beta_gi))
 ```
 
-The section means of the simulated scores are $70.07$, $62.88$, $78.61$, and $74.67$, near the truth. The minimum-norm coefficients are $(57.24, 12.82, 5.63, 21.36, 17.42)$. By Exercise 13.14 they equal $\mu = \sum_j \bar{y}_j/5 = 57.24$ and $\alpha_j = \bar{y}_j - \mu$, and the third print shows this. `np.linalg.lstsq` returns the same vector, so it returns the minimum-norm solution. A solution of the normal equations built from the generalized inverse of $\mathbf{X}'\mathbf{X}$ (Theorem 13.13 with $\mathbf{X}'\mathbf{X}$ in place of $\mathbf{A}$) gives $(74.67, -4.60, -11.79, 3.94, 0)$, which sets the last section's effect to zero, and the full-rank baseline fit gives $(70.07, -7.19, 8.54, 4.60)$. All three have the same fitted values. Only the minimum-norm vector is the shortest: its norm is $65.06$, against $75.83$ for the generalized-inverse solution.
+The section means of the simulated scores are $70.07$, $62.88$, $78.61$, and $74.67$, near the truth. The minimum-norm coefficients are $(57.24, 12.82, 5.63, 21.36, 17.42)$. By Exercise 13.14 they equal $\mu = \sum_j \bar{y}_j/5 = 57.24$ and $\alpha_j = \bar{y}_j - \mu$, and the third print shows this. `np.linalg.lstsq` returns the same vector, so it returns the minimum-norm solution. A solution of the normal equations built from any generalized inverse $(\mathbf{X}'\mathbf{X})^{-}$ of $\mathbf{X}'\mathbf{X}$ (Theorem 13.13 with $\mathbf{X}'\mathbf{X}$ in place of $\mathbf{A}$) gives $\hat{\boldsymbol{\beta}} = (\mathbf{X}'\mathbf{X})^{-}\mathbf{X}'\mathbf{y}$ and the invariant fitted values $\mathbf{X}(\mathbf{X}'\mathbf{X})^{-}\mathbf{X}'\mathbf{y} = \mathbf{P}_{\mathcal{C}(\mathbf{X})}\mathbf{y}$ (Exercise 13.16); here it returns $(74.67, -4.60, -11.79, 3.94, 0)$, which sets the last section's effect to zero, and the full-rank baseline fit gives $(70.07, -7.19, 8.54, 4.60)$. All three have the same fitted values. Only the minimum-norm vector is the shortest: its norm is $65.06$, against $75.83$ for the generalized-inverse solution.
 
 ### 13.6.3 The Figures
 
@@ -10022,7 +10022,7 @@ The same holds for a parallelepiped and its volume. In $\mathbb{R}^n$ we cannot 
 
 ## 14.2 Definition and Basic Properties, Derived From Row Operations
 
-Write the rows of an $n \times n$ matrix $\mathbf{A}$ as $\mathbf{a}_{1\ast}', \dots, \mathbf{a}_{n\ast}'$. Scaling and shear invariance are special cases of linearity in each row (Theorem 14.3). We use rows because elimination changes rows; Theorem 14.7 shows that columns obey the same rules.
+Write the rows of an $n \times n$ matrix $\mathbf{A}$ as $\mathbf{a}_{1\ast}', \dots, \mathbf{a}_{n\ast}'$. In Section 14.1 we built area from columns; here we state the axioms in terms of rows because elimination changes rows, and Theorem 14.7 soon shows that columns obey the exact same rules ($\det(\mathbf{A}') = \det(\mathbf{A})$). Scaling and shear invariance are special cases of linearity in each row (Theorem 14.3).
 
 **Definition 14.2 (Determinant).** The *determinant* is a function $\det$ that assigns a number $\det(\mathbf{A})$ to every $n \times n$ matrix and satisfies
 
@@ -10324,7 +10324,7 @@ $$
 
 Here $r_{xy}^2 = 961/1151.25 \approx 0.835$ and $30\cdot 614 - 124^2 = 3044 = 16\cdot 190.25$.
 
-If each observation $\mathbf{z}$ (a row of the data, written as a column) is replaced by $\mathbf{T}\mathbf{z}$ for a $2 \times 2$ matrix $\mathbf{T}$, such as a change of units, the sample covariance matrix becomes $\mathbf{T}\hat{\boldsymbol{\Sigma}}\mathbf{T}'$, and the generalized variance is multiplied by $\det(\mathbf{T})^2$. Measuring $x$ in units ten times smaller multiplies it by 100, and replacing $y$ by $y - 2x$ (a shear, $\det(\mathbf{T}) = 1$) changes nothing.
+If each observation $\mathbf{z}$ (a row of the data, written as a column) is replaced by $\mathbf{T}\mathbf{z}$ for a $2 \times 2$ matrix $\mathbf{T}$, such as a change of units, the sample covariance matrix becomes $\mathbf{T}\hat{\boldsymbol{\Sigma}}\mathbf{T}'$, and the generalized variance is multiplied by $\det(\mathbf{T})^2$. Measuring $x$ in units ten times smaller multiplies it by 100, and replacing $y$ by $y - 2x$ (a shear, $\det(\mathbf{T}) = 1$) changes nothing. For $p \ge 3$ variables, $\det(\hat{\boldsymbol{\Sigma}})$ still scales as the squared $p$-dimensional volume of the centered data cloud; one warning is that a single redundant or near-constant variable sends $\det(\hat{\boldsymbol{\Sigma}}) \to 0$ even when the remaining variables have large spread.
 
 ```python
 x = np.array([2.0, 3, 5, 6, 9])
@@ -10475,7 +10475,7 @@ big = rng.normal(size=(500, 500))
 print(det(big), np.linalg.slogdet(big))
 ```
 
-The first matrix has a tiny determinant and a huge condition number, and a change of $10^{-8}$ in the right-hand side moves the solution by about 100. The second has a tiny determinant and a condition number of 1. The $500 \times 500$ determinant overflows to $-\infty$, while `slogdet` returns a finite logarithm.
+The first matrix has a tiny determinant and a huge condition number, and a change of $10^{-8}$ in the right-hand side moves the solution by about 100. The second has a tiny determinant and a condition number of 1. The $500 \times 500$ determinant overflows to $-\infty$, while `slogdet` returns `(sign, log(|det|))`, giving a finite logarithm without overflow.
 
 ---
 
@@ -10628,7 +10628,7 @@ so the eigenvalues are $5$ and $2$. For each root, solve $(\mathbf{A} - \lambda\
 
 ### 15.2.1 A Short Recall of Complex Numbers
 
-> **Recall.** A complex number is $z = a + bi$ with $a, b$ real and $i^2 = -1$. Its conjugate is $\bar z = a - bi$, and $z\bar z = a^2 + b^2 = \lvert z \rvert^2$ is the squared modulus. The complex numbers form $\mathbb{C}$, and addition, multiplication, and division by a nonzero number follow the usual rules.
+> **Recall.** A complex number is $z = a + bi$ with $a, b$ real and $i^2 = -1$. Its conjugate is $\bar z = a - bi$, and $z\bar z = a^2 + b^2 = \lvert z \rvert^2$ is the squared modulus. In polar form, $z = r(\cos\theta + i\sin\theta) = r e^{i\theta}$ with $r = \lvert z\rvert$. Appendix B (Sections B.3 and B.4) reviews complex arithmetic, polar form, and complex vectors in full.
 
 Not every real polynomial has a real root: $\lambda^2 + 1$ has none. The fundamental theorem of algebra, which we cite without proof, says that every polynomial of degree $n$ with real or complex coefficients factors completely over $\mathbb{C}$ into $n$ linear factors, counting repeated roots. Applied to $p_{\mathbf{A}}$, it says every $n \times n$ matrix has $n$ eigenvalues in $\mathbb{C}$, counted with multiplicity: $p_{\mathbf{A}}(\lambda) = (\lambda_1 - \lambda)\cdots(\lambda_n - \lambda)$. The number of times a value $\lambda_0$ appears is its *algebraic multiplicity*.
 
@@ -10781,7 +10781,7 @@ The diagonalization of the Fibonacci matrix returns $F_{10} = 55$, and the weath
 
 ## 15.5 Similarity With Triangular Matrices: The Schur Form
 
-Not every matrix can be diagonalized, even over $\mathbb{C}$. But every matrix can be brought to triangular form, and by an orthonormal change of basis. For complex vectors the dot product becomes $\mathbf{x}^{\mathsf{H}}\mathbf{y}$ and the length is $\lVert\mathbf{x}\rVert = \sqrt{\mathbf{x}^{\mathsf{H}}\mathbf{x}}$. A square matrix $\mathbf{Q}$ is *unitary* if $\mathbf{Q}^{\mathsf{H}}\mathbf{Q} = \mathbf{I}$, that is, if its columns are orthonormal in this sense. Then $\mathbf{Q}^{-1} = \mathbf{Q}^{\mathsf{H}}$, and for real $\mathbf{Q}$ this is an orthogonal matrix. Gram-Schmidt (Chapter 11) works unchanged with $\mathbf{x}^{\mathsf{H}}\mathbf{y}$, so any unit vector in $\mathbb{C}^n$ extends to an orthonormal basis. In this section $\mathbf{Q}$ is unitary and $\mathbf{R}$ is upper triangular, the same letters as in the QR factorization.
+Not every matrix can be diagonalized, even over $\mathbb{C}$. Yet every matrix *can* be brought to upper triangular form by an orthonormal change of basis, which immediately gives $\operatorname{tr}(\mathbf{A}) = \sum \lambda_i$, $\det(\mathbf{A}) = \prod \lambda_i$, Cayley-Hamilton, and (in Chapters 16 and 21) the spectral theorem and convergence of $\mathbf{A}^k$. For complex vectors the dot product becomes $\mathbf{x}^{\mathsf{H}}\mathbf{y}$ and the length is $\lVert\mathbf{x}\rVert = \sqrt{\mathbf{x}^{\mathsf{H}}\mathbf{x}}$. A square matrix $\mathbf{Q}$ is *unitary* if $\mathbf{Q}^{\mathsf{H}}\mathbf{Q} = \mathbf{I}$, that is, if its columns are orthonormal in this sense. Then $\mathbf{Q}^{-1} = \mathbf{Q}^{\mathsf{H}}$, and for real $\mathbf{Q}$ this is an orthogonal matrix. Gram-Schmidt (Chapter 11) works unchanged with $\mathbf{x}^{\mathsf{H}}\mathbf{y}$, so any unit vector in $\mathbb{C}^n$ extends to an orthonormal basis. In this section $\mathbf{Q}$ is unitary and $\mathbf{R}$ is upper triangular, the same letters as in the QR factorization.
 
 **Theorem 15.16 (Schur triangularization).** Every square complex matrix $\mathbf{A}$ can be written as
 
@@ -11265,7 +11265,7 @@ For uniqueness, let $\mathbf{B}$ be symmetric and nonnegative definite with $\ma
 
 $\square$
 
-If all eigenvalues are positive, $\mathbf{A}^{-1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}'$ is the inverse of $\mathbf{A}^{1/2}$. The Cholesky factor of Chapter 4 also satisfies $\mathbf{L}\mathbf{L}' = \mathbf{A}$, but it is triangular, not symmetric, and it is a different matrix. The same recipe defines $e^{\mathbf{A}}$, and $\log\mathbf{A}$ for positive eigenvalues.
+If all eigenvalues are positive, $\mathbf{A}^{-1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}'$ is the inverse of $\mathbf{A}^{1/2}$. Why introduce a symmetric square root? In statistics, multiplying centered data by $\hat{\boldsymbol{\Sigma}}^{-1/2}$ *whitens* the variables (turns correlated variables into uncorrelated unit-variance ones symmetrically, without picking an arbitrary variable order as Cholesky does; Section 16.5 and Chapter 23). The Cholesky factor of Chapter 4 also satisfies $\mathbf{L}\mathbf{L}' = \mathbf{A}$, but it is triangular, not symmetric, and it is a different matrix. The same recipe defines $e^{\mathbf{A}}$, and $\log\mathbf{A}$ for positive eigenvalues.
 
 **Example 16.10.** Let $\mathbf{A} = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}$, which has eigenvalues $9$ and $1$ with the same eigenvectors as Example 16.1. With $\mathbf{E}_1 = \tfrac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ and $\mathbf{E}_2 = \tfrac{1}{2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$,
 
@@ -11426,7 +11426,7 @@ $\square$
 
 In words: the first principal axis is the direction of greatest spread, scores along different axes are uncorrelated, and $\lambda_i/\sum_j\lambda_j$ is the share of the total variance carried by axis $i$. An axis is determined up to sign when its eigenvalue is simple, and only up to an orthonormal basis of the eigenspace when the eigenvalue is repeated.
 
-For the four-subject table, which was simulated from two hidden abilities, the block below prints the eigenvalues, their shares, and the axes. It also checks part 1 by computing the covariance matrix of the scores. All four exams use the same scale, so the covariance matrix is appropriate (variables in different units call for the correlation matrix).
+For the four-subject table, which was simulated from two hidden abilities, the block below prints the eigenvalues, their shares, and the axes. It also checks part 1 by computing the covariance matrix of the scores. All four exams use the same scale, so the covariance matrix is appropriate (variables in different units call for the correlation matrix $\mathbf{D}^{-1/2}\hat{\boldsymbol{\Sigma}}\mathbf{D}^{-1/2}$, where $\mathbf{D} = \operatorname{diag}(s_1^2, \dots, s_p^2)$).
 
 ```python
 lam_d = lam_c[::-1]
@@ -11595,7 +11595,7 @@ plt.close(fig)
 
 ### Coding Exercises
 
-**16.C1.** With seed 5, draw 200 random $6 \times 6$ matrices with `rng.normal`, symmetrize each as $\mathbf{B} + \mathbf{B}'$, and compute `np.linalg.eig` (not `eigh`). Print the largest absolute imaginary part of any eigenvalue and the largest of the values $\lVert\mathbf{V}'\mathbf{V} - \mathbf{I}\rVert_F$ (Frobenius norm, `np.linalg.norm`) over the 200 matrices, where $\mathbf{V}$ holds the normalized eigenvectors. Repeat with `eigh` and compare.
+**16.C1.** With seed 5, draw 200 random $6 \times 6$ matrices with `rng.normal`, symmetrize each as $\mathbf{B} + \mathbf{B}'$, and compute `np.linalg.eig` (not `eigh`). Print the largest absolute imaginary part of any eigenvalue and the largest of the values $\lVert\mathbf{V}'\mathbf{V} - \mathbf{I}\rVert_F$ (the Frobenius norm, i.e., the square root of the sum of squared entries via `np.linalg.norm`, defined formally in Chapter 18) over the 200 matrices, where $\mathbf{V}$ holds the normalized eigenvectors. Repeat with `eigh` and compare.
 
 **16.C2.** Build two $5 \times 5$ symmetric matrices $\mathbf{Q}\operatorname{diag}(10, 5, 3, 2, 1)\mathbf{Q}'$ and $\mathbf{Q}\operatorname{diag}(10, 9, 3, 2, 1)\mathbf{Q}'$ from a random orthogonal $\mathbf{Q}$ (seed 8, the `Q` factor of a QR factorization of a normal matrix). For each, run the power method from a random start until $\tan\theta_k < 10^{-8}$ and print the number of steps. Compare with the prediction $\log(10^{-8}/\tan\theta_0)/\log(\lambda_2/\lambda_1)$.
 
@@ -11801,7 +11801,7 @@ So the nonnegative definite matrices are the Gram matrices, and the sample covar
 
 $\square$
 
-**Example 17.16 (Leading minors are not enough).** For $\mathbf{A} = \begin{bmatrix} 0 & 0 \\ 0 & -1 \end{bmatrix}$ the leading minors are $0$ and $0$, but $\mathbf{e}_2'\mathbf{A}\mathbf{e}_2 = -1$, so $\mathbf{A}$ is not nonnegative definite. The principal minor $-1$ from the second row and column catches it.
+**Example 17.16 (Leading minors are not enough).** For $\mathbf{A} = \begin{bmatrix} 0 & 0 \\ 0 & -1 \end{bmatrix}$ the leading minors are $0$ and $0$, but $\mathbf{e}_2'\mathbf{A}\mathbf{e}_2 = -1$, so $\mathbf{A}$ is not nonnegative definite. The principal minor $-1$ from the second row and column catches it. More generally, unlike Theorem 17.8 for $\succ \mathbf{O}$, naive pivots without row swaps fail for $\succeq \mathbf{O}$ (even $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$ has a zero first pivot), and Cholesky $\mathbf{L}\mathbf{L}'$ exists only with $l_{ii} \ge 0$ allowed and is no longer unique; the reliable tests for $\succeq \mathbf{O}$ are eigenvalues $\ge 0$, all principal minors $\ge 0$, and $\mathbf{A} = \mathbf{B}'\mathbf{B}$.
 
 Principal minors of size 1 and 2 have a familiar meaning. For $\mathbf{W} \succeq \mathbf{O}$, the $1 \times 1$ minors give $w_{ii} \ge 0$, so variances are nonnegative, and the $2 \times 2$ minors give $w_{ii}w_{jj} - w_{ij}^2 \ge 0$, that is, $\lvert w_{ij}\rvert \le \sqrt{w_{ii}w_{jj}}$. Applied to a sample covariance matrix, this is the statement that a sample correlation lies in $[-1, 1]$.
 
@@ -11972,6 +11972,7 @@ print("sample covariance:\n", S, "\neigenvalues", lam)
 
 def dist(P):
     D = P - m
+    # einsum evaluates (D @ inv(S) * D).sum(axis=1): d_i' S^{-1} d_i per row
     return np.sqrt(np.einsum("ij,jk,ik->i", D, np.linalg.inv(S), D))
 
 
@@ -12160,7 +12161,7 @@ which is $\lambda_i/\sigma_i^2 = 1$ when $i = j$ and $0$ when $i \ne j$.
 
 *Step 4: complete.* Extend $\mathbf{u}_1, \dots, \mathbf{u}_r$ to an orthonormal basis $\mathbf{u}_1, \dots, \mathbf{u}_m$ of $\mathbb{R}^m$ (Gram-Schmidt on any extension to a basis, Chapter 11), and let $\mathbf{U} = [\mathbf{u}_1\ \cdots\ \mathbf{u}_m]$.
 
-*Step 5: assemble.* Column $j$ of $\mathbf{A}\mathbf{V}$ is $\mathbf{A}\mathbf{v}_j$, which is $\sigma_j\mathbf{u}_j$ for $j \le r$ and $\mathbf{0}$ for $j > r$, and this is also column $j$ of $\mathbf{U}\mathbf{D}$. So $\mathbf{A}\mathbf{V} = \mathbf{U}\mathbf{D}$, and multiplying by $\mathbf{V}' = \mathbf{V}^{-1}$ on the right gives $\mathbf{A} = \mathbf{U}\mathbf{D}\mathbf{V}'$. Since $\mathbf{U}$ and $\mathbf{V}$ are invertible, $\operatorname{rank}(\mathbf{A}) = \operatorname{rank}(\mathbf{D}) = r$.
+*Step 5: assemble.* Because $r = \operatorname{rank}(\mathbf{A}'\mathbf{A}) = \operatorname{rank}(\mathbf{A}) \le \min(m, n)$, every index $j \le r$ fits within both $m$ and $n$. Column $j$ of $\mathbf{A}\mathbf{V}$ is $\mathbf{A}\mathbf{v}_j$, which is $\sigma_j\mathbf{u}_j$ for $j \le r$ and $\mathbf{0}$ for $j > r$, and this is also column $j$ of $\mathbf{U}\mathbf{D}$. So $\mathbf{A}\mathbf{V} = \mathbf{U}\mathbf{D}$, and multiplying by $\mathbf{V}' = \mathbf{V}^{-1}$ on the right gives $\mathbf{A} = \mathbf{U}\mathbf{D}\mathbf{V}'$. Since $\mathbf{U}$ and $\mathbf{V}$ are invertible, $\operatorname{rank}(\mathbf{A}) = \operatorname{rank}(\mathbf{D}) = r$.
 
 $\square$
 
@@ -12310,7 +12311,7 @@ The proof also shows $\mathbf{A}\mathbf{A}^{+} = \mathbf{U}_r\mathbf{U}_r'$ and 
 
 The SVD also shows why $\mathbf{A}^{+}\mathbf{b}$ solves the least squares problem of Chapter 10 in the best possible way.
 
-**Theorem 18.9 (Minimum-norm least squares).** Among all vectors $\mathbf{x}$ that minimize $\lVert\mathbf{A}\mathbf{x} - \mathbf{b}\rVert$, the vector $\mathbf{A}^{+}\mathbf{b}$ has the smallest length, and it is the only one with that length.
+**Theorem 18.8 (Minimum-norm least squares).** Among all vectors $\mathbf{x}$ that minimize $\lVert\mathbf{A}\mathbf{x} - \mathbf{b}\rVert$, the vector $\mathbf{A}^{+}\mathbf{b}$ has the smallest length, and it is the only one with that length.
 
 *Proof.* Let $\mathbf{z} = \mathbf{V}'\mathbf{x}$ and $\mathbf{c} = \mathbf{U}'\mathbf{b}$. Orthogonal matrices preserve length, so
 
@@ -12406,7 +12407,7 @@ The inequality holds because $w_i - 1 \le 0$ and $\sigma_i^2 \ge \sigma_k^2$ for
 
 $\square$
 
-So $\mathbf{A}_k$ is a best rank-$k$ approximation. When $\sigma_k = \sigma_{k+1}$ it need not be unique (Exercise 18.13). The same theorem holds for the largest-stretch (spectral) norm of Chapter 21, $\lVert\mathbf{M}\rVert_2 = \max_{\lVert\mathbf{x}\rVert=1}\lVert\mathbf{M}\mathbf{x}\rVert$, with error $\sigma_{k+1}$. To see why, let $\mathbf{B}$ have rank at most $k$, so $\dim\mathcal{N}(\mathbf{B}) \ge n - k$ by rank-nullity. Let $\mathcal{S} = \operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\}$, of dimension $k + 1$. Since $(n - k) + (k + 1) = n + 1 > n$, the subspaces $\mathcal{N}(\mathbf{B})$ and $\mathcal{S}$ share a unit vector $\mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i$ with $\sum_{i=1}^{k+1} c_i^2 = 1$ and $\mathbf{B}\mathbf{x} = \mathbf{0}$. Then $\lVert(\mathbf{A} - \mathbf{B})\mathbf{x}\rVert^2 = \lVert\mathbf{A}\mathbf{x}\rVert^2 = \sum_{i=1}^{k+1}\sigma_i^2 c_i^2 \ge \sigma_{k+1}^2\sum_{i=1}^{k+1} c_i^2 = \sigma_{k+1}^2$, so $\lVert\mathbf{A} - \mathbf{B}\rVert_2 \ge \sigma_{k+1} = \lVert\mathbf{A} - \mathbf{A}_k\rVert_2$. For the matrix of Example 18.3, $\mathbf{A} - \mathbf{A}_1 = \tfrac{1}{2}\begin{bmatrix} 3 & -3 \\ -1 & 1 \end{bmatrix}$, whose squared entries sum to $\tfrac{1}{4}(9 + 9 + 1 + 1) = 5 = \sigma_2^2$, as the formula says.
+So $\mathbf{A}_k$ is a best rank-$k$ approximation. When $\sigma_k = \sigma_{k+1}$ it need not be unique (Exercise 18.13). The same theorem holds for the largest-stretch (spectral) norm of Chapter 21, $\lVert\mathbf{M}\rVert_2 = \max_{\lVert\mathbf{x}\rVert=1}\lVert\mathbf{M}\mathbf{x}\rVert$, with error $\sigma_{k+1}$. To see why, let $\mathbf{B}$ have rank at most $k$, so $\dim\mathcal{N}(\mathbf{B}) \ge n - k$ by rank-nullity. Let $\mathcal{S} = \operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_{k+1}\}$, of dimension $k + 1$. Since $(n - k) + (k + 1) = n + 1 > n$, the subspaces $\mathcal{N}(\mathbf{B})$ and $\mathcal{S}$ share a unit vector $\mathbf{x} = \sum_{i=1}^{k+1} c_i\mathbf{v}_i$ with $\sum_{i=1}^{k+1} c_i^2 = 1$ and $\mathbf{B}\mathbf{x} = \mathbf{0}$. Then $\lVert(\mathbf{A} - \mathbf{B})\mathbf{x}\rVert^2 = \lVert\mathbf{A}\mathbf{x}\rVert^2 = \sum_{i=1}^{k+1}\sigma_i^2 c_i^2 \ge \sigma_{k+1}^2\sum_{i=1}^{k+1} c_i^2 = \sigma_{k+1}^2$, so $\lVert\mathbf{A} - \mathbf{B}\rVert_2 \ge \sigma_{k+1}$. Meanwhile, for any matrix $\mathbf{M}$ with singular values $\tilde{\sigma}_i$, $\lVert\mathbf{M}\mathbf{x}\rVert^2 = \sum_i \tilde{\sigma}_i^2 (\tilde{\mathbf{v}}_i'\mathbf{x})^2 \le \tilde{\sigma}_1^2 \lVert\mathbf{x}\rVert^2$ (attained at $\tilde{\mathbf{v}}_1$), so $\lVert\mathbf{M}\rVert_2 = \tilde{\sigma}_1$ (Exercise 18.9), and applying this to $\mathbf{A} - \mathbf{A}_k$ gives $\lVert\mathbf{A} - \mathbf{A}_k\rVert_2 = \sigma_{k+1}$. For the matrix of Example 18.3, $\mathbf{A} - \mathbf{A}_1 = \tfrac{1}{2}\begin{bmatrix} 3 & -3 \\ -1 & 1 \end{bmatrix}$, whose squared entries sum to $\tfrac{1}{4}(9 + 9 + 1 + 1) = 5 = \sigma_2^2$, as the formula says.
 
 ### 18.5.1 Compressing an Image
 
@@ -12818,9 +12819,9 @@ $$
 \mathbf{B} = \mathbf{A} - 2\mathbf{I} = \begin{bmatrix} 1 & 0 & -1 \\ 2 & 0 & -2 \\ 1 & 0 & -1 \end{bmatrix}
 $$
 
-Here $\mathbf{B} = \mathbf{u}\mathbf{v}'$ with $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, -1)'$, so its rank is 1, and $\mathbf{B}^2 = \mathbf{u}(\mathbf{v}'\mathbf{u})\mathbf{v}' = \mathbf{O}$ because $\mathbf{v}'\mathbf{u} = 0$. So 2 is the only eigenvalue, with algebraic multiplicity 3. The nullities of $\mathbf{B}^0, \mathbf{B}, \mathbf{B}^2$ are $0, 2, 3$, so by Theorem 19.7(b) the numbers of blocks of size at least 1, 2, 3 are $2, 1, 0$: one block of size 2 and one of size 1, so $\mathbf{J} = \mathbf{J}_2(2) \oplus \mathbf{J}_1(2)$.
+Here $\mathbf{B} = \mathbf{u}\mathbf{v}'$ with $\mathbf{u} = (1, 2, 1)'$ and $\mathbf{v} = (1, 0, -1)'$, so its rank is 1, and $\mathbf{B}^2 = \mathbf{u}(\mathbf{v}'\mathbf{u})\mathbf{v}' = \mathbf{O}$ because $\mathbf{v}'\mathbf{u} = 0$. So 2 is the only eigenvalue, with algebraic multiplicity 3. The nullities of $\mathbf{B}^0 = \mathbf{I}, \mathbf{B}, \mathbf{B}^2$ are $0, 2, 3$, so by Theorem 19.7(b) the numbers of blocks of size at least 1, 2, 3 are $2, 1, 0$: one block of size 2 and one of size 1, written as the block-diagonal *direct sum* $\mathbf{J} = \mathbf{J}_2(2) \oplus \mathbf{J}_1(2) = \operatorname{diag}(\mathbf{J}_2(2), \mathbf{J}_1(2))$.
 
-For the basis, take $\mathbf{w} = \mathbf{e}_1$, which has height 2 with $\mathbf{B}\mathbf{w} = \mathbf{u}$. The eigenspace $\mathcal{N}(\mathbf{B}) = \{\mathbf{x} : x_1 = x_3\}$ has dimension 2, so we add an eigenvector independent of $\mathbf{u}$: $\mathbf{z} = \mathbf{e}_2$. (A multiple of $\mathbf{u}$ would repeat a direction; this is the extension step in the proof of Theorem 19.4.) With $\mathbf{S} = [\mathbf{B}\mathbf{w} \;\; \mathbf{w} \;\; \mathbf{z}]$,
+For the basis, choose a vector in $\mathcal{N}(\mathbf{B}^2) \setminus \mathcal{N}(\mathbf{B})$: here $\mathbf{w} = \mathbf{e}_1$ works because $\mathbf{B}\mathbf{w} = \mathbf{u} \ne \mathbf{0}$ and $\mathbf{B}^2\mathbf{w} = \mathbf{0}$ (so $\mathbf{w}$ has height 2). The eigenspace $\mathcal{N}(\mathbf{B}) = \{\mathbf{x} : x_1 = x_3\}$ has dimension 2, so we add an eigenvector independent of $\mathbf{u}$: $\mathbf{z} = \mathbf{e}_2$. (A multiple of $\mathbf{u}$ would repeat a direction; this is the extension step in the proof of Theorem 19.4.) With $\mathbf{S} = [\mathbf{B}\mathbf{w} \;\; \mathbf{w} \;\; \mathbf{z}]$,
 
 $$
 \mathbf{S} = \begin{bmatrix} 1 & 1 & 0 \\ 2 & 0 & 1 \\ 1 & 0 & 0 \end{bmatrix}, \qquad
@@ -13104,7 +13105,7 @@ plt.close(fig)
 
 **19.9.** For $\mathbf{A}$ of Exercise 19.1, find a formula for $\mathbf{A}^k$ and check it for $k = 2$.
 
-**19.10.** The recursion $x_t = 1.6x_{t-1} - 0.64x_{t-2}$ has $x_0 = 1$, $x_1 = 2$. Write its companion matrix, show it is defective, find $x_t = (a + bt)\rho^t$, and find the $t$ at which $x_t$ is largest.
+**19.10.** The recursion $x_t = 1.6x_{t-1} - 0.64x_{t-2}$ has $x_0 = 1$, $x_1 = 2$. Write its *companion matrix* $\mathbf{C} = \begin{bmatrix} 1.6 & -0.64 \\ 1 & 0 \end{bmatrix}$ mapping $(x_{t-1}, x_{t-2})'$ to $(x_t, x_{t-1})'$, show it is defective, find $x_t = (a + bt)\rho^t$, and find the $t$ at which $x_t$ is largest.
 
 **19.11.** For $\mathbf{A}$ of Exercise 19.1, find $e^{t\mathbf{A}}$, and check that its derivative at $t = 0$ is $\mathbf{A}$.
 
@@ -13185,13 +13186,13 @@ Each weight is a product of one entry of $\mathbf{a} = (1-s,\ s)'$ and one entry
 
 The list of all pairwise products of the entries of $\mathbf{a}$ and $\mathbf{b}$ is what the Kronecker product builds. Section 20.5 shows that $g$ is the dot product of that list with the readings stacked column by column.
 
-The second motivation is the grid thread. In Chapter 3 a rod was cut into points and the heat equation became a tridiagonal system. Now take a square plate held at temperature 0 along its edge and heated by a steady source (a made-up model, arbitrary units). Cut each side into $n + 1$ pieces, $h = 1/(n+1)$, and let $u_{ij}$ be the temperature at the interior point in row $i$ and column $j$. Approximating the second derivatives as in Chapter 3, the equation at each point is
+The second motivation is the grid thread. In Chapter 3 a rod was cut into points and the heat equation became a tridiagonal system. Now take a square plate held at temperature 0 along its edge and heated by a steady source (a made-up model, arbitrary units). Cut each side into $n + 1$ pieces, $h = 1/(n+1)$, and let $u_{ij}$ be the temperature at the interior point in row $i$ and column $j$. Summing the horizontal second difference $(2u_{ij} - u_{i,j-1} - u_{i,j+1})/h^2$ and the vertical second difference $(2u_{ij} - u_{i-1,j} - u_{i+1,j})/h^2$ gives the equation at each point:
 
 $$
 4u_{ij} - u_{i-1,j} - u_{i+1,j} - u_{i,j-1} - u_{i,j+1} = h^2 f_{ij}
 $$
 
-with $u = 0$ on the edge. Listing the $n^2$ unknowns in one vector gives an $n^2 \times n^2$ matrix: for $n = 31$ it has $961^2 \approx 9 \times 10^5$ entries, and for $n = 1000$ it would have $10^{12}$. Chapter 3 called the one-dimensional matrix $\mathbf{K}_n$. Because $\mathbf{K}$ with two subscripts is the commutation matrix of Section 20.5, this chapter writes $\mathbf{T}_n$ for the $n \times n$ tridiagonal matrix with $2$ on the diagonal and $-1$ on the two neighboring diagonals. Section 20.6 solves the plate problem with $\mathbf{T}_n$ alone.
+with $u = 0$ on the edge. Listing the $n^2$ unknowns in one vector gives an $n^2 \times n^2$ matrix: for $n = 31$ it has $961^2 \approx 9 \times 10^5$ entries, and for $n = 1000$ it would have $10^{12}$. As in Chapters 3 and 4, we write $\mathbf{T}_n$ for the $n \times n$ tridiagonal matrix with $2$ on the diagonal and $-1$ on the two neighboring diagonals. Section 20.6 solves the plate problem with $\mathbf{T}_n$ alone.
 
 ---
 
@@ -13345,7 +13346,7 @@ The vector $\operatorname{vec}(\mathbf{A}')$ lists the rows of $\mathbf{A}$, so 
 
 **Definition 20.12 (Commutation matrix).** The *commutation matrix* $\mathbf{K}_{mn}$ is the $mn \times mn$ matrix with $\mathbf{K}_{mn}\operatorname{vec}(\mathbf{A}) = \operatorname{vec}(\mathbf{A}')$ for every $m \times n$ matrix $\mathbf{A}$.
 
-Chapter 3 used $\mathbf{K}$ locally for the heat matrix, which this chapter calls $\mathbf{T}_n$. From here on $\mathbf{K}_{mn}$, always with two subscripts, is the commutation matrix.
+Here $\mathbf{K}_{mn}$, always with two subscripts, is the commutation matrix (distinct from the 1D heat matrix $\mathbf{T}_n$).
 
 **Theorem 20.13 (Properties of the commutation matrix).**
 
@@ -13386,7 +13387,7 @@ print(np.where(K23 == 1)[1] + 1)
 
 The argument `order="F"` makes `reshape` read the matrix column by column, the order of vec. `NumPy` stores matrices row by row, so the plain `M.flatten()` gives $\operatorname{vec}(\mathbf{M}')$, not $\operatorname{vec}(\mathbf{M})$, as the first line shows. This is the most common slip when translating vec formulas into code.
 
-**Statistics link: multivariate regression.** Suppose $q$ responses are measured on the same $n$ subjects and regressed on the same $n \times p$ design matrix $\mathbf{X}$ (Chapter 10), so $\mathbf{Y} \approx \mathbf{X}\mathbf{B}$ with $\mathbf{Y}$ of size $n \times q$ and $\mathbf{B}$ of size $p \times q$. By the vec identity $\operatorname{vec}(\mathbf{X}\mathbf{B}) = (\mathbf{I}_q \otimes \mathbf{X})\operatorname{vec}(\mathbf{B})$, so least squares for the stacked response is ordinary least squares with design $\mathbf{I}_q \otimes \mathbf{X}$. Its normal equations matrix is $\mathbf{I} \otimes \mathbf{X}'\mathbf{X}$, and the solution is $(\mathbf{I} \otimes (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}')\operatorname{vec}(\mathbf{Y}) = \operatorname{vec}((\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{Y})$. The big problem splits into $q$ ordinary regressions, one per column of $\mathbf{Y}$.
+**Statistics link: multivariate regression.** Suppose $q$ responses are measured on the same $n$ subjects and regressed on the same $n \times p$ design matrix $\mathbf{X}$ (Chapter 10), so $\mathbf{Y} \approx \mathbf{X}\mathbf{B}$ with $\mathbf{Y}$ of size $n \times q$ and $\mathbf{B}$ of size $p \times q$. By the vec identity $\operatorname{vec}(\mathbf{X}\mathbf{B}) = (\mathbf{I}_q \otimes \mathbf{X})\operatorname{vec}(\mathbf{B})$, so least squares for the stacked response is ordinary least squares with design $\mathbf{I}_q \otimes \mathbf{X}$. Its normal equations matrix is $\mathbf{I} \otimes \mathbf{X}'\mathbf{X}$, and the solution is $(\mathbf{I} \otimes (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}')\operatorname{vec}(\mathbf{Y}) = \operatorname{vec}((\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{Y})$. With uncorrelated outcomes the big problem splits into $q$ ordinary regressions; when outcomes are correlated across a $q \times q$ covariance $\boldsymbol{\Sigma}$, stacking with $\operatorname{vec}$ and $\boldsymbol{\Sigma} \otimes \mathbf{I}_n$ keeps the full system in one matrix.
 
 **Grid link: refining a grid.** Linear interpolation from three equally spaced points to five is the $5 \times 3$ matrix $\mathbf{P}$ with rows $\mathbf{e}_1'$, $\tfrac12(\mathbf{e}_1 + \mathbf{e}_2)'$, $\mathbf{e}_2'$, $\tfrac12(\mathbf{e}_2 + \mathbf{e}_3)'$, $\mathbf{e}_3'$. Interpolating a $3 \times 3$ grid of values $\mathbf{F}$ down the columns and then along the rows is $\mathbf{P}\mathbf{F}\mathbf{P}'$, which in vec form is $(\mathbf{P} \otimes \mathbf{P})\operatorname{vec}(\mathbf{F})$. Bilinear interpolation of a whole grid is a Kronecker product that never needs to be formed. Section 20.8 checks it.
 
@@ -13697,7 +13698,7 @@ plt.close(fig)
 
 ## What Comes Next
 
-Chapter 21 turns to norms and to the convergence of iterations. The grid problem returns there: when the coefficients vary from point to point the eigenvalue trick of this chapter fails, and Jacobi, Gauss-Seidel, and conjugate gradient iterations take over. The eigenvalues $\lambda_k + \lambda_l$ found here control how fast they converge. Chapter 22 steps back to general vector spaces, where the Kronecker product reappears as the tensor product, and Chapter 23 uses vec and the Kronecker product for matrices of observations.
+Chapter 21 turns to norms and to the convergence of iterations. When a grid problem has coefficients that vary from point to point, the eigenvalue trick of this chapter fails, and Jacobi, Gauss-Seidel, and conjugate gradient iterations take over; Chapter 21 demonstrates those solvers on the 1D heat matrix and explains how eigenvalues control convergence speed. Chapter 22 steps back to abstract vector spaces and inner products on functions, and Chapter 23 brings the regression and covariance threads together through random vectors.
 
 
 ---
@@ -13805,7 +13806,7 @@ $\square$
 
 **Theorem 21.6 (Equivalence of norms).** For any two norms $\lVert\cdot\rVert_a$ and $\lVert\cdot\rVert_b$ on $\mathbb{R}^n$ there are constants $0 < c \le C$ with $c\,\lVert\mathbf{x}\rVert_a \le \lVert\mathbf{x}\rVert_b \le C\,\lVert\mathbf{x}\rVert_a$ for all $\mathbf{x}$.
 
-We state this without proof. (The idea: a norm is a continuous function, a continuous function is bounded above and below by positive numbers on the compact unit sphere of the $\infty$-norm, and homogeneity extends the bounds to all $\mathbf{x}$.) Two consequences matter here. A sequence converges entrywise, which is convergence in the $\infty$-norm, exactly when it converges in any norm, so "$\mathbf{x}_k \to \mathbf{x}$" has one meaning. And a bound in one norm becomes a bound in another at the cost of a constant, which we use in Section 21.4.
+We state this without proof. (The idea: a norm is a continuous function, a continuous function is bounded above and below by positive numbers on the closed and bounded (that is, *compact*) unit sphere of the $\infty$-norm, and homogeneity extends the bounds to all $\mathbf{x}$.) Two consequences matter here. A sequence converges entrywise, which is convergence in the $\infty$-norm, exactly when it converges in any norm, so "$\mathbf{x}_k \to \mathbf{x}$" has one meaning. And a bound in one norm becomes a bound in another at the cost of a constant, which we use in Section 21.4.
 
 **The statistics link.** The mean $\bar{y}$ minimizes $\lVert\mathbf{y} - c\mathbf{1}\rVert_2$ (Chapter 1), the median minimizes $\lVert\mathbf{y} - c\mathbf{1}\rVert_1$, and the midrange minimizes $\lVert\mathbf{y} - c\mathbf{1}\rVert_\infty$ (Exercise 21.17). The 1-norm gives fits that resist outliers, and the $\infty$-norm controls the worst error.
 
@@ -14050,7 +14051,7 @@ So a stationary distribution is an eigenvector for the eigenvalue $\rho(\mathbf{
 
 **Theorem 21.22 (Positive case).** Let $\mathbf{M}$ be an $n \times n$ column-stochastic matrix with every entry at least $\delta > 0$. Then there is a unique stationary distribution $\boldsymbol{\pi}$, and for every vector $\mathbf{x}_0$ with nonnegative entries summing to 1, $\lVert\mathbf{M}^k\mathbf{x}_0 - \boldsymbol{\pi}\rVert_1 \le 2c^k$ with $c = 1 - n\delta < 1$.
 
-*Proof.* Since each column has $n$ entries at least $\delta$ and sums to 1, $n\delta \le 1$, so $0 \le c < 1$. *Step 1: a contraction.* Let $\mathbf{z}$ be a real vector with $\mathbf{1}'\mathbf{z} = 0$. Split $\mathbf{z} = \mathbf{z}^+ - \mathbf{z}^-$ into the positive and negative parts, both nonnegative. Their sums are equal, and each equals $s = \tfrac12\lVert\mathbf{z}\rVert_1$. Every entry of $\mathbf{M}\mathbf{z}^+$ is at least $\delta s$ (each entry combines the entries of $\mathbf{z}^+$ with weights at least $\delta$). So $\mathbf{u} = \mathbf{M}\mathbf{z}^+ - \delta s\mathbf{1}$ and $\mathbf{w} = \mathbf{M}\mathbf{z}^- - \delta s\mathbf{1}$ are nonnegative, each with entries summing to $s - n\delta s = cs$. Then $\mathbf{M}\mathbf{z} = \mathbf{u} - \mathbf{w}$, so $\lVert\mathbf{M}\mathbf{z}\rVert_1 \le \lVert\mathbf{u}\rVert_1 + \lVert\mathbf{w}\rVert_1 = 2cs = c\lVert\mathbf{z}\rVert_1$. *Step 2: convergence.* Apply Step 1 to $\mathbf{M}\mathbf{x}_0 - \mathbf{x}_0$ (sum zero) repeatedly: $\lVert\mathbf{x}_{k+1} - \mathbf{x}_k\rVert_1 \le c^k\lVert\mathbf{x}_1 - \mathbf{x}_0\rVert_1 \le 2c^k$, so by the triangle inequality the sequence $\mathbf{x}_k = \mathbf{M}^k\mathbf{x}_0$ is a Cauchy sequence with a limit $\boldsymbol{\pi}$. The limit has nonnegative entries summing to 1, and $\mathbf{M}\boldsymbol{\pi} = \lim\mathbf{x}_{k+1} = \boldsymbol{\pi}$. *Step 3: uniqueness and rate.* If $\mathbf{y}_0$ is any distribution, $\mathbf{M}^k\mathbf{y}_0 - \boldsymbol{\pi} = \mathbf{M}^k(\mathbf{y}_0 - \boldsymbol{\pi})$ with $\mathbf{1}'(\mathbf{y}_0 - \boldsymbol{\pi}) = 0$, so its 1-norm is at most $c^k\lVert\mathbf{y}_0 - \boldsymbol{\pi}\rVert_1 \le 2c^k$. A second stationary distribution would be constant under $\mathbf{M}^k$ and hence equal to $\boldsymbol{\pi}$.
+*Proof.* Since each column has $n$ entries at least $\delta$ and sums to 1, $n\delta \le 1$, so $0 \le c < 1$. *Step 1: a contraction.* Let $\mathbf{z}$ be a real vector with $\mathbf{1}'\mathbf{z} = 0$. Split $\mathbf{z} = \mathbf{z}^+ - \mathbf{z}^-$ into the positive and negative parts, both nonnegative. Their sums are equal, and each equals $s = \tfrac12\lVert\mathbf{z}\rVert_1$. Every entry of $\mathbf{M}\mathbf{z}^+$ is at least $\delta s$ (each entry combines the entries of $\mathbf{z}^+$ with weights at least $\delta$). So $\mathbf{u} = \mathbf{M}\mathbf{z}^+ - \delta s\mathbf{1}$ and $\mathbf{w} = \mathbf{M}\mathbf{z}^- - \delta s\mathbf{1}$ are nonnegative, each with entries summing to $s - n\delta s = cs$. Then $\mathbf{M}\mathbf{z} = \mathbf{u} - \mathbf{w}$, so $\lVert\mathbf{M}\mathbf{z}\rVert_1 \le \lVert\mathbf{u}\rVert_1 + \lVert\mathbf{w}\rVert_1 = 2cs = c\lVert\mathbf{z}\rVert_1$. *Step 2: convergence.* Apply Step 1 to $\mathbf{M}\mathbf{x}_0 - \mathbf{x}_0$ (sum zero) repeatedly: $\lVert\mathbf{x}_{k+1} - \mathbf{x}_k\rVert_1 \le c^k\lVert\mathbf{x}_1 - \mathbf{x}_0\rVert_1 \le 2c^k$, so by the triangle inequality the terms of $\mathbf{x}_k = \mathbf{M}^k\mathbf{x}_0$ get arbitrarily close to each other (a *Cauchy sequence*, which in $\mathbb{R}^n$ always converges to a limit $\boldsymbol{\pi}$). The limit has nonnegative entries summing to 1, and $\mathbf{M}\boldsymbol{\pi} = \lim\mathbf{x}_{k+1} = \boldsymbol{\pi}$. *Step 3: uniqueness and rate.* If $\mathbf{y}_0$ is any distribution, $\mathbf{M}^k\mathbf{y}_0 - \boldsymbol{\pi} = \mathbf{M}^k(\mathbf{y}_0 - \boldsymbol{\pi})$ with $\mathbf{1}'(\mathbf{y}_0 - \boldsymbol{\pi}) = 0$, so its 1-norm is at most $c^k\lVert\mathbf{y}_0 - \boldsymbol{\pi}\rVert_1 \le 2c^k$. A second stationary distribution would be constant under $\mathbf{M}^k$ and hence equal to $\boldsymbol{\pi}$.
 
 $\square$
 
@@ -14096,7 +14097,7 @@ The undamped iteration passes through $(0.375, 0.125, 0.5, 0)'$ at step 1 and re
 
 ## 21.8 Iterative Methods for Linear Systems: Jacobi, Gauss-Seidel, SOR, and Conjugate Gradients
 
-The heat system of Chapters 3 and 4 is $\mathbf{T}\mathbf{u} = h^2\mathbf{f}$, where $\mathbf{T}$ is $n \times n$ tridiagonal with $2$ on the diagonal and $-1$ beside it (written $\mathbf{K}_n$ in Chapter 3), $h = 1/(n+1)$, and the source is the constant $f = 16$. We write $\mathbf{A}\mathbf{x} = \mathbf{b}$ for a general system. Each step below touches only the nonzero entries of $\mathbf{A}$.
+The heat system of Chapters 3 and 4 is $\mathbf{T}\mathbf{u} = h^2\mathbf{f}$, where $\mathbf{T}$ is $n \times n$ tridiagonal with $2$ on the diagonal and $-1$ beside it ($\mathbf{T}_n$ in Chapters 3 and 20), $h = 1/(n+1)$, and the source is the constant $f = 16$. We write $\mathbf{A}\mathbf{x} = \mathbf{b}$ for a general system. Each step below touches only the nonzero entries of $\mathbf{A}$.
 
 ### 21.8.1 Splittings
 
@@ -14104,7 +14105,7 @@ Split $\mathbf{A} = \mathbf{D} + \mathbf{L} + \mathbf{U}$, where $\mathbf{D}$ ho
 
 - **Jacobi:** $\mathbf{D}\mathbf{x}_{k+1} = \mathbf{b} - (\mathbf{L} + \mathbf{U})\mathbf{x}_k$. Each new entry uses only old entries, so all can be computed at once.
 - **Gauss-Seidel:** $(\mathbf{D} + \mathbf{L})\mathbf{x}_{k+1} = \mathbf{b} - \mathbf{U}\mathbf{x}_k$. Sweeping $i = 1, \dots, n$, entry $i$ uses the entries $1, \dots, i-1$ already updated in this sweep.
-- **SOR** (successive over-relaxation) with a parameter $\omega$: $(\mathbf{D} + \omega\mathbf{L})\mathbf{x}_{k+1} = \omega\mathbf{b} + \bigl((1-\omega)\mathbf{D} - \omega\mathbf{U}\bigr)\mathbf{x}_k$. Each entry is a weighted mix of its old value and the Gauss-Seidel value, and $\omega = 1$ is Gauss-Seidel.
+- **SOR** (successive over-relaxation) with a parameter $\omega$: $(\mathbf{D} + \omega\mathbf{L})\mathbf{x}_{k+1} = \omega\mathbf{b} + \bigl((1-\omega)\mathbf{D} - \omega\mathbf{U}\bigr)\mathbf{x}_k$. Entry $i$ takes $(1-\omega)$ times its old value plus $\omega$ times the Gauss-Seidel update: $\omega = 1$ is Gauss-Seidel, and $\omega > 1$ extrapolates past it to speed up slow, monotonic sweeps.
 
 Each has the form $\mathbf{x}_{k+1} = \mathbf{G}\mathbf{x}_k + \mathbf{c}$ with $\mathbf{G}_{\text{J}} = -\mathbf{D}^{-1}(\mathbf{L} + \mathbf{U})$, $\mathbf{G}_{\text{GS}} = -(\mathbf{D} + \mathbf{L})^{-1}\mathbf{U}$, and $\mathbf{G}_\omega = (\mathbf{D} + \omega\mathbf{L})^{-1}\bigl((1-\omega)\mathbf{D} - \omega\mathbf{U}\bigr)$, and the exact solution is a fixed point. By Section 21.1 and Theorem 21.14, *the method converges from every start if and only if $\rho(\mathbf{G}) < 1$*, and the error shrinks like $\rho(\mathbf{G})^k$ in the long run. The number of steps for a drop of the error by a factor $10^{-8}$ is about $\ln(10^{-8})/\ln\rho(\mathbf{G})$.
 
@@ -14134,7 +14135,7 @@ For $\mathbf{T}$ the eigenvalues are known in closed form: $\lambda_j = 2 - 2\co
 
 ### 21.8.2 Conjugate Gradients
 
-When $\mathbf{A}$ is symmetric positive definite, solving $\mathbf{A}\mathbf{x} = \mathbf{b}$ is minimizing the bowl $f(\mathbf{x}) = \tfrac12\mathbf{x}'\mathbf{A}\mathbf{x} - \mathbf{b}'\mathbf{x}$ (Chapter 17), whose gradient is $-\mathbf{r}$ with $\mathbf{r} = \mathbf{b} - \mathbf{A}\mathbf{x}$ the residual. Along a direction $\mathbf{p}$, $f(\mathbf{x} + a\mathbf{p})$ is a parabola in $a$ with derivative $a\,\mathbf{p}'\mathbf{A}\mathbf{p} - \mathbf{p}'\mathbf{r}$, so the best step is $a = \mathbf{p}'\mathbf{r}/\mathbf{p}'\mathbf{A}\mathbf{p}$. Steepest descent takes $\mathbf{p} = \mathbf{r}$ and zigzags across a long thin bowl. Conjugate gradients chooses directions that are $\mathbf{A}$-orthogonal, $\mathbf{p}_i'\mathbf{A}\mathbf{p}_j = 0$ for $i \ne j$, so a new step does not spoil the earlier ones. Starting from $\mathbf{x}_0 = \mathbf{0}$, $\mathbf{r}_0 = \mathbf{p}_0 = \mathbf{b}$, it repeats
+When $\mathbf{A}$ is symmetric positive definite, solving $\mathbf{A}\mathbf{x} = \mathbf{b}$ is minimizing the bowl $f(\mathbf{x}) = \tfrac12\mathbf{x}'\mathbf{A}\mathbf{x} - \mathbf{b}'\mathbf{x}$ (Chapter 17), whose gradient is $-\mathbf{r}$ with $\mathbf{r} = \mathbf{b} - \mathbf{A}\mathbf{x}$ the residual. Along a direction $\mathbf{p}$, $f(\mathbf{x} + a\mathbf{p})$ is a parabola in $a$ with derivative $a\,\mathbf{p}'\mathbf{A}\mathbf{p} - \mathbf{p}'\mathbf{r}$, so the best step is $a = \mathbf{p}'\mathbf{r}/\mathbf{p}'\mathbf{A}\mathbf{p}$. Steepest descent takes $\mathbf{p} = \mathbf{r}$ and zigzags across a long thin bowl. Conjugate gradients chooses directions that are $\mathbf{A}$-orthogonal, $\mathbf{p}_i'\mathbf{A}\mathbf{p}_j = 0$ for $i \ne j$ (under the change of variables $\tilde{\mathbf{x}} = \mathbf{A}^{1/2}\mathbf{x}$ that turns the elliptical bowl into a sphere, these are ordinary orthogonal axes, so minimizing along each new direction leaves earlier directions minimized). Starting from $\mathbf{x}_0 = \mathbf{0}$, $\mathbf{r}_0 = \mathbf{p}_0 = \mathbf{b}$, it repeats
 
 $$
 a_k = \frac{\mathbf{r}_k'\mathbf{r}_k}{\mathbf{p}_k'\mathbf{A}\mathbf{p}_k}, \quad
@@ -14486,7 +14487,7 @@ A vector space with an inner product is an *inner product space*. The *norm* is 
 - On $\mathbb{R}^{m \times n}$, $\langle\mathbf{A}, \mathbf{B}\rangle = \operatorname{tr}(\mathbf{A}'\mathbf{B})$, the sum of the products of corresponding entries.
 - Not an inner product: $\langle f, g\rangle = f(0)g(0)$ on $C[-1,1]$. It is symmetric and linear, but $\langle f, f\rangle = 0$ for every function that vanishes at 0.
 
-A basis ties every inner product on a finite-dimensional space to a matrix. If $\mathcal{B} = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ is a basis, the *Gram matrix* $\mathbf{G}_{\mathcal{B}}$ has entries $\langle\mathbf{b}_i, \mathbf{b}_j\rangle$ (a symbol local to this chapter). Expanding both vectors in the basis and using linearity gives $\langle\mathbf{u}, \mathbf{v}\rangle = [\mathbf{u}]_{\mathcal{B}}'\,\mathbf{G}_{\mathcal{B}}\,[\mathbf{v}]_{\mathcal{B}}$. The matrix is symmetric, and it is positive definite because $\mathbf{c}'\mathbf{G}_{\mathcal{B}}\mathbf{c} = \lVert\sum_j c_j\mathbf{b}_j\rVert^2 > 0$ for $\mathbf{c} \ne \mathbf{0}$. For the monomials $1, t, \dots, t^n$ on $[-1,1]$ the entries are $\int_{-1}^{1} t^{i+j}\,dt$, which is $2/(i + j + 1)$ when $i + j$ is even and $0$ when it is odd.
+A basis ties every inner product on a finite-dimensional space to a matrix. If $\mathcal{B} = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ is a basis, the *Gram matrix* $\mathbf{G}_{\mathcal{B}}$ has entries $\langle\mathbf{b}_i, \mathbf{b}_j\rangle$ (a symbol local to this chapter). Expanding both vectors in the basis and using linearity gives $\langle\mathbf{u}, \mathbf{v}\rangle = [\mathbf{u}]_{\mathcal{B}}'\,\mathbf{G}_{\mathcal{B}}\,[\mathbf{v}]_{\mathcal{B}}$. The matrix is symmetric, and it is positive definite because $\mathbf{c}'\mathbf{G}_{\mathcal{B}}\mathbf{c} = \lVert\sum_j c_j\mathbf{b}_j\rVert^2 > 0$ for $\mathbf{c} \ne \mathbf{0}$. For the monomials $1, t, \dots, t^n$ (indexed $i, j = 0, 1, \dots, n$) on $[-1,1]$ the entries are $\int_{-1}^{1} t^{i+j}\,dt$, which is $2/(i + j + 1)$ when $i + j$ is even and $0$ when it is odd.
 
 **Theorem 22.8 (Cauchy-Schwarz inequality).** In any inner product space, $\lvert\langle\mathbf{u}, \mathbf{v}\rangle\rvert \le \lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert$, with equality exactly when one vector is a multiple of the other.
 
@@ -14737,11 +14738,11 @@ $\square$
 
 For orthonormal vectors the denominators are 1 and Parseval reads $\lVert\mathbf{v}\rVert^2 = \sum_j\langle\mathbf{v}, \mathbf{q}_j\rangle^2$: the squared length is the sum of squared coordinates, as in $\mathbb{R}^n$. For $f(t) = \lvert t\rvert$ on $[-1,1]$, Example 22.12 is Bessel for $q_0, q_1, q_2$: the sum is $\tfrac{21}{32}$ and the gap, $\tfrac{1}{96}$, is the squared distance to $\mathcal{P}_2$. Each added $q_k$ moves the sum closer to $\lVert f\rVert^2 = \tfrac{2}{3}$.
 
-Nothing here required finite dimension, only finitely many vectors $\mathbf{u}_j$. With infinitely many orthogonal vectors, three things change. We state them without proof and without the measure theory that a full account needs.
+Nothing here required finite dimension, only finitely many vectors $\mathbf{u}_j$. In statistics, infinite-dimensional Hilbert spaces arise whenever we work with all finite-variance random variables (where $\operatorname{E}[UV]$ acts like an inner product and conditional expectation is orthogonal projection) or with smooth curves in functional data analysis. With infinitely many orthogonal vectors, three things change; we state them without proof and without the measure theory that a full account needs.
 
-- **Completeness.** A *Hilbert space* is an inner product space in which every sequence whose terms get arbitrarily close to each other converges to a vector of the space. Every finite-dimensional inner product space is a Hilbert space. $C[-1,1]$ with the integral inner product is not: continuous functions can converge, in the norm $\lVert f - g\rVert$, to a function with a jump. Its completion is the space $L^2[-1,1]$ of square-integrable functions, defined with the Lebesgue integral, which is a Hilbert space. Another standard example is the space $\ell^2$ of sequences with $\sum_i x_i^2 < \infty$.
-- **Bases and expansions.** In an infinite-dimensional Hilbert space, an orthogonal list is a *basis* when Parseval's identity holds for every vector, and the expansion $\mathbf{v} = \sum_{j=1}^{\infty}(\cdots)\mathbf{u}_j$ is a limit in the norm, not a finite sum. Bessel's inequality can be strict. In $\ell^2$ the vectors $\mathbf{e}_2, \mathbf{e}_3, \dots$ are orthonormal, but for $\mathbf{x} = \mathbf{e}_1$ every inner product is 0 while $\lVert\mathbf{x}\rVert = 1$. For the polynomials, the Legendre polynomials $q_0, q_1, q_2, \dots$ of Example 22.11 are an orthogonal basis of $L^2[-1,1]$. The reason is that polynomials can approximate any continuous function uniformly on a closed interval (the Weierstrass theorem), and continuous functions are dense in $L^2$. So for $f = \lvert t\rvert$ the partial sums in Parseval's identity increase to $\tfrac{2}{3}$, and the error of the best polynomial fit goes to zero as the degree grows (Figure 22.2).
-- **Projection and adjoints need care.** The projection theorem holds for a *closed* subspace, one that contains the limits of its convergent sequences. Finite-dimensional subspaces are always closed. For other subspaces, $\mathcal{S}^{\perp\perp}$ is the closure of $\mathcal{S}$. A linear transformation need not have an adjoint: the adjoint exists for *bounded* transformations, and the derivative is not bounded, since $\partial t^k = kt^{k-1}$ has a norm that grows with $k$ relative to $\lVert t^k\rVert$. Rank-nullity has no meaning when dimensions are infinite. The spectral theorem of Chapter 16 and the singular value decomposition of Chapter 18 have infinite-dimensional versions for compact transformations, stated here without proof.
+- **Completeness.** A *Hilbert space* is an inner product space in which every sequence whose terms get arbitrarily close to each other converges to a vector of the space. Every finite-dimensional inner product space is a Hilbert space. $C[-1,1]$ with the integral inner product is not: continuous functions can converge, in the norm $\lVert f - g\rVert$, to a function with a jump (such as a step function). Completing the space by adding those limits gives $L^2[-1,1]$, the Hilbert space of square-integrable functions (defined with the Lebesgue integral, which handles jumps and limits cleanly). Another standard example is the space $\ell^2$ of sequences with $\sum_i x_i^2 < \infty$.
+- **Bases and expansions.** In an infinite-dimensional Hilbert space, an orthogonal list is a *basis* when Parseval's identity holds for every vector, and the expansion $\mathbf{v} = \sum_{j=1}^{\infty}(\cdots)\mathbf{u}_j$ is a limit in the norm, not a finite sum. Bessel's inequality can be strict. In $\ell^2$ the vectors $\mathbf{e}_2, \mathbf{e}_3, \dots$ are orthonormal, but for $\mathbf{x} = \mathbf{e}_1$ every inner product is 0 while $\lVert\mathbf{x}\rVert = 1$. For the polynomials, the Legendre polynomials $q_0, q_1, q_2, \dots$ of Example 22.11 are an orthogonal basis of $L^2[-1,1]$. The reason is that polynomials can approximate any continuous function uniformly on a closed interval (the Weierstrass theorem), and continuous functions are *dense* in $L^2$ (every $L^2$ function can be approximated arbitrarily closely in $\lVert\cdot\rVert$ by a continuous one). So for $f = \lvert t\rvert$ the partial sums in Parseval's identity increase to $\tfrac{2}{3}$, and the error of the best polynomial fit goes to zero as the degree grows (Figure 22.2).
+- **Projection and adjoints need care.** The projection theorem holds for a *closed* subspace, one that contains the limits of its convergent sequences. Finite-dimensional subspaces are always closed. For other subspaces, $\mathcal{S}^{\perp\perp}$ is the closure of $\mathcal{S}$ (the subspace together with all limits of its sequences). A linear transformation need not have an adjoint: the adjoint exists for *bounded* transformations (those with $\lVert Tv\rVert \le C\lVert v\rVert$ for some constant $C$, i.e., finite operator norm as in Chapter 21), and the derivative is not bounded, since $\partial t^k = kt^{k-1}$ has a norm that grows with $k$ relative to $\lVert t^k\rVert$. Rank-nullity has no meaning when dimensions are infinite. The spectral theorem of Chapter 16 and the singular value decomposition of Chapter 18 have infinite-dimensional versions for *compact* transformations (operators approximated by finite-rank ones, which is a different notion from compact sets in $\mathbb{R}^n$), stated here without proof.
 
 ![Figure 22.2. Left: $f(t) = \lvert t\rvert$ (black) and its orthogonal projections onto $\mathcal{P}_2$ (blue, the curve $\tfrac{3}{16} + \tfrac{15}{16}t^2$ of Example 22.12) and $\mathcal{P}_6$ (orange). Right: the partial sums $\sum_{k \le n}\langle f, q_k\rangle^2/\langle q_k, q_k\rangle$ against the degree $n$, rising toward $\lVert f\rVert^2 = \tfrac{2}{3}$ (dashed), as Bessel and Parseval say. The sum is flat from an even degree to the next odd one because $\lvert t\rvert$ is even and so is orthogonal to the odd $q_k$.](figures/ch22/fig_22_2_projection.png)
 
@@ -14958,7 +14959,7 @@ plt.close(fig)
 
 ## What Comes Next
 
-Chapter 23 returns to data. It brings the regression thread and the covariance and principal components thread together through random vectors, using only means and covariances. The projection of this chapter, now with the inner product $\sum_i p(t_i)q(t_i)$, is the least squares estimator, and the argument that it is best among linear unbiased estimators is a projection argument.
+Chapter 23 returns to data. It brings the regression thread and the covariance and principal components thread together through random vectors, using only means and covariances. The Gauss-Markov argument that ordinary least squares is best among linear unbiased estimators is a projection argument in the same geometric spirit as this chapter.
 
 
 ---
@@ -15139,11 +15140,11 @@ The output matches: $\boldsymbol{\mu} = (5, 3)'$, $\boldsymbol{\Sigma}$ as above
 
 ## 23.4 The Least Squares Estimator
 
-We now put the regression thread into the random setting. The design matrix $\mathbf{X}$ is an $n \times p$ constant matrix with independent columns. The response is a random vector, and the model says it is a signal plus noise.
+We now put the regression thread into the random setting. We treat the design matrix $\mathbf{X}$ as an $n \times p$ constant matrix with independent columns (in practice we condition on the observed predictors and study how estimates vary across repeated draws of the noise). The response is a random vector, and the model says it is a signal plus noise.
 
 **Definition 23.9 (Linear model with uncorrelated noise of equal variance).** The random vector $\mathbf{Y}$ follows the model $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$, where $\boldsymbol{\beta}$ is a constant vector (the truth, unknown in practice) and the noise vector $\boldsymbol{\varepsilon}$ satisfies $\operatorname{E}[\boldsymbol{\varepsilon}] = \mathbf{0}$ and $\operatorname{Var}(\boldsymbol{\varepsilon}) = \tau^2\mathbf{I}$.
 
-The symbols $\boldsymbol{\varepsilon}$ and $\tau^2$ are used in this chapter only. The number $\tau^2$ is the *noise variance*: every response has noise of variance $\tau^2$, and different responses have uncorrelated noise. (The spatial companion book of this series uses the same $\tau^2$.) By Theorem 23.5 the response has $\operatorname{E}[\mathbf{Y}] = \mathbf{X}\boldsymbol{\beta}$ and $\operatorname{Var}(\mathbf{Y}) = \tau^2\mathbf{I}$. These two facts are all we use. The estimator is the formula of Chapter 10 applied to the random $\mathbf{Y}$, so it is random too: $\hat{\boldsymbol{\beta}} = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{Y}$, and the fitted values and residuals are $\hat{\mathbf{Y}} = \mathbf{P}\mathbf{Y}$ and $\mathbf{e} = (\mathbf{I} - \mathbf{P})\mathbf{Y}$, where $\mathbf{P} = \mathbf{P}_{\mathbf{X}}$. Applied to the observed $\mathbf{y}$ the same formulas give the numbers of Chapter 10. (These three keep their hats and lowercase letters from Chapter 10 even when random.)
+The symbols $\boldsymbol{\varepsilon}$ and $\tau^2$ are used in this chapter only. Substantively, $\operatorname{E}[\boldsymbol{\varepsilon}] = \mathbf{0}$ says there is no systematic bias at any predictor value, and $\operatorname{Var}(\boldsymbol{\varepsilon}) = \tau^2\mathbf{I}$ says every subject has the same noise variance $\tau^2$ (*homoscedasticity*) and different subjects have uncorrelated errors. (The spatial companion book of this series uses the same $\tau^2$.) By Theorem 23.5 the response has $\operatorname{E}[\mathbf{Y}] = \mathbf{X}\boldsymbol{\beta}$ and $\operatorname{Var}(\mathbf{Y}) = \tau^2\mathbf{I}$. These two facts are all we use. The estimator is the formula of Chapter 10 applied to the random $\mathbf{Y}$, so it is random too: $\hat{\boldsymbol{\beta}} = (\mathbf{X}'\mathbf{X})^{-1}\mathbf{X}'\mathbf{Y}$, and the fitted values and residuals are $\hat{\mathbf{Y}} = \mathbf{P}\mathbf{Y}$ and $\mathbf{e} = (\mathbf{I} - \mathbf{P})\mathbf{Y}$, where $\mathbf{P} = \mathbf{P}_{\mathbf{X}}$. Applied to the observed $\mathbf{y}$ the same formulas give the numbers of Chapter 10. (These three keep their hats and lowercase letters from Chapter 10 even when random.)
 
 **Theorem 23.10 (Mean and covariance of the least squares output).** Under Definition 23.9:
 
@@ -15293,7 +15294,7 @@ Using $\boldsymbol{\Sigma}^{-1/2}$ in place of $\mathbf{L}^{-1}$ gives the same 
 
 ## 23.6 Putting the Threads Together: Regression, Then Principal Components
 
-The regression thread asked how scores depend on hours studied. The covariance thread asked what drives the four subject scores together. Here both questions meet in one simulated data set (simulated, with known truth). A class of $n = 200$ students has hours studied and four subject scores. Each score has a baseline of 70, rises by 3 points per hour above 5, and includes two hidden abilities as in Chapter 0: a quantitative ability behind math and physics (loadings 9 and 8) and a verbal ability behind reading and writing (loadings 6 and 5), plus noise of standard deviations $4, 5, 4, 5$. Studying lifts all four scores alike. So the true covariance matrix of the four scores at a fixed number of hours is $\boldsymbol{\Sigma}_{\text{true}} = \mathbf{F}\mathbf{F}' + \operatorname{diag}(16, 25, 16, 25)$, where $\mathbf{F}$ is the $4 \times 2$ loading matrix, and its principal axes are the ability blocks.
+The regression thread asked how scores depend on hours studied. The covariance thread asked what drives the four subject scores together. Here both questions meet in one simulated data set (simulated, with known truth). A class of $n = 200$ students has hours studied and four subject scores. Each score has a baseline of 70, rises by 3 points per hour above 5, and includes two hidden abilities $\mathbf{Z}$ (uncorrelated, unit variance, $\operatorname{Var}(\mathbf{Z}) = \mathbf{I}_2$) as in Chapter 0: a quantitative ability behind math and physics with weights (*loadings*) 9 and 8, and a verbal ability behind reading and writing with loadings 6 and 5, plus independent subject-specific noise $\boldsymbol{\eta}$ of standard deviations $4, 5, 4, 5$ ($\operatorname{Var}(\boldsymbol{\eta}) = \operatorname{diag}(16, 25, 16, 25)$). Thus the scores after removing hours have the form $\mathbf{F}\mathbf{Z} + \boldsymbol{\eta}$ where $\mathbf{F}$ is the $4 \times 2$ loading matrix, so by Theorem 23.5 their true covariance matrix at a fixed number of hours is $\boldsymbol{\Sigma}_{\text{true}} = \mathbf{F}\mathbf{I}_2\mathbf{F}' + \operatorname{diag}(16, 25, 16, 25) = \mathbf{F}\mathbf{F}' + \operatorname{diag}(16, 25, 16, 25)$, and its principal axes are the ability blocks.
 
 Principal components of the raw scores cannot see this cleanly. The hours effect adds a large variance along the direction $(1, 1, 1, 1)'$ and mixes the blocks. The remedy is to regress first. Fit each subject on $[\mathbf{1}\ \ \mathbf{x}]$ with the same design and stack the four residual vectors as the columns of an $n \times 4$ matrix $\mathbf{X}_e$ (a name used in this chapter only). Its columns have mean 0 because $\mathbf{1} \in \mathcal{C}(\mathbf{X})$, and by Theorem 23.12 applied to each column, and its cross-product version in Exercise 23.16, $\hat{\boldsymbol{\Sigma}}_e = \mathbf{X}_e'\mathbf{X}_e/(n - p)$ is unbiased for $\boldsymbol{\Sigma}_{\text{true}}$ (here $p = 2$). The SVD $\mathbf{X}_e = \mathbf{U}\mathbf{D}\mathbf{V}'$ of Chapter 18 gives its eigenvalues as $\sigma_i^2/(n - p)$ and its principal axes as the columns of $\mathbf{V}$.
 
@@ -15574,10 +15575,10 @@ The book uses two add-on packages: `numpy` for arrays and matrices, and `matplot
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install numpy matplotlib
+pip install numpy matplotlib scipy sympy
 ```
 
-On Windows the second line is `venv\Scripts\activate`. After activation the word `python` refers to the Python inside the folder `venv`, and `pip install` puts packages there.
+On Windows the second line is `venv\Scripts\activate`. After activation the word `python` refers to the Python inside the folder `venv`, and `pip install` puts packages there (if you only plan to run the core `numpy`/`matplotlib` chapters, `scipy` and `sympy` can be omitted).
 
 ### A.1.2 Scripts and notebooks
 
@@ -15615,7 +15616,9 @@ print(f"The mean of {len(scores)} scores is {mean(scores):.1f}")
 print(scores[0], scores[-1])   # first entry and last entry
 ```
 
-Four facts about the language are enough to start. First, `range(1, 5)` produces 1, 2, 3, 4: it starts at the first number and stops before the second. Second, the lines inside a loop or a function are indented by four spaces, and the indentation is part of the syntax. Third, `def` defines a function, and `return` hands back its result. Fourth, counting starts at 0, which the next section develops.
+Four facts about the language are enough to start. First, `range(1, 5)` produces 1, 2, 3, 4: it starts at the first number and stops before the second. Second, the lines inside a loop, conditional (`if` / `elif` / `else` with `==`, `!=`, `<`), or function are indented by four spaces, and the indentation is part of the syntax. Third, `def` defines a function, and `return` hands back its result; when a function returns several values (a tuple, like `Q, R = np.linalg.qr(A)`), comma-separated names unpack them, and `*_` discards trailing entries. Fourth, counting starts at 0, which the next section develops.
+
+Three compact idioms also appear throughout the chapters: list comprehensions (`[k ** 2 for k in range(1, 5)]` builds `[1, 4, 9, 16]` in one line), `.append(x)` to grow a list, augmented assignment (`x += 1` or `row /= pivot`, though `/=` fails on integer arrays unless created with `dtype=float`), and `dict(...)` for key-value options in plotting. Chapters also use `axis=0` (down rows, one result per column) and `axis=1` (across columns, one result per row), plus boolean masks such as `R[np.abs(R) < 1e-12] = 0.0` and fancy row indexing such as `R[[i, p]] = R[[p, i]]` to swap rows.
 
 The line `import numpy as np` loads the `numpy` package and gives it the short name `np`. The call to `np.set_printoptions` asks `numpy` to print at most three decimals and to show tiny numbers such as `1e-17` as 0, so that small matrices print readably. Both lines open the first code block of every chapter.
 
@@ -15716,9 +15719,9 @@ The next table translates the notation of the book into code. Here `A` and `B` a
 | $\mathbf{A} \odot \mathbf{B}$ | `A * B` | Entrywise product |
 | $\mathbf{Q}\mathbf{R}$ | `Q, R = np.linalg.qr(A)` | |
 | $\mathbf{L}\mathbf{L}'$ | `L = np.linalg.cholesky(S)` | Returns the lower triangular $\mathbf{L}$ |
-| $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}'$ | `lam, Q = np.linalg.eigh(S)` | Symmetric $\mathbf{S}$; eigenvalues in increasing order |
-| $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ | `lam, V = np.linalg.eig(A)` | General square $\mathbf{A}$; values may be complex |
-| $\mathbf{U}\mathbf{D}\mathbf{V}'$ | `U, d, Vt = np.linalg.svd(A)` | `d` is a 1-D array of singular values; `Vt` is $\mathbf{V}'$ |
+| $\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}'$ | `lam, Q = np.linalg.eigh(S)` | Symmetric $\mathbf{S}$; eigenvalues in increasing order; eigenvectors are columns `Q[:, j]` |
+| $\mathbf{A} = \mathbf{V}\boldsymbol{\Lambda}\mathbf{V}^{-1}$ | `lam, V = np.linalg.eig(A)` | General square $\mathbf{A}$; values may be complex; eigenvectors are columns `V[:, j]` |
+| $\mathbf{U}\mathbf{D}\mathbf{V}'$ | `U, d, Vt = np.linalg.svd(A, full_matrices=False)` | `d` is a 1-D array of singular values; `Vt` is $\mathbf{V}'$; `full_matrices=False` keeps shapes compatible for `U @ np.diag(d) @ Vt` |
 | $\hat{\boldsymbol{\beta}}$ | `np.linalg.lstsq(X, y, rcond=None)[0]` | Least squares solution |
 
 The table rows are used in the following block, which builds two small matrices by hand and checks that several routines agree with the mathematics.
@@ -15809,12 +15812,12 @@ The plotting library is `matplotlib`. Its interface has two objects: a *figure* 
 The first example draws a line plot with markers and, in a second panel, vectors as arrows. The method `annotate` with `arrowprops` draws an arrow from a start point to a tip, and `set_aspect("equal")` gives the two axes the same scale, which matters whenever lengths or angles are the point of the picture.
 
 ```python
-import os
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-os.makedirs("figures/appA", exist_ok=True)
+Path("figures/appA").mkdir(parents=True, exist_ok=True)
 
 t = np.linspace(0, 2, 9)
 fig, axes = plt.subplots(1, 2, figsize=(9, 4))
@@ -15848,7 +15851,7 @@ plt.close(fig)
 
 ![Figure A.1. Left: two curves drawn with `plot`, one with markers and one dashed. Right: the vectors $\mathbf{a} = (3, 1)'$ and $\mathbf{c} = (1, 2)'$ and their sum, drawn as arrows from the origin with equal scales on both axes.](figures/appA/fig_A_1_lines_arrows.png)
 
-The second example shows a matrix as an image and a function of two variables as a surface in 3-D axes. The method `imshow` colors each entry of a matrix by its value, which is a good way to see the structure of a larger matrix, such as a correlation matrix. A 3-D panel is created by passing `projection="3d"` when the panel is added to the figure.
+The second example shows a matrix as an image and a function of two variables as a surface in 3-D axes. The method `imshow` colors each entry of a matrix by its value, which is a good way to see the structure of a larger matrix, such as a correlation matrix. Because `np.cov` and `np.corrcoef` treat rows as variables by default, we always pass `rowvar=False` for this book's $n \times p$ data matrices (rows = subjects, columns = variables). A 3-D panel is created by passing `projection="3d"` when the panel is added to the figure.
 
 ```python
 rng = np.random.default_rng(3)
@@ -15975,7 +15978,7 @@ Two last habits save time. Read error messages from the bottom: the last line na
 
 # Appendix B: Proofs and Complex Numbers
 
-This appendix collects two kinds of background that the main chapters use without stopping to explain: the standard patterns of mathematical proof, and the arithmetic of complex numbers and complex vectors. Read Sections B.1 and B.2 before the first proof in Chapter 1 if proofs are new to you, and Sections B.3 and B.4 before the eigenvalue chapters.
+This appendix collects two kinds of background that the main chapters use without stopping to explain: the standard patterns of mathematical proof, and the arithmetic of complex numbers and complex vectors. Read Sections B.1 and B.2 alongside Chapters 1 and 2 if proofs are new to you (after seeing matrix multiplication and the transpose in Chapter 2), and Sections B.3 and B.4 before the eigenvalue chapters.
 
 ---
 
@@ -16074,6 +16077,8 @@ print(np.isclose(np.trace(E.T @ E), np.sum(E ** 2)))
 ```
 
 The trace of $\mathbf{C}\mathbf{D} - \mathbf{D}\mathbf{C}$ prints as about $4 \times 10^{-16}$, which is 0 up to rounding, while the trace of $\mathbf{I}_4$ is 4, as in Example B.3. The last two lines show that $\mathbf{E}'\mathbf{E}$ of a random nonzero $\mathbf{E}$ is far from the zero matrix, and that its trace is the sum of squares of the entries of $\mathbf{E}$, the fact used in Example B.5. The comparisons use `np.allclose` and `np.isclose`, for the reasons given in Appendix A.
+
+Three variants of these patterns also recur across the chapters: proving two subspaces equal ($\mathcal{S} = \mathcal{T}$) by showing $\mathcal{S} \subseteq \mathcal{T}$ and $\mathcal{T} \subseteq \mathcal{S}$ separately; proving uniqueness by assuming two objects satisfy the condition and showing they are equal (as in Example B.2); and proving "the following are equivalent" by a cycle of implications such as $(1) \Rightarrow (2) \Rightarrow (3) \Rightarrow (1)$.
 
 ---
 
@@ -16191,7 +16196,7 @@ $$
 
 which is real and positive for every nonzero $\mathbf{x}$. For $\mathbf{x} = (1, i)'$ we get $\mathbf{x}^{\mathsf{H}}\mathbf{x} = 1\cdot 1 + (-i)(i) = 2$, so $\lVert\mathbf{x}\rVert = \sqrt{2}$.
 
-Rules that hold for the transpose carry over with one extra conjugation. The product rule becomes $(\mathbf{A}\mathbf{B})^{\mathsf{H}} = \mathbf{B}^{\mathsf{H}}\mathbf{A}^{\mathsf{H}}$, because conjugation respects products. A square matrix with $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$ is *Hermitian*. A real symmetric matrix is Hermitian, and Hermitian matrices are the complex analogue of symmetric ones. The central fact about them, used in Chapter 16 for real symmetric matrices, has a short proof.
+Rules that hold for the transpose carry over with one extra conjugation: $(\mathbf{A}^{\mathsf{H}})^{\mathsf{H}} = \mathbf{A}$, $(\lambda\mathbf{v})^{\mathsf{H}} = \bar{\lambda}\mathbf{v}^{\mathsf{H}}$, and $(\mathbf{A}\mathbf{B})^{\mathsf{H}} = \mathbf{B}^{\mathsf{H}}\mathbf{A}^{\mathsf{H}}$, because conjugation respects products. Two complex vectors $\mathbf{x}, \mathbf{y} \in \mathbb{C}^n$ are *orthogonal* when $\mathbf{x}^{\mathsf{H}}\mathbf{y} = 0$, and a square complex matrix $\mathbf{Q}$ with $\mathbf{Q}^{\mathsf{H}}\mathbf{Q} = \mathbf{I}$ is *unitary* (the complex analogue of an orthogonal matrix). A square matrix with $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$ is *Hermitian*. A real symmetric matrix is Hermitian, and Hermitian matrices are the complex analogue of symmetric ones. The central fact about them, used in Chapter 16 for real symmetric matrices, has a short proof.
 
 **Theorem B.9.** The eigenvalues of a Hermitian matrix are real.
 
@@ -16207,7 +16212,7 @@ $$
 
 is Hermitian: its diagonal is real, and the $(1,2)$ entry $1 - i$ is the conjugate of the $(2,1)$ entry $1 + i$. Its trace is 5 and its determinant is $6 - (1 - i)(1 + i) = 6 - 2 = 4$, so its characteristic polynomial is $\lambda^2 - 5\lambda + 4 = (\lambda - 1)(\lambda - 4)$ and its eigenvalues are 1 and 4, both real.
 
-A real matrix need not have real eigenvalues, because the proof above needs $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$. The matrix $\mathbf{B} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ rotates the plane by a quarter turn. With $\mathbf{v} = (1, -i)'$ we get $\mathbf{B}\mathbf{v} = (i, 1)'$, and $i\mathbf{v} = (i, 1)'$ as well, so $\mathbf{v}$ is an eigenvector with eigenvalue $i$. The conjugate vector gives the eigenvalue $-i$.
+A real matrix need not have real eigenvalues, because the proof above needs $\mathbf{A}^{\mathsf{H}} = \mathbf{A}$. The matrix $\mathbf{B} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ rotates the plane by a quarter turn. To find an eigenvector for $\lambda = i$, solve $(\mathbf{B} - i\mathbf{I})\mathbf{v} = \mathbf{0}$: row reduction on $\begin{bmatrix} -i & -1 \\ 1 & -i \end{bmatrix}$ (add $i$ times row 2 to row 1, or divide row 1 by $-i$, which multiplies by $i$) gives $v_1 - iv_2 = 0$, so setting $v_2 = -i$ gives $v_1 = 1$ and $\mathbf{v} = (1, -i)'$ (or equivalently $v_2 = 1$ gives $(i, 1)'$). Checking: $\mathbf{B}\mathbf{v} = (i, 1)' = i\mathbf{v}$. The conjugate vector gives the eigenvalue $-i$.
 
 In `numpy`, `A.conj().T` is $\mathbf{A}^{\mathsf{H}}$, and `np.vdot(x, y)` computes $\mathbf{x}^{\mathsf{H}}\mathbf{y}$: it conjugates its first argument. Plain `x @ y` does not conjugate.
 
@@ -16302,7 +16307,7 @@ The first table gives the basic operations. Two differences affect every line of
 | Vector length | $\lVert\mathbf{x}\rVert$ | `np.linalg.norm(x)` | `norm(x)` | `sqrt(sum(x^2))` |
 | Kronecker product | $\mathbf{A}\otimes\mathbf{B}$ | `np.kron(A, B)` | `kron(A, B)` | `kronecker(A, B)` |
 | Pseudoinverse | $\mathbf{A}^{+}$ | `np.linalg.pinv(A)` | `pinv(A)` | `MASS::ginv(A)` |
-| Row $i$, column $j$ | $\mathbf{a}_{i\ast}'$, $\mathbf{a}_{\ast j}$ | `A[i, :]`, `A[:, j]` | `A(i, :)`, `A(:, j)` | `A[i, ]`, `A[, j]` |
+| Row $i$, column $j$ (1-based) | $\mathbf{a}_{i\ast}'$, $\mathbf{a}_{\ast j}$ | `A[i - 1, :]`, `A[:, j - 1]` | `A(i, :)`, `A(:, j)` | `A[i, ]`, `A[, j]` |
 
 In MATLAB, `A'` with a plain apostrophe is the conjugate transpose, which equals the transpose for real matrices, and `A.'` is the transpose without conjugation. In R, the function `MASS::ginv` comes from the `MASS` package, which ships with R, and `qr(A)` uses a default rank tolerance of `1e-7`, which is looser than `np.linalg.matrix_rank` (near machine precision). The second table gives the factorizations.
 
@@ -16426,9 +16431,9 @@ This book builds algorithms from scratch on small matrices to show what they do.
 
 The statistical use of matrices is the subject of Chapters 10 and 23, and the following books develop it.
 
-*Linear Algebra and Matrix Analysis for Statistics* by Sudipto Banerjee and Anindya Roy is a linear algebra text written with statisticians in mind, and it is a natural next step after this book for a reader who wants more of the matrix theory behind linear models. *Matrix Algebra From a Statistician's Perspective* by David Harville is a detailed reference on matrix results used in statistics, including generalized inverses and quadratic forms, written with complete proofs. *Linear Models with R* by Julian Faraway is a practical introduction to fitting and checking regression and related models in the R language, and it is useful for seeing the same least squares computations in applied work.
+*Linear Algebra and Matrix Analysis for Statistics* by Sudipto Banerjee and Anindya Roy is a linear algebra text written with statisticians in mind, and it is a natural next step after this book for a reader who wants more of the matrix theory behind linear models. *Matrix Algebra From a Statistician's Perspective* by David Harville is a detailed reference on matrix results used in statistics, including generalized inverses and quadratic forms, written with complete proofs. For the statistical theory of linear models (estimability, Gauss-Markov, and normal-theory inference), *Plane Answers to Complex Questions* by Ronald Christensen develops the geometry-first view in full; for applied regression modeling, *Linear Models with R* by Julian Faraway (or the Python package `statsmodels` alongside the `NumPy` and `SciPy` reference manuals) connects these fits to data and diagnostics.
 
-This list names no separate text on multivariate analysis. Principal components, the covariance matrix, and the multivariate normal distribution appear in the books above and in the statistics texts of your own field, and the matrix tools of Chapters 16, 17, and 18 are what those texts rely on.
+For multivariate analysis (principal components, the multivariate normal distribution, and hypothesis tests on covariance matrices), *Applied Multivariate Statistical Analysis* by Richard Johnson and Dean Wichern builds directly on the spectral, quadratic-form, and SVD tools of Chapters 16, 17, and 18.
 
 ---
 

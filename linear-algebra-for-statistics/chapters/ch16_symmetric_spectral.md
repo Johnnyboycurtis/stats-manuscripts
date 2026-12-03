@@ -220,7 +220,7 @@ For uniqueness, let $\mathbf{B}$ be symmetric and nonnegative definite with $\ma
 
 $\square$
 
-If all eigenvalues are positive, $\mathbf{A}^{-1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}'$ is the inverse of $\mathbf{A}^{1/2}$. The Cholesky factor of Chapter 4 also satisfies $\mathbf{L}\mathbf{L}' = \mathbf{A}$, but it is triangular, not symmetric, and it is a different matrix. The same recipe defines $e^{\mathbf{A}}$, and $\log\mathbf{A}$ for positive eigenvalues.
+If all eigenvalues are positive, $\mathbf{A}^{-1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}'$ is the inverse of $\mathbf{A}^{1/2}$. Why introduce a symmetric square root? In statistics, multiplying centered data by $\hat{\boldsymbol{\Sigma}}^{-1/2}$ *whitens* the variables (turns correlated variables into uncorrelated unit-variance ones symmetrically, without picking an arbitrary variable order as Cholesky does; Section 16.5 and Chapter 23). The Cholesky factor of Chapter 4 also satisfies $\mathbf{L}\mathbf{L}' = \mathbf{A}$, but it is triangular, not symmetric, and it is a different matrix. The same recipe defines $e^{\mathbf{A}}$, and $\log\mathbf{A}$ for positive eigenvalues.
 
 **Example 16.10.** Let $\mathbf{A} = \begin{bmatrix} 5 & 4 \\ 4 & 5 \end{bmatrix}$, which has eigenvalues $9$ and $1$ with the same eigenvectors as Example 16.1. With $\mathbf{E}_1 = \tfrac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}$ and $\mathbf{E}_2 = \tfrac{1}{2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}$,
 
@@ -377,7 +377,7 @@ $\square$
 
 In words: the first principal axis is the direction of greatest spread, scores along different axes are uncorrelated, and $\lambda_i/\sum_j\lambda_j$ is the share of the total variance carried by axis $i$. An axis is determined up to sign when its eigenvalue is simple, and only up to an orthonormal basis of the eigenspace when the eigenvalue is repeated.
 
-For the four-subject table, which was simulated from two hidden abilities, the block below prints the eigenvalues, their shares, and the axes. It also checks part 1 by computing the covariance matrix of the scores. All four exams use the same scale, so the covariance matrix is appropriate (variables in different units call for the correlation matrix).
+For the four-subject table, which was simulated from two hidden abilities, the block below prints the eigenvalues, their shares, and the axes. It also checks part 1 by computing the covariance matrix of the scores. All four exams use the same scale, so the covariance matrix is appropriate (variables in different units call for the correlation matrix $\mathbf{D}^{-1/2}\hat{\boldsymbol{\Sigma}}\mathbf{D}^{-1/2}$, where $\mathbf{D} = \operatorname{diag}(s_1^2, \dots, s_p^2)$).
 
 ```python
 lam_d = lam_c[::-1]
@@ -542,7 +542,7 @@ plt.close(fig)
 
 ### Coding Exercises
 
-**16.C1.** With seed 5, draw 200 random $6 \times 6$ matrices with `rng.normal`, symmetrize each as $\mathbf{B} + \mathbf{B}'$, and compute `np.linalg.eig` (not `eigh`). Print the largest absolute imaginary part of any eigenvalue and the largest of the values $\lVert\mathbf{V}'\mathbf{V} - \mathbf{I}\rVert_F$ (Frobenius norm, `np.linalg.norm`) over the 200 matrices, where $\mathbf{V}$ holds the normalized eigenvectors. Repeat with `eigh` and compare.
+**16.C1.** With seed 5, draw 200 random $6 \times 6$ matrices with `rng.normal`, symmetrize each as $\mathbf{B} + \mathbf{B}'$, and compute `np.linalg.eig` (not `eigh`). Print the largest absolute imaginary part of any eigenvalue and the largest of the values $\lVert\mathbf{V}'\mathbf{V} - \mathbf{I}\rVert_F$ (the Frobenius norm, i.e., the square root of the sum of squared entries via `np.linalg.norm`, defined formally in Chapter 18) over the 200 matrices, where $\mathbf{V}$ holds the normalized eigenvectors. Repeat with `eigh` and compare.
 
 **16.C2.** Build two $5 \times 5$ symmetric matrices $\mathbf{Q}\operatorname{diag}(10, 5, 3, 2, 1)\mathbf{Q}'$ and $\mathbf{Q}\operatorname{diag}(10, 9, 3, 2, 1)\mathbf{Q}'$ from a random orthogonal $\mathbf{Q}$ (seed 8, the `Q` factor of a QR factorization of a normal matrix). For each, run the power method from a random start until $\tan\theta_k < 10^{-8}$ and print the number of steps. Compare with the prediction $\log(10^{-8}/\tan\theta_0)/\log(\lambda_2/\lambda_1)$.
 
